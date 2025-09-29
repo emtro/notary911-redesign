@@ -1,0 +1,365 @@
+---
+// Real Estate Notary Landing Page - Optimized for Google Ads
+import LandingLayout from '../../components/layout/LandingLayout.astro';
+import QuoteWidget from '../../components/QuoteWidget.astro';
+import siteData from '../../data/siteData.json';
+
+const title = "Real Estate Notary Services NYC & Miami - Closing Document Notarization";
+const description = "Professional real estate notary services for closings in NYC and Miami. Licensed notaries experienced with real estate transactions. Book now for your closing!";
+
+const phoneHref = siteData.business.phone.replace(/[^\d+]/g, '');
+
+// Landing page schema
+const landingPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Real Estate Notary Services",
+  "description": "Professional notary services specialized for real estate closings and transactions",
+  "serviceType": "Notary Services",
+  "url": "https://notary911.com/landing/real-estate-notary/",
+  "provider": {
+    "@type": "Organization",
+    "name": siteData.business.name,
+    "url": siteData.business.website,
+    "telephone": siteData.business.phone
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "New York City",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "New York"
+      }
+    },
+    {
+      "@type": "City", 
+      "name": "Miami",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Florida"
+      }
+    }
+  ],
+  "offers": {
+    "@type": "Offer",
+    "description": "Real estate notary services with same-day availability",
+    "priceCurrency": "USD",
+    "url": "https://notary911.com/landing/real-estate-notary/",
+    "availability": "https://schema.org/InStock"
+  }
+};
+---
+
+<LandingLayout 
+  title={title}
+  description={description}
+  canonical="https://notary911.com/landing/real-estate-notary/"
+  ogImage="/images/real-estate-notary-og.jpg"
+  ogType="website"
+  schema={landingPageSchema}
+  pageType="landing"
+>
+  <!-- Hero Section - Modern Clean Design -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left Column - Main Content -->
+          <div class="text-center lg:text-left">
+        <!-- Badge -->
+        <div class="inline-flex items-center px-4 py-2 bg-green-100 text-green-600 text-sm font-medium rounded-full mb-6">
+          🏠 REAL ESTATE NOTARY - Closing Specialists
+        </div>
+        
+        <h1 class="text-5xl sm:text-6xl font-bold mb-6 leading-tight text-neutral-900">
+          Real Estate Notary Services
+        </h1>
+        <p class="text-xl text-neutral-600 mb-12 leading-relaxed max-w-3xl mx-auto">
+          <span class="text-green-600 font-semibold">Real estate closing notarization specialists</span> in NYC and Miami. 
+          Licensed notaries experienced with all types of real estate transactions.
+        </p>
+        
+        <!-- Primary CTA -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-bold text-lg rounded-lg hover:bg-accent/90 transition-colors shadow-lg"
+          >
+            🏠 Book Real Estate Notary
+          </a>
+          <a 
+            href={`tel:${phoneHref}`}
+            class="inline-flex items-center px-8 py-4 bg-white text-green-600 font-bold text-lg rounded-lg hover:bg-gray-100 transition-colors shadow-lg"
+          >
+            Call {siteData.business.phone}
+          </a>
+        </div>
+        
+        <!-- Trust Indicators -->
+        <div class="flex flex-wrap justify-center gap-6 text-sm">
+          <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            Real Estate Specialists
+          </div>
+          <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+            </svg>
+            Same Day Service
+          </div>
+          <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+            </svg>
+            Licensed & Insured
+          </div>
+          </div>
+          
+          <!-- Right Column - Quote Widget -->
+          <div class="flex justify-center lg:justify-end">
+            <QuoteWidget 
+              variant="green"
+              title="Real Estate Quote"
+              subtitle="Professional closing notary services"
+              showPhone={true}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Estate Documents -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Real Estate Documents We Notarize
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-green-50 rounded-lg p-6 border-l-4 border-green-500">
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Deeds & Titles</h3>
+            <p class="text-neutral-600">Warranty deeds, quitclaim deeds, and title transfer documents.</p>
+          </div>
+          
+          <div class="bg-green-50 rounded-lg p-6 border-l-4 border-green-500">
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Mortgage Documents</h3>
+            <p class="text-neutral-600">Mortgage agreements, promissory notes, and loan documents.</p>
+          </div>
+          
+          <div class="bg-green-50 rounded-lg p-6 border-l-4 border-green-500">
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Closing Statements</h3>
+            <p class="text-neutral-600">HUD-1 statements, closing disclosures, and settlement documents.</p>
+          </div>
+          
+          <div class="bg-green-50 rounded-lg p-6 border-l-4 border-green-500">
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Power of Attorney</h3>
+            <p class="text-neutral-600">Real estate power of attorney documents for property transactions.</p>
+          </div>
+          
+          <div class="bg-green-50 rounded-lg p-6 border-l-4 border-green-500">
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Affidavits</h3>
+            <p class="text-neutral-600">Property affidavits, identity affidavits, and closing affidavits.</p>
+          </div>
+          
+          <div class="bg-green-50 rounded-lg p-6 border-l-4 border-green-500">
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Lease Agreements</h3>
+            <p class="text-neutral-600">Commercial and residential lease agreements and amendments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us for Real Estate -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Why Real Estate Professionals Choose Us
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Real Estate Experience</h3>
+            <p class="text-neutral-600">Specialized knowledge of real estate transactions and closing procedures.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 9.586V8z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Flexible Scheduling</h3>
+            <p class="text-neutral-600">Available for closings during business hours, evenings, and weekends.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Convenient Locations</h3>
+            <p class="text-neutral-600">We come to your office, title company, or any convenient location.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Reliable Service</h3>
+            <p class="text-neutral-600">Dependable notaries who understand the importance of closing deadlines.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Estate Process -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Real Estate Notary Process
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-green-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+              1
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Schedule Service</h3>
+            <p class="text-neutral-600">Book your real estate notary service for your closing date and time.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-green-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+              2
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">We Arrive On Time</h3>
+            <p class="text-neutral-600">Our notary arrives at your specified location ready for the closing.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-green-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+              3
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Documents Notarized</h3>
+            <p class="text-neutral-600">All closing documents are properly notarized and your transaction is complete.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          What Real Estate Professionals Say
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-lg p-6 shadow-sm">
+            <div class="flex items-center mb-4">
+              <div class="flex text-yellow-400">
+                ★★★★★
+              </div>
+              <span class="ml-2 text-sm text-neutral-600">5.0</span>
+            </div>
+            <p class="text-neutral-700 mb-4">"Excellent service for our real estate closings. They're always on time and professional. Highly recommend for any real estate transaction."</p>
+            <p class="text-sm font-semibold text-neutral-900">- Jennifer L., Real Estate Attorney</p>
+          </div>
+          
+          <div class="bg-white rounded-lg p-6 shadow-sm">
+            <div class="flex items-center mb-4">
+              <div class="flex text-yellow-400">
+                ★★★★★
+              </div>
+              <span class="ml-2 text-sm text-neutral-600">5.0</span>
+            </div>
+            <p class="text-neutral-700 mb-4">"Reliable and professional notary service. They understand real estate closings and make the process smooth for our clients."</p>
+            <p class="text-sm font-semibold text-neutral-900">- Michael R., Title Company</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section class="py-20 bg-green-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-4xl font-bold mb-6 text-green-900">
+          Ready for Your Real Estate Closing?
+        </h2>
+        <p class="text-xl text-green-700 mb-12">
+          Book your real estate notary service now. Professional, reliable, and experienced with all types of real estate transactions.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-green-600 text-white font-bold text-lg rounded-lg hover:bg-green-700 transition-colors shadow-lg"
+          >
+            🏠 Book Real Estate Notary
+          </a>
+          <a 
+            href={`tel:${phoneHref}`}
+            class="inline-flex items-center px-8 py-4 bg-white text-green-600 font-bold text-lg rounded-lg hover:bg-green-50 transition-colors border-2 border-green-600"
+          >
+            Call {siteData.business.phone}
+          </a>
+        </div>
+        
+        <p class="text-sm mt-6 text-green-600">
+          Available Monday-Friday 9 AM-9:30 PM, Saturday-Sunday 10 AM-9 PM
+        </p>
+      </div>
+    </div>
+  </section>
+</LandingLayout>

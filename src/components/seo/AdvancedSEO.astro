@@ -1,0 +1,137 @@
+---
+// AdvancedSEO.astro - Advanced technical SEO features for 2025
+interface Props {
+  canonicalUrl?: string;
+  alternateUrls?: Array<{
+    hreflang: string;
+    href: string;
+  }>;
+  structuredData?: any[];
+  breadcrumbs?: Array<{
+    name: string;
+    url: string;
+  }>;
+  localBusinessData?: {
+    name: string;
+    address: string;
+    phone: string;
+    email: string;
+    hours: string;
+    services: string[];
+  };
+  socialMedia?: {
+    facebook?: string;
+    twitter?: string;
+    linkedin?: string;
+    instagram?: string;
+    youtube?: string;
+  };
+  lastModified?: string;
+  priority?: number;
+  changeFrequency?: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
+}
+
+const {
+  canonicalUrl = Astro.url.href,
+  alternateUrls = [],
+  structuredData = [],
+  breadcrumbs = [],
+  localBusinessData,
+  socialMedia = {},
+  lastModified = new Date().toISOString(),
+  priority = 0.8,
+  changeFrequency = 'weekly'
+} = Astro.props;
+
+// Generate comprehensive meta tags
+const generateMetaTags = () => {
+  const baseUrl = 'https://notary911.com';
+  const fullCanonicalUrl = canonicalUrl.startsWith('http') ? canonicalUrl : `${baseUrl}${canonicalUrl}`;
+  
+  return {
+    canonical: fullCanonicalUrl,
+    alternate: alternateUrls,
+    lastModified,
+    priority,
+    changeFrequency
+  };
+};
+
+const metaData = generateMetaTags();
+
+
+// Generate LocalBusiness schema if provided
+const localBusinessSchema = localBusinessData ? {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": localBusinessData.name,
+  "description": "Professional mobile notary and apostille services in New York City and Miami",
+  "url": "https://notary911.com",
+  "telephone": localBusinessData.phone,
+  "email": localBusinessData.email,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": localBusinessData.address,
+    "addressLocality": "New York City",
+    "addressRegion": "NY",
+    "postalCode": "10006",
+    "addressCountry": "US"
+  },
+  "openingHours": localBusinessData.hours,
+  "serviceArea": {
+    "@type": "GeoCircle",
+    "geoMidpoint": {
+      "@type": "GeoCoordinates",
+      "latitude": "40.7128",
+      "longitude": "-74.0060"
+    },
+    "geoRadius": "50000"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Notary Services",
+    "itemListElement": localBusinessData.services.map(service => ({
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": service
+      }
+    }))
+  },
+  "sameAs": Object.values(socialMedia).filter(Boolean)
+} : null;
+
+// Generate BreadcrumbList schema
+const breadcrumbSchema = breadcrumbs.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": breadcrumbs.map((item, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "name": item.name,
+    "item": `https://notary911.com${item.url}`
+  }))
+} : null;
+
+// Combine all structured data
+const allStructuredData = [
+  localBusinessSchema,
+  breadcrumbSchema,
+  ...structuredData
+].filter(Boolean);
+---
+
+<!-- Hreflang alternates (optional) -->
+
+<!-- Alternate Language Versions -->
+{metaData.alternate.map(alt => (
+  <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+))}
+
+<!-- Optional last-modified for caching/debug (non-SEO) -->
+<meta name="last-modified" content={metaData.lastModified} />
+
+<!-- Structured Data -->
+{allStructuredData.map(schema => (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+))}

@@ -1,0 +1,123 @@
+---
+interface LocationLink {
+  slug: string;
+  href: string;
+  name: string;
+  description: string;
+}
+
+interface ResourceLink {
+  href: string;
+  name: string;
+  description: string;
+}
+
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props as Props;
+
+const locationLinks: LocationLink[] = [
+  {
+    slug: "manhattan",
+    href: "/services/mobile-notary/manhattan/",
+    name: "Manhattan Mobile Notary",
+    description: "Financial District, Midtown, and Upper Manhattan specialists with rapid corporate response times."
+  },
+  {
+    slug: "brooklyn",
+    href: "/services/mobile-notary/brooklyn/",
+    name: "Brooklyn Mobile Notary",
+    description: "DUMBO startups, Park Slope families, and Bay Ridge professionals rely on our flexible scheduling."
+  },
+  {
+    slug: "queens",
+    href: "/services/mobile-notary/queens/",
+    name: "Queens Mobile Notary",
+    description: "From Long Island City businesses to Flushing international clients, we cover every neighborhood."
+  },
+  {
+    slug: "bronx",
+    href: "/services/mobile-notary/bronx/",
+    name: "Bronx Mobile Notary",
+    description: "Riverdale estates, South Bronx entrepreneurs, and healthcare hubs count on our bilingual notaries."
+  },
+  {
+    slug: "staten-island",
+    href: "/services/mobile-notary/staten-island/",
+    name: "Staten Island Mobile Notary",
+    description: "On-demand notarization for Tottenville, St. George commuters, and North Shore businesses."
+  }
+];
+
+const resourceLinks: ResourceLink[] = [
+  {
+    href: "/services/mobile-notary/",
+    name: "Mobile Notary Service Overview",
+    description: "Compare packages, response times, and flexible booking options across NYC and Miami."
+  },
+  {
+    href: "/resources/blog/ultimate-guide-to-mobile-notary-services",
+    name: "Ultimate Guide to Mobile Notary Services",
+    description: "Get detailed answers about pricing, document prep, and what to expect from a mobile visit."
+  },
+  {
+    href: "/services/apostille-services/",
+    name: "Apostille & Certification Support",
+    description: "Need authentication after notarization? See how our courier team handles apostille requests."
+  }
+];
+
+const otherLocations = locationLinks.filter((location) => location.slug !== current);
+---
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto text-center mb-12">
+      <span class="inline-block px-4 py-2 bg-primary/10 text-primary text-sm font-semibold rounded-full mb-4">
+        Explore More Support
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-neutral-900 font-display mb-4">
+        Need Mobile Notary Help Beyond This Neighborhood?
+      </h2>
+      <p class="text-lg text-neutral-600">
+        Connect the dots between boroughs, services, and in-depth resources so you can keep documents moving without delay.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 lg:grid-cols-3">
+      {otherLocations.map((location) => (
+        <a
+          href={location.href}
+          class="group block h-full bg-neutral-50 border border-neutral-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow text-left"
+        >
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-primary transition-colors">
+            {location.name}
+          </h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            {location.description}
+          </p>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-2 gap-6">
+      {resourceLinks.map((resource) => (
+        <a
+          href={resource.href}
+          class="group block h-full bg-white border border-primary/20 rounded-xl p-6 shadow-sm hover:border-primary hover:shadow-md transition-all"
+        >
+          <span class="inline-flex items-center px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full mb-4">
+            Resource
+          </span>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-primary transition-colors">
+            {resource.name}
+          </h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            {resource.description}
+          </p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

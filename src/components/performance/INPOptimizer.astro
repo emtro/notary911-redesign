@@ -1,0 +1,361 @@
+---
+// INPOptimizer.astro - Optimize Interaction to Next Paint
+---
+
+<script>
+  // INP Optimization - Minimize main thread blocking
+  (function() {
+    'use strict';
+    
+    // Debounce function for expensive operations
+    function debounce(func, wait) {
+      let timeout;
+      return function executedFunction(...args) {
+        const later = () => {
+          clearTimeout(timeout);
+          func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+      };
+    }
+    
+    // Throttle function for scroll/resize events
+    function throttle(func, limit) {
+      let inThrottle;
+      return function() {
+        const args = arguments;
+        const context = this;
+        if (!inThrottle) {
+          func.apply(context, args);
+          inThrottle = true;
+          setTimeout(() => inThrottle = false, limit);
+        }
+      }
+    }
+    
+    // Optimize click handlers
+    function optimizeClickHandlers() {
+      // Use event delegation for better performance
+      document.addEventListener('click', function(e) {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        
+        const action = target.dataset.action;
+        
+        // Use requestIdleCallback for non-critical operations
+        if (window.requestIdleCallback) {
+          requestIdleCallback(() => {
+            handleAction(action, target, e);
+          });
+        } else {
+          // Fallback for browsers without requestIdleCallback
+          setTimeout(() => {
+            handleAction(action, target, e);
+          }, 0);
+        }
+      });
+    }
+    
+    function handleAction(action, target, event) {
+      switch (action) {
+        case 'toggle-menu':
+          toggleMobileMenu(target);
+          break;
+        case 'smooth-scroll':
+          smoothScrollTo(target.getAttribute('href'));
+          break;
+        case 'track-click':
+          trackUserAction(target);
+          break;
+        default:
+          break;
+      }
+    }
+    
+    // Optimize form interactions
+    function optimizeFormHandlers() {
+      const forms = Array.from(document.querySelectorAll('form'))
+        .filter(form => !form.hasAttribute('data-no-inp-opt'));
+      
+      forms.forEach(form => {
+        // Debounce form validation
+        const inputs = form.querySelectorAll('input, textarea, select');
+        
+        inputs.forEach(input => {
+          const debouncedValidation = debounce(() => {
+            validateField(input);
+          }, 300);
+          
+          input.addEventListener('input', debouncedValidation);
+          input.addEventListener('blur', () => validateField(input));
+        });
+        
+        // Optimize form submission
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Show loading state immediately
+          const submitButton = form.querySelector('[type="submit"]');
+          if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+          }
+          
+          // Process form in next tick to prevent blocking
+          setTimeout(() => {
+            processForm(form);
+          }, 0);
+        });
+      });
+    }
+    
+    function validateField(field) {
+      // Lightweight validation
+      const isValid = field.checkValidity();
+      field.classList.toggle('invalid', !isValid);
+      
+      // Update error message
+      const errorElement = field.nextElementSibling;
+      if (errorElement && errorElement.classList.contains('error-message')) {
+        errorElement.textContent = isValid ? '' : field.validationMessage;
+      }
+    }
+    
+    function processForm(form) {
+      // Simulate form processing
+      const formData = new FormData(form);
+      
+      // Use fetch with proper error handling
+      fetch(form.action || '/api/contact', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        showFormResult(form, 'success', 'Thank you! Your message has been sent.');
+      })
+      .catch(error => {
+        showFormResult(form, 'error', 'Sorry, there was an error sending your message.');
+      });
+    }
+    
+    function showFormResult(form, type, message) {
+      const submitButton = form.querySelector('[type="submit"]');
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send Message';
+      }
+      
+      // Show result message
+      const resultElement = form.querySelector('.form-result') || createResultElement(form);
+      resultElement.className = `form-result ${type}`;
+      resultElement.textContent = message;
+      resultElement.style.display = 'block';
+      
+      if (type === 'success') {
+        form.reset();
+      }
+    }
+    
+    function createResultElement(form) {
+      const result = document.createElement('div');
+      result.className = 'form-result';
+      result.style.cssText = `
+        padding: 12px;
+        margin-top: 16px;
+        border-radius: 6px;
+        display: none;
+      `;
+      form.appendChild(result);
+      return result;
+    }
+    
+    // Optimize scroll handlers
+    function optimizeScrollHandlers() {
+      let ticking = false;
+      
+      const optimizedScrollHandler = throttle(() => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            handleScroll();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, 16); // ~60fps
+      
+      window.addEventListener('scroll', optimizedScrollHandler, { passive: true });
+    }
+    
+    function handleScroll() {
+      const scrollY = window.scrollY;
+      
+      // Update header state
+      const header = document.querySelector('header');
+      if (header) {
+        header.classList.toggle('scrolled', scrollY > 100);
+      }
+      
+      // Lazy load images in viewport
+      const lazyImages = document.querySelectorAll('img[data-src]');
+      lazyImages.forEach(img => {
+        if (isInViewport(img)) {
+          img.src = img.dataset.src;
+          img.removeAttribute('data-src');
+        }
+      });
+    }
+    
+    function isInViewport(element) {
+      const rect = element.getBoundingClientRect();
+      return rect.top < window.innerHeight && rect.bottom > 0;
+    }
+    
+    // Optimize resize handlers
+    function optimizeResizeHandlers() {
+      const optimizedResizeHandler = debounce(() => {
+        handleResize();
+      }, 250);
+      
+      window.addEventListener('resize', optimizedResizeHandler);
+    }
+    
+    function handleResize() {
+      // Update mobile menu state
+      const mobileMenu = document.querySelector('.mobile-menu');
+      if (mobileMenu && window.innerWidth > 768) {
+        mobileMenu.classList.remove('open');
+      }
+      
+      // Update any responsive elements
+      updateResponsiveElements();
+    }
+    
+    function updateResponsiveElements() {
+      // Update elements that depend on viewport size
+      const responsiveElements = document.querySelectorAll('[data-responsive]');
+      responsiveElements.forEach(element => {
+        const breakpoint = parseInt(element.dataset.responsive);
+        element.classList.toggle('mobile', window.innerWidth < breakpoint);
+      });
+    }
+    
+    // Optimize keyboard navigation
+    function optimizeKeyboardNavigation() {
+      document.addEventListener('keydown', function(e) {
+        // Handle escape key
+        if (e.key === 'Escape') {
+          closeAllModals();
+          closeMobileMenu();
+        }
+        
+        // Handle tab navigation
+        if (e.key === 'Tab') {
+          document.body.classList.add('keyboard-navigation');
+        }
+      });
+      
+      // Remove keyboard navigation class on mouse use
+      document.addEventListener('mousedown', () => {
+        document.body.classList.remove('keyboard-navigation');
+      });
+    }
+    
+    function closeAllModals() {
+      const modals = document.querySelectorAll('.modal.open');
+      modals.forEach(modal => {
+        modal.classList.remove('open');
+      });
+    }
+    
+    function closeMobileMenu() {
+      const mobileMenu = document.querySelector('.mobile-menu');
+      if (mobileMenu) {
+        mobileMenu.classList.remove('open');
+      }
+    }
+    
+    // Initialize all optimizations
+    function init() {
+      optimizeClickHandlers();
+      optimizeFormHandlers();
+      optimizeScrollHandlers();
+      optimizeResizeHandlers();
+      optimizeKeyboardNavigation();
+      
+      console.log('INP optimizations initialized');
+    }
+    
+    // Start when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+
+<!-- CSS for optimized interactions -->
+<style>
+  /* Optimize button interactions */
+  button:not(.hero-section button), [role="button"]:not(.hero-section [role="button"]) {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Allow text selection in hero section */
+  .hero-section * {
+    user-select: text;
+  }
+  
+  /* Optimize form interactions */
+  input, textarea, select {
+    will-change: contents;
+  }
+  
+  input:focus, textarea:focus, select:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+  
+  /* Keyboard navigation styles */
+  .keyboard-navigation *:focus {
+    outline: 2px solid #3b82f6 !important;
+    outline-offset: 2px !important;
+  }
+  
+  /* Form validation styles */
+  .invalid {
+    border-color: #ef4444 !important;
+  }
+  
+  .error-message {
+    color: #ef4444;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+  }
+  
+  /* Form result styles */
+  .form-result.success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+  
+  .form-result.error {
+    background-color: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+  }
+  
+  /* Optimize animations for better INP */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>

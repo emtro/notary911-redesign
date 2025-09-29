@@ -1,0 +1,252 @@
+---
+// Footer.astro - Comprehensive footer with sitemap, local business info, and trust signals
+import siteData from '../../data/siteData.json';
+
+const currentYear = new Date().getFullYear();
+
+// Footer navigation sections with strategic keyword-rich anchor text
+const footerSections = [
+  {
+    title: 'Services',
+    links: [
+      { label: 'Mobile notary services NYC', href: '/services/mobile-notary/' },
+      { label: 'Documents apostille services', href: '/services/apostille-services/' },
+      { label: 'Certified translation services', href: '/services/translation-services/' },
+      { label: 'Extended hours emergency notary services', href: '/services/emergency-notary/' }
+    ]
+  },
+  {
+    title: 'NYC Service Areas',
+    links: [
+      { label: 'Manhattan mobile notary', href: '/services/mobile-notary/manhattan/' },
+      { label: 'Brooklyn notary services', href: '/services/mobile-notary/brooklyn/' },
+      { label: 'Queens mobile notarization', href: '/services/mobile-notary/queens/' },
+      { label: 'Bronx notary services', href: '/services/mobile-notary/bronx/' },
+      { label: 'Staten Island mobile notary', href: '/services/mobile-notary/staten-island/' },
+      { label: 'Miami notary services', href: '/services/mobile-notary/miami/' }
+    ]
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About Notary911', href: '/about/' },
+      { label: 'Licensed notary team', href: '/team/' },
+      { label: 'Customer reviews & testimonials', href: 'https://g.page/r/CR5h5lVcg907EAE/review' },
+      { label: 'Notary tips & guides blog', href: '/resources/blog/' },
+          ]
+  },
+  {
+    title: 'Resources',
+    links: [
+      { label: 'Notary service FAQs', href: '/resources/faqs/' },
+      { label: 'Notarization process guide', href: '/resources/notarization-process-guide/' },
+      { label: 'Contact notary services', href: '/contact/' }
+    ]
+  }
+];
+
+const weekdayOpeningHours = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(day => ({
+  "@type": "OpeningHoursSpecification",
+  "dayOfWeek": day,
+  "opens": "09:00",
+  "closes": "21:30"
+}));
+
+const weekendOpeningHours = ['Saturday', 'Sunday'].map(day => ({
+  "@type": "OpeningHoursSpecification",
+  "dayOfWeek": day,
+  "opens": "10:00",
+  "closes": "21:00"
+}));
+
+const openingHours = [...weekdayOpeningHours, ...weekendOpeningHours];
+
+const nycCoordinates = siteData.business.locations.nyc.coordinates;
+
+// Generate local business schema for footer
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://notary911.com/#localbusiness",
+  "name": siteData.business.name,
+  "image": "https://notary911.com/images/logo.png",
+  "description": siteData.business.description,
+  "url": siteData.business.website,
+  "telephone": siteData.business.phone,
+  "email": siteData.business.email,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "115 Broadway",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10006",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": nycCoordinates.latitude,
+    "longitude": nycCoordinates.longitude
+  },
+  "openingHoursSpecification": openingHours,
+  "areaServed": siteData.business.serviceAreas,
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Notary Services",
+    "itemListElement": siteData.services.map(service => ({
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": service.name,
+        "description": service.description,
+        "provider": {
+          "@type": "Organization",
+          "@id": "https://notary911.com/#organization"
+        }
+      }
+    }))
+  },
+  "sameAs": Object.values(siteData.business.socialMedia)
+};
+---
+
+<footer class="bg-slate-900 text-slate-100">
+  <!-- Schema markup for local business -->
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  
+  <!-- Main footer content -->
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 sm:py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
+      <!-- Company info -->
+      <div class="lg:col-span-2">
+        <div class="mb-6 text-center">
+          <img 
+            src="/images/logo-white.svg" 
+            alt="Notary911 Logo" 
+            class="h-12 w-auto mb-4 mx-auto"
+            width="220"
+            height="60"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <p class="text-slate-200 text-sm mb-4">
+            {siteData.business.description}
+          </p>
+        </div>
+        
+        <!-- Contact info -->
+        <div class="space-y-3">
+          <div class="flex items-center text-sm">
+            <svg class="w-5 h-5 mr-3 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+            </svg>
+            <a href={`tel:${siteData.business.phone}`} class="text-white hover:text-secondary transition-colors">
+              {siteData.business.phone}
+            </a>
+          </div>
+          
+          <div class="flex items-center text-sm">
+            <svg class="w-5 h-5 mr-3 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+            </svg>
+            <a href={`mailto:${siteData.business.email}`} class="text-white hover:text-secondary transition-colors">
+              {siteData.business.email}
+            </a>
+          </div>
+          
+          
+          <div class="flex items-center text-sm">
+            <svg class="w-5 h-5 mr-3 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+            </svg>
+            <span class="text-white">Extended Hours - Emergency Service</span>
+          </div>
+        </div>
+        
+        <!-- Social media links -->
+        <div class="mt-6">
+          <div class="flex items-center space-x-4">
+            <h3 class="text-lg font-semibold text-white">Follow Us</h3>
+            <div class="flex space-x-4">
+            {Object.entries(siteData.business.socialMedia)
+              .filter(([platform]) => platform !== 'twitter' && platform !== 'instagram')
+              .map(([platform, url]) => (
+              <a 
+                href={url}
+                class="text-white hover:text-secondary transition-colors"
+                aria-label={`Follow us on ${platform}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  {platform === 'facebook' && (
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  )}
+                  {platform === 'linkedin' && (
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                  )}
+                </svg>
+              </a>
+            ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Footer navigation sections -->
+      {footerSections.map(section => (
+        <div>
+          <h3 class="text-lg font-semibold text-white mb-4">{section.title}</h3>
+          <ul class="space-y-2">
+            {section.links.map(link => (
+              <li>
+                <a 
+                  href={link.href}
+                  class="text-white hover:text-secondary text-sm transition-colors"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+  
+  
+  <!-- Bottom bar -->
+  <div class="bg-slate-950 border-t border-slate-800">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col md:flex-row justify-between items-center text-sm text-slate-200">
+        <div class="mb-4 md:mb-0">
+          <p class="text-white">© {currentYear} {siteData.business.name}. All rights reserved.</p>
+        </div>
+        
+        <!-- Trust badges and certifications -->
+        <div class="flex items-center space-x-4 mb-4 md:mb-0">
+          <span class="flex items-center bg-slate-800/70 px-3 py-1 rounded text-slate-100">
+            <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            Licensed & Bonded
+          </span>
+          <span class="flex items-center bg-slate-800/70 px-3 py-1 rounded text-slate-100">
+            <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            $1M Insurance
+          </span>
+          <span class="text-xs text-slate-200">BBB A+ Rating</span>
+        </div>
+        
+        <!-- Legal links -->
+        <div class="flex space-x-4 text-xs text-slate-200">
+          <a href="/privacy-policy" class="text-white hover:text-secondary transition-colors">Privacy Policy</a>
+          <a href="/terms-of-service" class="text-white hover:text-secondary transition-colors">Terms of Service</a>
+          <a href="/disclaimer-and-best-efforts-clause" class="text-white hover:text-secondary transition-colors">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

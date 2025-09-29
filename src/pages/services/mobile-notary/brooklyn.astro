@@ -1,0 +1,455 @@
+---
+// Brooklyn Mobile Notary Service Page
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../../components/seo/BreadcrumbSchema.astro';
+import RelatedMobileNotaryLinks from '../../../components/content/RelatedMobileNotaryLinks.astro';
+import siteData from '../../../data/siteData.json';
+
+// Page metadata
+const pageTitle = "Brooklyn Mobile Notary Services | Williamsburg to Bay Ridge | Notary911";
+const pageDescription = "Comprehensive mobile notary services across Brooklyn's diverse neighborhoods - from DUMBO tech startups to Park Slope family homes. Serving Williamsburg, Brooklyn Heights, Crown Heights, and all Brooklyn areas with extended hours.";
+const canonicalURL = "https://notary911.com/services/mobile-notary/brooklyn";
+
+// Brooklyn-specific neighborhoods and specialties
+const brooklynNeighborhoods = [
+  {
+    name: "Williamsburg",
+    specialties: ["Tech startup documents", "Creative industry contracts", "Loft leases", "Artist agreements"],
+    landmarks: ["East River waterfront", "Music venues", "Art galleries"],
+    description: "Serving Brooklyn's trendy tech and creative hub"
+  },
+  {
+    name: "DUMBO",
+    specialties: ["Tech company formation", "Startup funding docs", "Commercial leases", "IP agreements"],
+    landmarks: ["Brooklyn Bridge Park", "Time Out Market", "Tech offices"],
+    description: "Technology and innovation district notary services"
+  },
+  {
+    name: "Park Slope",
+    specialties: ["Family legal documents", "School enrollment", "Childcare agreements", "Property transfers"],
+    landmarks: ["Prospect Park", "Brownstone district", "Family businesses"],
+    description: "Family-focused services in Brooklyn's premier residential area"
+  },
+  {
+    name: "Brooklyn Heights",
+    specialties: ["Historic property sales", "Co-op board documents", "Estate planning", "Investment agreements"],
+    landmarks: ["Brooklyn Heights Promenade", "Historic brownstones", "Brooklyn Bridge"],
+    description: "Premium services for Brooklyn's most prestigious neighborhood"
+  },
+  {
+    name: "Crown Heights",
+    specialties: ["Community organization docs", "Small business formation", "Religious documents", "Immigration papers"],
+    landmarks: ["Brooklyn Museum area", "Community centers", "Cultural institutions"],
+    description: "Community-centered notary services in diverse Crown Heights"
+  },
+  {
+    name: "Bay Ridge",
+    specialties: ["Family home purchases", "Elderly care documents", "Local business contracts", "Healthcare directives"],
+    landmarks: ["Verrazano Bridge area", "Shore Road Park", "Family neighborhoods"],
+    description: "Traditional family neighborhood notary services"
+  }
+];
+
+// Brooklyn-specific case studies
+const brooklynCaseStudies = [
+  {
+    title: "DUMBO Tech Startup Funding",
+    scenario: "Series A funding documents needed urgent notarization over weekend",
+    solution: "Tech-savvy notary familiar with startup docs arrived at co-working space",
+    outcome: "$5M funding round completed on time, startup launched successfully"
+  },
+  {
+    title: "Park Slope Family Home Purchase",
+    scenario: "Young family needed mortgage documents signed during newborn's nap time",
+    solution: "Quiet, efficient home visit with all documents prepared in advance",
+    outcome: "Smooth closing process, family moved into dream brownstone"
+  },
+  {
+    title: "Crown Heights Community Center",
+    scenario: "Non-profit needed multiple board resolutions notarized for grant application",
+    solution: "Bilingual notary provided group notarization with cultural sensitivity",
+    outcome: "Grant approved, community center expanded programs successfully"
+  }
+];
+
+// Breadcrumb data
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Services", url: "/services" },
+  { name: "Mobile Notary Service", url: "/services/mobile-notary" },
+  { name: "Brooklyn", url: "/services/mobile-notary/brooklyn" }
+];
+
+// Schema.org markup for the Brooklyn service page
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Brooklyn Mobile Notary Services",
+  "description": "Professional mobile notary services in Brooklyn with extended evening and weekend availability. We come to your location for convenient document notarization.",
+  "provider": {
+    "@type": "Organization",
+    "name": siteData.business.name,
+    "@id": "https://notary911.com/#organization"
+  },
+  "url": "https://notary911.com/services/mobile-notary/brooklyn/",
+  "areaServed": {
+    "@type": "City",
+    "name": "Brooklyn",
+    "containedInPlace": {
+      "@type": "City",
+      "name": "New York City"
+    }
+  },
+  "serviceType": "Mobile Notary Service",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "url": "https://notary911.com/services/mobile-notary/brooklyn/",
+    "availability": "https://schema.org/InStock"
+  },
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://notary911.com/book-appointment",
+    "serviceName": "Online Booking"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Brooklyn Mobile Notary Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Document Notarization",
+          "description": "Professional notarization of legal documents in Brooklyn"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Mobile Notary Service",
+          "description": "We come to your Brooklyn location for convenience"
+        }
+      }
+    ]
+  }
+};
+---
+
+<Layout 
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonicalURL}
+  schema={serviceSchema}
+  bodyClass="page-mobile-notary"
+>
+  <Breadcrumbs items={breadcrumbs} />
+  <BreadcrumbSchema items={breadcrumbs} />
+  
+  <!-- Hero Section -->
+  <section class="relative py-16 bg-gradient-to-br from-primary/5 via-white to-secondary/5 overflow-hidden">
+    <!-- Brooklyn Watercolor Background -->
+    <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <picture class="block h-full w-full">
+        <source 
+          srcset="/images/brooklyn-hero-640.webp 640w, /images/brooklyn-hero-1024.webp 1024w, /images/brooklyn-hero-1600.webp 1600w"
+          sizes="(max-width: 1024px) 100vw, 1000px"
+          type="image/webp"
+        />
+        <img 
+          src="/images/brooklyn-hero-1024.webp" 
+          alt="Brooklyn skyline illustration" 
+          class="w-full h-full object-cover opacity-20"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </div>
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+             
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight font-display">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Brooklyn Mobile Notary Services
+          </span>
+        </h1>
+        
+        <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+          Professional mobile notary services with extended hours throughout Brooklyn. Licensed, insured notaries come to your home, office, or any convenient location.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            Reserve Your Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href="/quote"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+            </svg>
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Features Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center font-display">
+          Why Choose Our Brooklyn Mobile Notary Service?
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Rapid Response</h3>
+            </div>
+            <p class="text-neutral-700">
+              Our Brooklyn notaries typically arrive within 1-2 hours, with emergency service available for urgent needs. We understand Brooklyn's diverse neighborhoods.
+            </p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Convenient Locations</h3>
+            </div>
+            <p class="text-neutral-700">
+              We come to your Brooklyn home, office, hospital, hotel, or any other convenient location. No need to navigate Brooklyn's subway system or find parking.
+            </p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Licensed Professionals</h3>
+            </div>
+            <p class="text-neutral-700">
+              All our Brooklyn notaries are licensed by the New York Secretary of State, and insured. Experienced with all document types and legal requirements.
+            </p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Extended Availability</h3>
+            </div>
+            <p class="text-neutral-700">
+              Available early in the morning, or late at night - including weekends and holidays.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies Section -->
+  <section class="py-16 bg-gradient-to-br from-neutral-50 to-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-4 text-center font-display">
+          Brooklyn Success Stories
+        </h2>
+        <p class="text-lg text-neutral-600 text-center mb-12">
+          Real examples of how we've served Brooklyn's diverse communities
+        </p>
+        
+        <div class="grid lg:grid-cols-3 gap-8">
+          {brooklynCaseStudies.map((study, index) => (
+            <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <div class="flex items-center mb-4">
+                <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                  <span class="text-primary font-bold text-sm">{index + 1}</span>
+                </div>
+                <h3 class="font-bold text-neutral-900">{study.title}</h3>
+              </div>
+              
+              <div class="space-y-3">
+                <div>
+                  <h4 class="font-semibold text-neutral-800 text-sm mb-1">Challenge:</h4>
+                  <p class="text-neutral-600 text-sm">{study.scenario}</p>
+                </div>
+                
+                <div>
+                  <h4 class="font-semibold text-neutral-800 text-sm mb-1">Solution:</h4>
+                  <p class="text-neutral-600 text-sm">{study.solution}</p>
+                </div>
+                
+                <div>
+                  <h4 class="font-semibold text-success text-sm mb-1">Result:</h4>
+                  <p class="text-neutral-600 text-sm">{study.outcome}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brooklyn Neighborhoods Section -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center font-display">
+          Serving All Brooklyn Neighborhoods
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">North Brooklyn</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Williamsburg</li>
+              <li>• Greenpoint</li>
+              <li>• Bushwick</li>
+              <li>• East Williamsburg</li>
+              <li>• Ridgewood</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Central Brooklyn</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Bedford-Stuyvesant</li>
+              <li>• Crown Heights</li>
+              <li>• Prospect Heights</li>
+              <li>• Clinton Hill</li>
+              <li>• Fort Greene</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">South Brooklyn</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Park Slope</li>
+              <li>• Gowanus</li>
+              <li>• Carroll Gardens</li>
+              <li>• Cobble Hill</li>
+              <li>• Boerum Hill</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Brooklyn Heights & Downtown</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Brooklyn Heights</li>
+              <li>• DUMBO</li>
+              <li>• Vinegar Hill</li>
+              <li>• Downtown Brooklyn</li>
+              <li>• Fulton Ferry</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Southwest Brooklyn</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Bay Ridge</li>
+              <li>• Dyker Heights</li>
+              <li>• Bensonhurst</li>
+              <li>• Gravesend</li>
+              <li>• Coney Island</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Southeast Brooklyn</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Flatbush</li>
+              <li>• Midwood</li>
+              <li>• Sheepshead Bay</li>
+              <li>• Brighton Beach</li>
+              <li>• Marine Park</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Document Types Section -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center font-display">
+          Documents We Notarize in Brooklyn
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-xl p-6 border border-neutral-200">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-4">Business Documents</h3>
+            <ul class="text-neutral-700 space-y-2">
+              <li>• Corporate resolutions and bylaws</li>
+              <li>• Business contracts and agreements</li>
+              <li>• Employment verification documents</li>
+              <li>• Vendor agreements and contracts</li>
+              <li>• Business loan documents</li>
+              <li>• Partnership agreements</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-4">Personal & Legal Documents</h3>
+            <ul class="text-neutral-700 space-y-2">
+              <li>• Powers of attorney</li>
+              <li>• Wills and estate planning documents</li>
+              <li>• Real estate closing documents</li>
+              <li>• Affidavits and sworn statements</li>
+              <li>• Immigration documents</li>
+              <li>• School and medical records</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <RelatedMobileNotaryLinks current="brooklyn" />
+
+  <!-- Legal Disclaimer -->
+  <section class="py-8 bg-neutral-100">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-sm text-neutral-600">
+          <strong>New York | Miami</strong><br/>
+          Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+        </p>
+        <p class="text-xs text-neutral-500 mt-4">
+          The information on this website is for general informational purposes only and is not legal advice.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

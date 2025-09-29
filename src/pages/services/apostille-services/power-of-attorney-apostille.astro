@@ -1,0 +1,402 @@
+---
+// power-of-attorney-apostille.astro - Power of Attorney Apostille Service Page
+export const prerender = true;
+
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../../components/seo/BreadcrumbSchema.astro';
+import LocalBusinessSchema from '../../../components/seo/LocalBusinessSchema.astro';
+import ServiceCard from '../../../components/content/ServiceCard.astro';
+import FAQ from '../../../components/interactive/FAQ.astro';
+import siteData from '../../../data/siteData.json';
+
+const title = "Power of Attorney Apostille - Fast Service | Notary911";
+const description = "Get your Power of Attorney apostilled quickly and professionally. We offer same-day expedited service for POA authentication in New York City. Professional handling for international legal proceedings.";
+
+const breadcrumbItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Apostille Services', href: '/services/apostille-services/' },
+  { label: 'Power of Attorney Apostille', href: '/services/apostille-services/power-of-attorney-apostille/' }
+];
+
+// Structured data for Power of Attorney apostille service
+const powerOfAttorneyApostilleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Power of Attorney Apostille Service",
+  "description": "Professional apostille service for Power of Attorney documents for international use",
+  "serviceType": "Document Authentication",
+  "url": "https://notary911.com/services/apostille-services/power-of-attorney-apostille/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Notary911",
+    "url": "https://notary911.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New York City",
+      "addressRegion": "NY",
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "New York City",
+    "containedInPlace": {
+      "@type": "State",
+      "name": "New York"
+    }
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "310.50",
+    "priceCurrency": "USD",
+    "description": "First document apostille service",
+    "url": "https://notary911.com/services/apostille-services/power-of-attorney-apostille/"
+  },
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://notary911.com/services/apostille-services/power-of-attorney-apostille/",
+    "serviceSmsNumber": "+1-646-350-2807"
+  }
+};
+
+const faqData = [
+  {
+    question: "How long does the Power of Attorney apostille process take?",
+    answer: "Our standard turnaround is 1 business day for expedited service. The regular process through the state can take several weeks by mail. We handle the entire process including notarization and NYS Department of State submission."
+  },
+  {
+    question: "Why do I need an apostille for my Power of Attorney?",
+    answer: "If you plan to use a POA abroad, it must be notarized and apostilled. An apostille verifies the document's authenticity and the official who issued it, making it legal for use in countries that are part of the Hague Apostille Convention."
+  },
+  {
+    question: "What are common reasons for needing a POA apostille?",
+    answer: "Common reasons include traveling abroad for medical reasons, buying or selling property overseas, and opening bank accounts or managing finances abroad. The apostilled POA authorizes someone to act on your behalf in another country."
+  },
+  {
+    question: "What does an apostille do for my Power of Attorney?",
+    answer: "An apostille verifies signatures and seals, bypasses the need for further authentication from foreign embassies, and provides global recognition in over 100 countries that are part of the Hague Convention."
+  },
+  {
+    question: "Do you offer both notarization and apostille services?",
+    answer: "Yes, Notary911 offers mobile notary and apostille services in one package. We can notarize your Power of Attorney and then handle the apostille process, making it a convenient one-step solution."
+  }
+];
+---
+
+<Layout title={title} description={description} canonical="https://notary911.com/services/apostille-services/power-of-attorney-apostille/">
+  <Breadcrumbs items={breadcrumbItems} />
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <LocalBusinessSchema businessType="Notary" />
+  
+  <!-- Structured Data -->
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(powerOfAttorneyApostilleSchema)}></script>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-primary/5 to-secondary/5 py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Power of Attorney Apostille Service
+          </span>
+        </h1>
+        <p class="text-xl text-neutral-600 mb-8">
+          Professional apostille service for Power of Attorney documents. 
+          Get your POA authenticated for international use with same-day expedited service.
+        </p>
+        
+        <!-- Key Stats -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">$310.50</div>
+            <div class="text-sm text-neutral-600">First document</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">1 business day</div>
+            <div class="text-sm text-neutral-600">Expedited turnaround</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">100+</div>
+            <div class="text-sm text-neutral-600">Countries recognized</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            Reserve Your Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href="/quote"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+            </svg>
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        
+        <!-- Introduction -->
+        <div class="prose prose-lg max-w-none mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">
+            We offer 1 business day Power of Attorney apostille service in New York City
+          </h2>
+          <p class="text-lg text-neutral-600 mb-6">
+            A Power of Attorney (POA) is a crucial legal document that authorizes a designated agent to act on someone's behalf 
+            in specific situations. It is not just a piece of paper but a bridge of trust that empowers the agent to make crucial 
+            decisions when the individual cannot do so themselves.
+          </p>
+          <p class="text-lg text-neutral-600">
+            If you plan to use a POA abroad, it must be notarized and apostilled. An apostille is a certificate that verifies 
+            the document's authenticity and the official who issued it, making it legal for use in countries that are part of 
+            the Hague Apostille Convention.
+          </p>
+        </div>
+
+        <!-- Why You Need It -->
+        <div class="bg-white rounded-xl p-8 shadow-sm border mb-12">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6">Why Do You Need It?</h3>
+          
+          <div class="grid md:grid-cols-3 gap-6 mb-6">
+            <div class="text-center">
+              <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <h4 class="font-semibold text-neutral-900 mb-2">Medical Decisions</h4>
+              <p class="text-sm text-neutral-600">
+                If you need someone to make medical decisions overseas, your POA must be apostilled.
+              </p>
+            </div>
+
+            <div class="text-center">
+              <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <h4 class="font-semibold text-neutral-900 mb-2">Property Transactions</h4>
+              <p class="text-sm text-neutral-600">
+                An apostilled POA can authorize someone to handle real estate transactions on your behalf in another country.
+              </p>
+            </div>
+
+            <div class="text-center">
+              <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"/>
+                </svg>
+              </div>
+              <h4 class="font-semibold text-neutral-900 mb-2">Financial Management</h4>
+              <p class="text-sm text-neutral-600">
+                If you want someone to manage your finances while you're away, an apostilled POA will be necessary.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+            <h4 class="font-semibold text-blue-900 mb-3">You may need an apostille for the POA in the following circumstances:</h4>
+            <ol class="space-y-2 text-sm text-blue-800">
+              <li class="flex items-start">
+                <span class="text-blue-600 mr-2 font-bold">1.</span>
+                <span><strong>Traveling abroad for medical reasons:</strong> If you need someone to make medical decisions overseas, your POA must be apostilled.</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-blue-600 mr-2 font-bold">2.</span>
+                <span><strong>Buying or selling property overseas:</strong> An apostille POA can authorize someone to handle real estate transactions on your behalf in another country.</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-blue-600 mr-2 font-bold">3.</span>
+                <span><strong>Opening a bank account or managing finances abroad:</strong> If you want someone to manage your finances while you're away, an apostilled POA will be necessary.</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- What is an Apostille -->
+        <div class="bg-white rounded-xl p-8 shadow-sm border mb-12">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6">What is an Apostille?</h3>
+          <p class="text-neutral-600 mb-6">
+            An apostille is a type of certification that authenticates the validity of a public document for use in a foreign country. 
+            It's like a legal translation that verifies the officialness of your document, making it understandable and accepted by authorities abroad.
+          </p>
+          
+          <h4 class="text-xl font-semibold text-neutral-900 mb-4">Here's a Breakdown of What an Apostille Does:</h4>
+          
+          <div class="space-y-4">
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div>
+                <h5 class="font-semibold text-neutral-900 mb-1">Verifies signatures and seals</h5>
+                <p class="text-sm text-neutral-600">
+                  An apostille confirms the authenticity of the signature and seal of the official who issued the public document. 
+                  This assures foreign authorities that the document is genuine and hasn't been tampered with.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div>
+                <h5 class="font-semibold text-neutral-900 mb-1">Bypass further authentication</h5>
+                <p class="text-sm text-neutral-600">
+                  With an apostille, the document doesn't need additional authentication from the foreign country's embassy or consulate. 
+                  This streamlines the process and saves you time and hassle.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div>
+                <h5 class="font-semibold text-neutral-900 mb-1">Global Recognition</h5>
+                <p class="text-sm text-neutral-600">
+                  Apostilles are recognized in all countries that are part of the 1961 additional authentication, which covers over 100 countries worldwide. 
+                  This means your apostilled document will be accepted in many nations.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notary911 Benefits -->
+        <div class="bg-white rounded-xl p-8 shadow-sm border mb-12">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6">Notary911: A One-Step Solution for Notarizing and Apostille the POA</h3>
+          
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <h4 class="text-lg font-semibold text-neutral-900 mb-4">Convenience and Efficiency:</h4>
+              <ul class="space-y-3 text-sm text-neutral-600">
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  <span><strong>Saves time and effort:</strong> Navigating the apostille process can be complex and time-consuming, involving contacting the proper government agencies, preparing paperwork, and understanding specific requirements. Notary apostille services take care of all these steps, freeing time and minimizing stress.</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  <span><strong>Faster processing:</strong> Notary apostille services often have established relationships with government agencies and expertise, potentially leading to shorter turnaround times than you might experience.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="text-lg font-semibold text-neutral-900 mb-4">Expertise and Accuracy:</h4>
+              <ul class="space-y-3 text-sm text-neutral-600">
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  <span><strong>Reduces risk of errors:</strong> Even slight mistakes in the apostille application can delay or invalidate the process. Notary apostille services have the knowledge and experience to ensure your application is filled out correctly and meets all requirements.</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  <span><strong>Guidance and support:</strong> They can answer your questions, clarify any uncertainties, and guide you through the process, providing valuable support and peace of mind.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+            <h4 class="font-semibold text-green-900 mb-2">Additional Benefits:</h4>
+            <ul class="space-y-1 text-sm text-green-800">
+              <li>• <strong>Multiple document support:</strong> Notary911 handles many other document types besides POAs, making them a one-stop shop for all your apostille needs.</li>
+              <li>• <strong>Security and tracking:</strong> Our services ensure the safe handling of sensitive documents and offer tracking options to follow your application's progress.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <FAQ faqs={faqData} />
+
+  <!-- Related Services -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 text-center mb-12">
+          Related Apostille Services
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <ServiceCard
+            service={{
+              id: "birth-certificate-apostille",
+              name: "Birth Certificate Apostille",
+              description: "Get your NYC birth certificate apostilled for international use with fast turnaround service.",
+              icon: "👶",
+              price: "$310.50",
+              url: "/services/apostille-services/nyc-birth-certificate-apostille/",
+              features: [
+                "Long-form and short-form certificates",
+                "Same-day expedited service",
+                "Hague Convention compliant",
+                "Professional authentication"
+              ]
+            }}
+          />
+          <ServiceCard
+            service={{
+              id: "marriage-certificate-apostille",
+              name: "Marriage Certificate Apostille",
+              description: "Professional apostille service for NYC marriage certificates with same-day expedited processing.",
+              icon: "💍",
+              price: "$310.50",
+              url: "/services/apostille-services/nyc-marriage-certificate-apostille/",
+              features: [
+                "Extended certified copies",
+                "Fast processing",
+                "Certified authentication",
+                "International use"
+              ]
+            }}
+          />
+          <ServiceCard
+            service={{
+              id: "death-certificate-apostille",
+              name: "Death Certificate Apostille",
+              description: "Professional apostille service for NYC death certificates with same-day expedited processing.",
+              icon: "📋",
+              price: "$310.50",
+              url: "/services/apostille-services/nyc-death-certificate-apostille/",
+              features: [
+                "Estate settlement support",
+                "Fast processing",
+                "Certified authentication",
+                "Expert handling"
+              ]
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,325 @@
+---
+// Mobile Notary Service Overview Page
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../../components/seo/BreadcrumbSchema.astro';
+import RelatedMobileNotaryLinks from '../../../components/content/RelatedMobileNotaryLinks.astro';
+import siteData from '../../../data/siteData.json';
+
+// Page metadata
+const pageTitle = "Mobile Notary Services in New York City and Miami | Notary911";
+const pageDescription = "Professional mobile notary services with extended evening and weekend availability in NYC and Miami. Licensed, insured, and certified notaries come to your location.";
+const canonicalURL = "https://notary911.com/services/mobile-notary/overview";
+
+// Breadcrumb data
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Services", url: "/services" },
+  { name: "Mobile Notary Service", url: "/services/mobile-notary" },
+  { name: "Overview", url: "/services/mobile-notary/overview" }
+];
+
+// Schema.org markup for the service page
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Mobile Notary Services",
+  "description": "Professional mobile notary services with extended evening and weekend availability in New York City and Miami. We come to your location for convenient document notarization.",
+  "provider": {
+    "@type": "Organization",
+    "name": siteData.business.name,
+    "@id": "https://notary911.com/#organization"
+  },
+  "url": "https://notary911.com/services/mobile-notary/overview/",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Manhattan"
+    },
+    {
+      "@type": "City", 
+      "name": "Brooklyn"
+    },
+    {
+      "@type": "City",
+      "name": "Queens"
+    },
+    {
+      "@type": "City",
+      "name": "Bronx"
+    },
+    {
+      "@type": "City",
+      "name": "Staten Island"
+    },
+    {
+      "@type": "City",
+      "name": "Miami"
+    }
+  ],
+  "serviceType": "Mobile Notary Service",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "url": "https://notary911.com/services/mobile-notary/overview/",
+    "availability": "https://schema.org/InStock"
+  },
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://notary911.com/book-appointment",
+    "serviceName": "Online Booking"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Mobile Notary Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Document Notarization",
+          "description": "Professional notarization of legal documents"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Mobile Notary Service",
+          "description": "We come to your location for convenience"
+        }
+      }
+    ]
+  }
+};
+---
+
+<Layout 
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonicalURL}
+  schema={serviceSchema}
+>
+  
+  <!-- Hero Section -->
+  <section class="relative py-16 bg-gradient-to-br from-primary/5 via-white to-secondary/5">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <Breadcrumbs items={breadcrumbs} />
+        <BreadcrumbSchema items={breadcrumbs} />
+        
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight font-display">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Mobile Notary Services in New York City and Miami
+          </span>
+        </h1>
+        
+        <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+          Notary911 is the ideal solution for all your notarization needs, providing convenient, discreet mobile notary services with extended evening and weekend availability in New York City and Miami.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            Schedule Your Appointment
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href="/contact"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-primary bg-white border-2 border-primary hover:bg-primary hover:text-white rounded-lg transition-all duration-200"
+          >
+            Get Your Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Main Content Section -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center font-display">
+          #1 Mobile Notary Service in New York City and Miami
+        </h2>
+        
+        <div class="prose prose-lg max-w-none">
+          <p class="text-lg text-neutral-700 mb-6 leading-relaxed">
+            Since 2015, we have provided notarization services for various documents, including powers of attorney, affidavits, real estate documents, estate planning documents, apostilles, immigration documents, financial agreements, contracts, and more.
+          </p>
+          
+          <p class="text-lg text-neutral-700 mb-6 leading-relaxed">
+            As a mobile notary service, we don't require you to visit a physical office. We can meet you anywhere in <a href="/services/mobile-notary/manhattan/" class="text-accent hover:text-accent/80 font-medium">Manhattan</a>, <a href="/services/mobile-notary/brooklyn/" class="text-accent hover:text-accent/80 font-medium">Brooklyn</a>, <a href="/services/mobile-notary/staten-island/" class="text-accent hover:text-accent/80 font-medium">Staten Island</a>, <a href="/services/mobile-notary/bronx/" class="text-accent hover:text-accent/80 font-medium">the Bronx</a> and <a href="/services/mobile-notary/miami/" class="text-accent hover:text-accent/80 font-medium">Miami, FL</a>. Whether you need a notary for a single document or many documents, we're committed to meeting and exceeding your mobile notary and apostille needs.
+          </p>
+          
+          <p class="text-lg text-neutral-700 mb-6 leading-relaxed">
+            We can come to your home, office, law firm, hospital, rehabilitation facility, or any other place of business or residence.
+          </p>
+          
+          <p class="text-lg text-neutral-700 mb-8 leading-relaxed">
+            We provide notarization and <a href="/services/apostille-services/" class="text-primary hover:text-primary/80 font-medium">apostille services</a> for <a href="/services/apostille-services/nyc-birth-certificate-apostille/" class="text-primary hover:text-primary/80 font-medium">birth</a> and <a href="/services/apostille-services/nyc-marriage-certificate-apostille/" class="text-primary hover:text-primary/80 font-medium">marriage certificates</a>, <a href="/services/apostille-services/power-of-attorney-apostille/" class="text-primary hover:text-primary/80 font-medium">powers of attorney</a>, <a href="/services/apostille-services/school-records-apostille/" class="text-primary hover:text-primary/80 font-medium">school diplomas</a>, contracts, and more.
+          </p>
+          
+          <div class="text-center">
+            <a 
+              href="/contact"
+              class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+            >
+              Contact Us
+              <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Features Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center font-display">
+          Your Mobile Notary Service - 7 Days a Week
+        </h2>
+        
+        <p class="text-lg text-neutral-700 mb-8 text-center leading-relaxed">
+          As one of the few mobile notary organizations in New York City, we operate seven days a week.
+        </p>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Professional Excellence</h3>
+            </div>
+            <p class="text-neutral-700">
+              Our skilled and professional notary team is attentive to all circumstances and prioritizes customer satisfaction.
+            </p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Professional Service</h3>
+            </div>
+            <p class="text-neutral-700">
+              We provide professional notary services with quality assurance and reliable service delivery.
+            </p>
+          </div>
+        </div>
+        
+        <div class="mt-8 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-xl p-6 border border-primary/20">
+          <h3 class="text-xl font-semibold text-neutral-900 mb-4 text-center">
+            Licensed, Insured & Certified
+          </h3>
+          <p class="text-neutral-700 text-center">
+            We are licensed by the <a href="https://dos.ny.gov/notary-public" class="text-secondary hover:text-secondary/80 font-medium" target="_blank" rel="noopener noreferrer">Secretary of State in New York</a> and <a href="https://notaries.dos.state.fl.us/" class="text-secondary hover:text-secondary/80 font-medium" target="_blank" rel="noopener noreferrer">Florida</a>, insured, and certified by the <a href="https://www.nationalnotary.org/" class="text-secondary hover:text-secondary/80 font-medium" target="_blank" rel="noopener noreferrer">National Notary Association</a>.
+          </p>
+        </div>
+        
+        <div class="text-center mt-8">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+          >
+            Schedule Your Appointment
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Areas Section -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 font-display">
+          Service Areas
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-4">New York</h3>
+            <ul class="text-neutral-700 space-y-2">
+              <li><a href="/services/mobile-notary/manhattan/" class="text-accent hover:text-accent/80 font-medium">Manhattan</a></li>
+              <li><a href="/services/mobile-notary/brooklyn/" class="text-accent hover:text-accent/80 font-medium">Brooklyn</a></li>
+              <li><a href="/services/mobile-notary/queens/" class="text-accent hover:text-accent/80 font-medium">Queens</a></li>
+              <li><a href="/services/mobile-notary/bronx/" class="text-accent hover:text-accent/80 font-medium">Bronx</a></li>
+              <li><a href="/services/mobile-notary/staten-island/" class="text-accent hover:text-accent/80 font-medium">Staten Island</a></li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-4">Florida</h3>
+            <ul class="text-neutral-700 space-y-2">
+              <li>Miami</li>
+              <li>Miami-Dade County</li>
+              <li>Broward County</li>
+              <li>Palm Beach County</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/contact"
+            class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+          >
+            Contact Us
+          </a>
+          
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-6 py-3 border border-primary text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors"
+          >
+            Make a Payment
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <RelatedMobileNotaryLinks current="overview" />
+
+  <!-- Legal Disclaimer Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+          <h2 class="text-2xl font-bold text-neutral-900 mb-4 font-display">
+            Important Legal Information
+          </h2>
+          
+          <div class="prose prose-sm max-w-none text-neutral-700">
+            <p class="mb-4">
+              <strong>Notary911 LLC is not a law firm;</strong> we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+            </p>
+            
+            <p>
+              The information on this website is for general informational purposes only and is not legal advice.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

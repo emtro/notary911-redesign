@@ -1,0 +1,140 @@
+---
+// FAQs Page - Unique content with FAQ schema
+import Layout from '../../components/layout/Layout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import { canonicalFor } from '../../lib/env';
+
+const title = 'Notary and Apostille FAQs';
+const description = 'Frequently asked questions about mobile notary services, apostilles, and document notarization in NYC and Miami. Get answers to common questions about our extended hours services.';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Resources', url: '/resources' },
+  { name: 'FAQs', url: '/resources/faqs' }
+];
+
+const faqData = [
+  {
+    question: "What are your operating hours?",
+    answer: "We operate Monday through Friday from 9 AM to 9:30 PM, and Saturday through Sunday from 10 AM to 9 PM. We also provide emergency services outside these hours when needed."
+  },
+  {
+    question: "Do you visit hospitals or jails?",
+    answer: "Yes. We handle bedside and facility notarizations at hospitals, nursing homes, correctional facilities, and other institutions throughout our service areas."
+  },
+  {
+    question: "How do I book mobile notary service?",
+    answer: "You can book our mobile notary services by calling us, filling out our online form, or using our booking system. We'll confirm your appointment and provide all necessary details."
+  },
+  {
+    question: "What documents can you notarize?",
+    answer: "We can notarize most legal documents including power of attorney, wills, contracts, affidavits, real estate documents, and business agreements. Some documents may have specific requirements."
+  },
+  {
+    question: "How long does an apostille take?",
+    answer: "Standard apostille processing takes 1-2 business days. We offer same-day expedited service for urgent needs. Rush services are available for an additional fee."
+  },
+  {
+    question: "Do I need to make an appointment?",
+    answer: "While appointments are recommended for guaranteed availability, we also accept same-day requests. Book online or call us directly for immediate service needs."
+  },
+  {
+    question: "What areas do you serve?",
+    answer: "We serve all five boroughs of NYC (Manhattan, Brooklyn, Queens, Bronx, Staten Island) and Miami. Service areas may extend beyond city limits for additional fees."
+  },
+  {
+    question: "What should I bring for notarization?",
+    answer: "Bring a valid government-issued photo ID, the document to be notarized, and any required witnesses. We'll guide you through the specific requirements for your document type."
+  }
+];
+
+// FAQ Schema for structured data
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqData.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+---
+
+<Layout 
+  title={title}
+  description={description}
+  canonical={canonicalFor('/resources/faqs')}
+  schema={faqSchema}
+>
+  <main class="min-h-screen bg-white">
+    <!-- Hero Section -->
+    <section class="relative py-16 bg-gradient-to-br from-primary/5 via-white to-secondary/5">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <Breadcrumbs items={breadcrumbs} />
+          
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight font-display">
+            <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              {title}
+            </span>
+          </h1>
+          
+          <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+            Get answers to the most common questions about our mobile notary services, apostilles, and document notarization in NYC and Miami.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-8 bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+          <div class="space-y-6">
+            {faqData.map((faq, index) => (
+              <div class="bg-white border border-neutral-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+                <h3 class="text-lg font-semibold text-neutral-900 mb-3">
+                  {faq.question}
+                </h3>
+                <p class="text-neutral-700 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-br from-primary/5 to-secondary/5">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">
+            Still Have Questions?
+          </h2>
+          <p class="text-xl text-neutral-700 mb-8">
+            Our team is here to help. Contact us for personalized assistance with your notary needs.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a 
+              href="/contact" 
+              class="inline-flex items-center justify-center px-8 py-4 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+            >
+              Contact Us
+            </a>
+            <a 
+              href="/book-appointment" 
+              class="inline-flex items-center justify-center px-8 py-4 bg-white text-primary font-semibold rounded-xl border-2 border-primary hover:bg-primary hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+            >
+              Book Appointment
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,70 @@
+---
+// ReviewSchema.astro - Review and AggregateRating schema component
+import JsonLd from './JsonLd.astro';
+
+interface Review {
+  author: string;
+  rating: number;
+  reviewBody: string;
+  datePublished?: string;
+}
+
+interface Props {
+  reviews: Review[];
+  aggregateRating?: {
+    ratingValue: number;
+    reviewCount: number;
+    bestRating?: number;
+    worstRating?: number;
+  };
+  businessName?: string;
+}
+
+const { reviews, aggregateRating, businessName = "Notary911 LLC" } = Astro.props;
+
+// Individual review schemas
+const reviewSchemas = reviews.map(review => ({
+  "@context": "https://schema.org",
+  "@type": "Review",
+  "author": {
+    "@type": "Person",
+    "name": review.author
+  },
+  "reviewRating": {
+    "@type": "Rating",
+    "ratingValue": review.rating,
+    "bestRating": 5,
+    "worstRating": 1
+  },
+  "reviewBody": review.reviewBody,
+  "datePublished": review.datePublished || new Date().toISOString().split('T')[0],
+  "itemReviewed": {
+    "@type": "LocalBusiness",
+    "name": businessName
+  }
+}));
+
+// Aggregate rating schema
+const aggregateRatingSchema = aggregateRating ? {
+  "@context": "https://schema.org",
+  "@type": "AggregateRating",
+  "ratingValue": aggregateRating.ratingValue,
+  "reviewCount": aggregateRating.reviewCount,
+  "bestRating": aggregateRating.bestRating || 5,
+  "worstRating": aggregateRating.worstRating || 1,
+  "itemReviewed": {
+    "@type": "LocalBusiness",
+    "name": businessName
+  }
+} : null;
+
+// Combine all schemas
+const allSchemas = [...reviewSchemas];
+if (aggregateRatingSchema) {
+  allSchemas.push(aggregateRatingSchema);
+}
+---
+
+{allSchemas.map((schema, index) => (
+  <JsonLd schema={schema} />
+))}

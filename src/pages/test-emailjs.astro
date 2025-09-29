@@ -1,0 +1,214 @@
+---
+import Layout from '../components/layout/Layout.astro';
+---
+
+<Layout title="EmailJS Test - Notary911" canonical="https://notary911.com/test-emailjs" noindex={true}>
+  <main class="min-h-screen bg-gray-50 py-12">
+    <div class="container mx-auto px-4 max-w-2xl">
+      <div class="bg-white rounded-lg shadow-lg p-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">EmailJS Configuration Test</h1>
+        
+        <div id="test-results" class="mb-6">
+          <div id="loading" class="hidden">
+            <div class="flex items-center">
+              <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              <span>Testing EmailJS configuration...</span>
+            </div>
+          </div>
+          
+          <div id="success" class="hidden bg-green-50 border border-green-200 rounded-lg p-4">
+            <div class="flex items-center">
+              <svg class="w-5 h-5 text-green-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              <span class="text-green-800 font-medium">EmailJS configuration is working correctly!</span>
+            </div>
+          </div>
+          
+          <div id="error" class="hidden bg-red-50 border border-red-200 rounded-lg p-4">
+            <div class="flex items-start">
+              <svg class="w-5 h-5 text-red-600 mr-2 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+              </svg>
+              <div>
+                <span class="text-red-800 font-medium block">EmailJS configuration error:</span>
+                <span id="error-message" class="text-red-700 text-sm"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="space-y-4">
+          <button 
+            id="test-btn" 
+            class="w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            Test EmailJS Configuration
+          </button>
+          
+          <button 
+            id="test-form-btn" 
+            class="w-full bg-green-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-green-700 transition-colors"
+          >
+            Test Contact Form Submission
+          </button>
+          
+          <button 
+            id="connectivity-btn" 
+            class="w-full bg-purple-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-purple-700 transition-colors"
+          >
+            Test EmailJS Connectivity
+          </button>
+        </div>
+        
+        <div class="mt-8 p-4 bg-gray-50 rounded-lg">
+          <h3 class="font-semibold text-gray-900 mb-2">Current Configuration:</h3>
+          <div class="text-sm text-gray-600 space-y-1">
+            <div>Service ID: <code class="bg-gray-200 px-1 rounded">service_m72vb7ilJS</code></div>
+            <div>Template ID: <code class="bg-gray-200 px-1 rounded">template_ek3mq2m</code></div>
+            <div>Public Key: <code class="bg-gray-200 px-1 rounded">AaR6otvfLJlQS1upm</code></div>
+          </div>
+          <div class="mt-3 p-2 bg-blue-50 border border-blue-200 rounded">
+            <p class="text-xs text-blue-800">
+              <strong>💡 Debug Tip:</strong> Open your browser's Developer Tools (F12) and check the Console tab for detailed error information when testing.
+            </p>
+          </div>
+        </div>
+        
+        <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+          <h3 class="font-semibold text-yellow-800 mb-2">Troubleshooting Steps:</h3>
+          <ol class="text-sm text-yellow-700 space-y-1 list-decimal list-inside">
+            <li>Check your EmailJS dashboard to ensure the service and template exist</li>
+            <li>Verify your template has all the required variables</li>
+            <li>Make sure your domain is verified in EmailJS (if required)</li>
+            <li>Check the browser console for detailed error messages</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', async function() {
+    const testBtn = document.getElementById('test-btn');
+    const testFormBtn = document.getElementById('test-form-btn');
+    const connectivityBtn = document.getElementById('connectivity-btn');
+    const loading = document.getElementById('loading');
+    const success = document.getElementById('success');
+    const error = document.getElementById('error');
+    const errorMessage = document.getElementById('error-message');
+    
+    function showLoading() {
+      loading.classList.remove('hidden');
+      success.classList.add('hidden');
+      error.classList.add('hidden');
+    }
+    
+    function showSuccess() {
+      loading.classList.add('hidden');
+      success.classList.remove('hidden');
+      error.classList.add('hidden');
+    }
+    
+    function showError(message) {
+      loading.classList.add('hidden');
+      success.classList.add('hidden');
+      error.classList.remove('hidden');
+      errorMessage.textContent = message;
+    }
+    
+    testBtn.addEventListener('click', async function() {
+      showLoading();
+      
+      try {
+        const { testEmailJSConfig } = await import('../lib/emailjs.js');
+        const result = await testEmailJSConfig();
+        
+        if (result.success) {
+          showSuccess();
+        } else {
+          showError(result.error || 'Test failed');
+        }
+      } catch (err) {
+        showError(err.message || 'Failed to load EmailJS test function');
+      }
+    });
+    
+    testFormBtn.addEventListener('click', async function() {
+      showLoading();
+      
+      try {
+        const { sendContactEmail } = await import('../lib/emailjs.js');
+        
+        const testData = {
+          firstName: 'Test',
+          lastName: 'User',
+          email: 'test@example.com',
+          phone: '555-123-4567',
+          serviceType: 'Mobile Notary Service',
+          zipcode: '10001',
+          requestedDate: '',
+          documentType: 'Test Document',
+          message: 'This is a test form submission',
+          smsOptin: 'No'
+        };
+        
+        const result = await sendContactEmail(testData);
+        
+        if (result.success) {
+          showSuccess();
+          console.log('Test form submission successful, contact ref:', result.contactRef);
+        } else {
+          showError(result.error || 'Form submission failed');
+        }
+      } catch (err) {
+        showError(err.message || 'Failed to test form submission');
+      }
+    });
+    
+    connectivityBtn.addEventListener('click', async function() {
+      showLoading();
+      
+      try {
+        // Test basic connectivity to EmailJS API
+        console.log('🌐 Testing EmailJS API connectivity...');
+        
+        const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            service_id: 'service_m72vb7ilJS',
+            template_id: 'template_ek3mq2m',
+            user_id: 'AaR6otvfLJlQS1upm',
+            template_params: {
+              test: 'connectivity'
+            }
+          })
+        });
+        
+        console.log('📡 EmailJS API response status:', response.status);
+        console.log('📡 EmailJS API response headers:', Object.fromEntries(response.headers.entries()));
+        
+        const responseText = await response.text();
+        console.log('📡 EmailJS API response body:', responseText);
+        
+        if (response.ok) {
+          showSuccess();
+          console.log('✅ EmailJS API connectivity test successful');
+        } else {
+          showError(`EmailJS API returned ${response.status}: ${responseText}`);
+        }
+        
+      } catch (err) {
+        console.error('❌ EmailJS connectivity test failed:', err);
+        showError(`Connectivity test failed: ${err.message}`);
+      }
+    });
+  });
+</script>

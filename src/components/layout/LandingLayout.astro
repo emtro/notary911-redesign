@@ -1,0 +1,65 @@
+---
+// Minimal Landing Page Layout - No Navigation, Clean Design
+import SEOHead from '../seo/SEOHead.astro';
+import LocalBusinessSchema from '../seo/LocalBusinessSchema.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  schema?: any;
+  pageType?: string;
+}
+
+const { 
+  title, 
+  description, 
+  canonical, 
+  ogImage,
+  ogType = 'website',
+  schema,
+  pageType = 'landing'
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <SEOHead 
+      title={title}
+      description={description}
+      canonical={canonical}
+      ogImage={ogImage}
+      ogType={ogType}
+      schema={schema}
+      pageType={pageType}
+    />
+    <LocalBusinessSchema />
+  </head>
+  <body class="h-full bg-white text-neutral-900 antialiased">
+    <main>
+      <slot />
+    </main>
+    
+    <!-- Minimal Footer - Just Contact Info -->
+    <footer class="bg-neutral-50 border-t border-neutral-200 py-8">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <div class="text-sm text-neutral-600">
+            <p class="mb-2">
+              <strong>Notary911</strong> - Professional Mobile Notary Services
+            </p>
+            <p class="mb-2">
+              Serving New York City and Miami with Licensed, Insured Notaries
+            </p>
+            <p class="text-xs text-neutral-500">
+              Available Monday-Friday 9 AM-9:30 PM, Saturday-Sunday 10 AM-9 PM
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

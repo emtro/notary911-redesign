@@ -1,0 +1,621 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../components/layout/Layout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import LocalSEOMeta from '../../components/seo/LocalSEOMeta.astro';
+import LocalBusinessSchema from '../../components/seo/LocalBusinessSchema.astro';
+import FAQ from '../../components/interactive/FAQ.astro';
+import siteData from '../../data/siteData.json';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const locations = await getCollection('locations');
+  return locations.map((location) => ({
+    params: { slug: location.slug },
+    props: { location },
+  }));
+}
+
+const { location } = Astro.props;
+const data = location.data;
+
+// Generate breadcrumb data
+const breadcrumbData = [
+  { name: 'Locations', url: '/locations/' },
+  { name: data.city, url: `/locations/${location.slug}/` }
+];
+
+// Location-specific content and FAQs
+const locationContent = {
+  manhattan: {
+    uniqueFeatures: "Financial District expertise, Wall Street proximity, corporate document specialists",
+    popularServices: "Real estate closings, corporate documents, international business transactions",
+    localInsights: "We understand Manhattan's fast-paced business environment and can accommodate tight schedules around Wall Street and Midtown meetings.",
+    faqs: [
+      {
+        question: `How quickly can you arrive in Manhattan?`,
+        answer: `We typically arrive within 1–2 hours in Manhattan, with Financial District and Midtown locations often serviced within 45 minutes during business hours. Emergency same-day service is available with extended hours.`
+      },
+      {
+        question: 'Do you handle Wall Street corporate documents?',
+        answer: 'Yes, we specialize in corporate documents, securities filings, and financial transactions. Our notaries are experienced with Wall Street requirements and can meet at NYSE, Federal Hall, or your office.'
+      },
+      {
+        question: 'Can you meet at One World Trade Center or other Financial District locations?',
+        answer: 'Absolutely. We regularly meet clients at One World Trade Center, Brookfield Place, and other Financial District locations. We know the security protocols and can coordinate with building management.'
+      },
+      {
+        question: 'Do you handle real estate closings in Manhattan?',
+        answer: 'Yes, we specialize in Manhattan real estate closings, including co-op and condo transactions. We can meet at law offices, title companies, or your preferred location.'
+      },
+      {
+        question: 'What about international document authentication?',
+        answer: 'We handle both New York state and federal apostilles for international use. Our courier service can process documents at the appropriate agencies in Manhattan and Albany.'
+      }
+    ]
+  },
+  brooklyn: {
+    uniqueFeatures: "Brooklyn Bridge area expertise, diverse neighborhood coverage, family business specialists",
+    popularServices: "Family documents, immigration papers, real estate transactions, small business needs",
+    localInsights: "We understand Brooklyn's diverse communities and can provide services in multiple languages. We're familiar with local courthouses and government offices.",
+    faqs: [
+      {
+        question: `How quickly can you arrive in Brooklyn?`,
+        answer: `We typically arrive within 1–2 hours in Brooklyn, with Downtown Brooklyn and Brooklyn Heights often serviced within 45 minutes. We cover all neighborhoods from DUMBO to Coney Island.`
+      },
+      {
+        question: 'Do you serve the Brooklyn Bridge area?',
+        answer: 'Yes, we frequently meet clients near the Brooklyn Bridge, DUMBO, and Brooklyn Heights. Popular meeting spots include Borough Hall plaza and the arch in DUMBO.'
+      },
+      {
+        question: 'Can you handle immigration documents?',
+        answer: 'Yes, we notarize immigration documents, affidavits, and translations. We understand the requirements for USCIS and other immigration processes.'
+      },
+      {
+        question: 'Do you work with Brooklyn courthouses?',
+        answer: 'We regularly meet clients at Kings County Supreme Court, Civil Court, and other Brooklyn courthouses. We know the procedures and can coordinate with court schedules.'
+      },
+      {
+        question: 'What languages do you support for translations?',
+        answer: 'We provide certified translations in Spanish, Russian, Chinese, Arabic, and many other languages commonly spoken in Brooklyn communities.'
+      }
+    ]
+  },
+  miami: {
+    uniqueFeatures: "International business hub, Latin American document expertise, bilingual services",
+    popularServices: "International business documents, immigration papers, real estate closings, Latin American transactions",
+    localInsights: "We understand Miami's international business environment and can provide services in Spanish and other languages. We're familiar with local courthouses and government centers.",
+    faqs: [
+      {
+        question: `How quickly can you arrive in Miami?`,
+        answer: `We typically arrive 90 minutes from your call in Miami. We cover all areas from Brickell to Coconut Grove.`
+      },
+      {
+        question: 'Do you handle international business documents?',
+        answer: 'Yes, we specialize in international business documents, including those for Latin American markets. We can handle apostilles and certified translations for international use.'
+      },
+      {
+        question: 'Can you meet at Miami-Dade County Courthouse?',
+        answer: 'Absolutely. We regularly meet clients at Miami County Courthouse, the Wilkie D. Ferguson Jr. U.S. Courthouse, and other government buildings in Downtown Miami.'
+      },
+      {
+        question: 'Do you provide Spanish language services?',
+        answer: 'Yes, we provide notary services in Spanish and can handle Spanish-language documents. Our team includes bilingual notaries familiar with Latin American document requirements.'
+      },
+      {
+        question: 'What about real estate closings in Miami?',
+        answer: 'We handle Miami real estate closings, including luxury properties in Brickell, Coconut Grove, and other areas. We can meet at law offices, title companies, or your preferred location.'
+      }
+    ]
+  },
+  queens: {
+    uniqueFeatures: "JFK Airport area expertise, diverse immigrant communities, multilingual services",
+    popularServices: "Immigration documents, international travel papers, family reunification documents",
+    localInsights: "We serve Queens' diverse communities and understand the unique needs of immigrant families. We can provide services in multiple languages and are familiar with local government offices.",
+    faqs: [
+      {
+        question: `How quickly can you arrive in Queens?`,
+        answer: `We typically arrive within 1–2 hours in Queens, with Long Island City and Flushing often serviced within 45 minutes. We cover all areas from Astoria to Jamaica.`
+      },
+      {
+        question: 'Do you serve the JFK Airport area?',
+        answer: 'Yes, we frequently meet clients near JFK Airport and can accommodate travelers with urgent document needs. We understand airport security requirements and timing constraints.'
+      },
+      {
+        question: 'Can you handle immigration and family reunification documents?',
+        answer: 'Yes, we specialize in immigration documents, family reunification papers, and USCIS requirements. We understand the complex documentation needed for immigration processes.'
+      },
+      {
+        question: 'Do you provide services in multiple languages?',
+        answer: 'Yes, we provide notary services in Spanish, Chinese, Korean, Hindi, and many other languages commonly spoken in Queens communities.'
+      },
+      {
+        question: 'Can you meet at Queens courthouses?',
+        answer: 'We regularly meet clients at Queens County Supreme Court, Civil Court, and other Queens courthouses. We know the procedures and can coordinate with court schedules.'
+      }
+    ]
+  },
+  bronx: {
+    uniqueFeatures: "Yankee Stadium area expertise, community-focused services, accessible locations",
+    popularServices: "Community documents, family papers, small business needs, government assistance documents",
+    localInsights: "We understand the Bronx's community needs and can provide accessible services at convenient locations. We're familiar with local government offices and community centers.",
+    faqs: [
+      {
+        question: `How quickly can you arrive in the Bronx?`,
+        answer: `We typically arrive within 1–2 hours in the Bronx, with South Bronx and Fordham areas often serviced within 45 minutes. We cover all areas from Mott Haven to Riverdale.`
+      },
+      {
+        question: 'Do you serve the Yankee Stadium area?',
+        answer: 'Yes, we frequently meet clients near Yankee Stadium and can accommodate event-related document needs. We know the area well and can suggest convenient meeting locations.'
+      },
+      {
+        question: 'Can you handle community and family documents?',
+        answer: 'Yes, we specialize in community documents, family papers, and government assistance documents. We understand the needs of Bronx families and can provide compassionate service.'
+      },
+      {
+        question: 'Do you work with local community organizations?',
+        answer: 'Yes, we partner with local community organizations and can provide services at community centers, senior centers, and other accessible locations throughout the Bronx.'
+      },
+      {
+        question: 'What about small business documents?',
+        answer: 'We handle small business documents, contracts, and legal papers. We understand the needs of Bronx entrepreneurs and can provide flexible scheduling.'
+      }
+    ]
+  },
+  "staten-island": {
+    uniqueFeatures: "Ferry terminal access, suburban community focus, family business specialists",
+    popularServices: "Family documents, real estate transactions, small business needs, government documents",
+    localInsights: "We understand Staten Island's suburban character and can provide services at convenient locations including the ferry terminal and local business districts.",
+    faqs: [
+      {
+        question: `How quickly can you arrive in Staten Island?`,
+        answer: `We typically arrive within 1–2 hours in Staten Island, with St. George and New Dorp areas often serviced within 45 minutes. We cover all areas from the North Shore to Tottenville.`
+      },
+      {
+        question: 'Do you serve the Staten Island Ferry terminal area?',
+        answer: 'Yes, we frequently meet clients near the Staten Island Ferry terminal and can accommodate commuters with document needs. We know the area well and can suggest convenient meeting locations.'
+      },
+      {
+        question: 'Can you handle real estate transactions?',
+        answer: 'Yes, we specialize in Staten Island real estate transactions, including single-family homes and condos. We can meet at law offices, title companies, or your preferred location.'
+      },
+      {
+        question: 'Do you work with local businesses?',
+        answer: 'Yes, we serve Staten Island businesses and can provide notary services for contracts, legal documents, and business transactions. We understand local business needs and can provide flexible scheduling.'
+      },
+      {
+        question: 'What about family and personal documents?',
+        answer: 'We handle all types of family and personal documents, including wills, powers of attorney, and personal affidavits. We provide compassionate service for sensitive family matters.'
+      }
+    ]
+  },
+  "new-york-city": {
+    uniqueFeatures: "Comprehensive NYC coverage, all boroughs expertise, corporate and personal services",
+    popularServices: "All notary services, apostilles, translations, real estate, corporate documents",
+    localInsights: "We provide comprehensive notary services across all five boroughs of New York City, with deep knowledge of local requirements and convenient meeting locations.",
+    faqs: [
+      {
+        question: `Do you serve all five boroughs of New York City?`,
+        answer: `Yes, we provide <a href='/services/mobile-notary/' class='text-primary hover:text-primary/80 font-medium'>mobile notary services</a> throughout <a href='/services/mobile-notary/manhattan/' class='text-primary hover:text-primary/80 font-medium'>Manhattan</a>, <a href='/services/mobile-notary/brooklyn/' class='text-primary hover:text-primary/80 font-medium'>Brooklyn</a>, <a href='/services/mobile-notary/queens/' class='text-primary hover:text-primary/80 font-medium'>Queens</a>, the <a href='/services/mobile-notary/bronx/' class='text-primary hover:text-primary/80 font-medium'>Bronx</a>, and <a href='/services/mobile-notary/staten-island/' class='text-primary hover:text-primary/80 font-medium'>Staten Island</a>. We can meet you anywhere in NYC within 1-2 hours.`
+      },
+      {
+        question: 'What types of documents do you notarize?',
+        answer: 'We notarize all types of documents including real estate closings, corporate documents, personal affidavits, immigration papers, and international documents requiring <a href="/services/apostille-services/" class="text-primary hover:text-primary/80 font-medium">apostilles</a>.'
+      },
+      {
+        question: 'Do you handle international document authentication?',
+        answer: 'Yes, we handle both New York state and federal <a href="/services/apostille-services/" class="text-primary hover:text-primary/80 font-medium">apostilles</a> for international use. We can process documents at the appropriate agencies in NYC and Albany.'
+      },
+      {
+        question: 'Can you meet at courthouses and government offices?',
+        answer: 'We regularly meet clients at all NYC courthouses, government offices, and federal buildings. We know the procedures and can coordinate with official schedules.'
+      },
+      {
+        question: 'What about emergency or after-hours service?',
+        answer: 'We provide emergency notary services with extended hours throughout NYC. Contact us for availability and scheduling.'
+      }
+    ]
+  }
+};
+
+// Get location-specific content
+const locationData = locationContent[location.slug] || locationContent["new-york-city"];
+const locationFAQs = locationData.faqs;
+
+const geoCoordinates = data.geo?.latitude && data.geo?.longitude
+  ? { latitude: data.geo.latitude, longitude: data.geo.longitude }
+  : siteData.business.locations.nyc.coordinates;
+
+const formatAreaName = (slug: string) => slug
+  .split('-')
+  .map(segment => segment.charAt(0).toUpperCase() + segment.slice(1))
+  .join(' ');
+
+const siblingAreas = Array.isArray(data.siblings) ? data.siblings : [];
+const serviceAreaNames = [data.city, ...siblingAreas.map(formatAreaName)];
+
+const websiteOrigin = siteData.business.website.replace(/\/$/, '');
+const sameAsUrls = [data.notary, data.apostille, data.translation]
+  .filter((value): value is string => Boolean(value))
+  .map((path) => `${websiteOrigin}${path.startsWith('/') ? path : `/${path}`}`);
+---
+
+<Layout 
+  title={data.seo.title}
+  description={data.seo.description}
+  canonical={data.seo.canonical}
+>
+  <Breadcrumbs items={breadcrumbData} />
+  <LocalSEOMeta 
+    city={data.city}
+    state={data.state}
+    coordinates={geoCoordinates}
+    serviceArea={serviceAreaNames}
+  />
+  <LocalBusinessSchema 
+    businessType="Notary"
+    name={`Notary911 - ${data.city}`}
+    description={data.seo.description}
+    url={`${websiteOrigin}/locations/${location.slug}/`}
+    address={{
+      addressLocality: data.city,
+      addressRegion: data.state,
+      addressCountry: 'US'
+    }}
+    geo={geoCoordinates}
+    serviceAreas={serviceAreaNames}
+    sameAs={sameAsUrls}
+  />
+  
+  <!-- Hero Section -->
+  <section class="py-16 bg-gradient-to-br from-primary/5 to-white relative overflow-hidden">
+    <!-- Animated background elements -->
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute -top-40 -right-40 w-80 h-80 bg-primary/5 rounded-full animate-pulse"></div>
+      <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-secondary/5 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+    </div>
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl sm:text-5xl font-bold mb-6 leading-tight font-display animate-fade-in-up">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Mobile Notary, Apostille, and Translation Services in {data.city}, {data.state}
+          </span>
+        </h1>
+        
+        <p class="text-xl text-neutral-700 mb-8 leading-relaxed animate-fade-in-up" style="animation-delay: 0.2s;">
+          {locationData.localInsights} Professional mobile notary, apostille, and certified translation services in {data.city}. 
+          Meet near {data.landmarks.slice(0,2).join(' and ')} or along {data.streets.slice(0,2).join(' / ')}.
+        </p>
+        
+        <!-- Trust indicators -->
+        <div class="flex flex-wrap justify-center gap-6 mb-8">
+          <div class="flex items-center text-neutral-600 animate-fade-in-up hover:scale-105 transition-transform duration-300" style="animation-delay: 0.4s;">
+            <svg class="w-5 h-5 mr-2 text-success animate-bounce" style="animation-delay: 0.6s; animation-duration: 2s;" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Licensed & Insured Since 2015</span>
+          </div>
+          <div class="flex items-center text-neutral-600 animate-fade-in-up hover:scale-105 transition-transform duration-300" style="animation-delay: 0.5s;">
+            <svg class="w-5 h-5 mr-2 text-success animate-bounce" style="animation-delay: 0.7s; animation-duration: 2s;" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Always on time</span>
+          </div>
+          <div class="flex items-center text-neutral-600 animate-fade-in-up hover:scale-105 transition-transform duration-300" style="animation-delay: 0.6s;">
+            <svg class="w-5 h-5 mr-2 text-success animate-bounce" style="animation-delay: 0.8s; animation-duration: 2s;" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Professional & Discreet</span>
+          </div>
+          <div class="flex items-center text-neutral-600 animate-fade-in-up hover:scale-105 transition-transform duration-300" style="animation-delay: 0.7s;">
+            <svg class="w-5 h-5 mr-2 text-success animate-bounce" style="animation-delay: 0.9s; animation-duration: 2s;" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Always On Time</span>
+          </div>
+        </div>
+        
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-all duration-300 hover:scale-105 hover:shadow-xl animate-fade-in-up group"
+            style="animation-delay: 0.8s;"
+          >
+            Book Service Now
+            <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          <a 
+            href="/quote"
+            class="inline-flex items-center px-8 py-4 border border-primary text-primary hover:bg-primary hover:text-white font-semibold rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg animate-fade-in-up group"
+            style="animation-delay: 1s;"
+          >
+            <svg class="mr-2 w-5 h-5 group-hover:rotate-12 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+            </svg>
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <style>
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-fade-in-up {
+      animation: fade-in-up 0.8s ease-out forwards;
+      opacity: 0;
+    }
+  </style>
+  
+  <!-- Unique Features Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-8">
+          What Makes Our {data.city} Services Special?
+        </h2>
+        
+        <div class="bg-gradient-to-r from-primary/5 to-secondary/5 rounded-2xl p-8 mb-12">
+          <div class="text-center">
+            <h3 class="text-2xl font-semibold text-neutral-900 mb-4">
+              {locationData.uniqueFeatures}
+            </h3>
+            <p class="text-lg text-neutral-700 mb-4">
+              Popular services: {locationData.popularServices}
+            </p>
+            <p class="text-neutral-600">
+              {locationData.localInsights}
+            </p>
+          </div>
+        </div>
+        
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Why Choose Our {data.city} Services?
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Local Expertise</h3>
+            <p class="text-neutral-600">
+              Our notaries know {data.city} well, including popular meeting locations like {data.landmarks.slice(0,2).join(' and ')}.
+            </p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Fast Response</h3>
+            <p class="text-neutral-600">
+              Quick arrival times in {data.city} with local notaries who can reach you within 1-2 hours in most areas.
+            </p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Licensed Professionals</h3>
+            <p class="text-neutral-600">
+              All notaries are licensed, bonded, and insured in {data.state}. Experienced with local legal requirements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Service Areas -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Our Services in {data.city}
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-6">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Mobile Notary</h3>
+            </div>
+            <p class="text-neutral-600 mb-4">
+              Professional <a href="/services/mobile-notary/" class="text-primary hover:text-primary/80 font-medium">notary services</a> at your location in {data.city}. We come to you with extended hours and licensed, insured notaries.
+            </p>
+            <ul class="text-sm text-neutral-500 space-y-1 mb-4">
+              <li>• Same-day availability</li>
+              <li>• All document types</li>
+              <li>• Licensed professionals</li>
+            </ul>
+            <a 
+              href={data.notary || "/services/mobile-notary/"}
+              class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+            >
+              View Service Details
+              <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+              </svg>
+            </a>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-6">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Apostille Services</h3>
+            </div>
+            <p class="text-neutral-600 mb-4">
+              Document authentication for international use. Fast and reliable apostille services with courier handling.
+            </p>
+            <ul class="text-sm text-neutral-500 space-y-1 mb-4">
+              <li>• State & federal apostilles</li>
+              <li>• Courier service</li>
+              <li>• Document tracking</li>
+            </ul>
+            <a 
+              href={data.apostille || "/services/apostille-services/"}
+              class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+            >
+              View Service Details
+              <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+              </svg>
+            </a>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-6">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Translation Services</h3>
+            </div>
+            <p class="text-neutral-600 mb-4">
+              Certified translations with notarization. Multiple languages available for legal and personal documents.
+            </p>
+            <ul class="text-sm text-neutral-500 space-y-1 mb-4">
+              <li>• Certified translations</li>
+              <li>• Multiple languages</li>
+              <li>• Notarized translations</li>
+            </ul>
+            <a 
+              href={data.translation || "/services/translation-services/"}
+              class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+            >
+              View Service Details
+              <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Where We Meet Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Where We Meet in {data.city}
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-neutral-50 rounded-xl p-6">
+            <h3 class="font-semibold mb-4 text-neutral-900">Landmarks</h3>
+            <ul class="text-sm text-neutral-600 space-y-2">
+              {data.landmarks.slice(0, 5).map(landmark => (
+                <li>• {landmark}</li>
+              ))}
+            </ul>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-xl p-6">
+            <h3 class="font-semibold mb-4 text-neutral-900">Courthouses</h3>
+            <ul class="text-sm text-neutral-600 space-y-2">
+              {data.courthouses.slice(0, 5).map(courthouse => (
+                <li>• {courthouse}</li>
+              ))}
+            </ul>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-xl p-6">
+            <h3 class="font-semibold mb-4 text-neutral-900">Hospitals</h3>
+            <ul class="text-sm text-neutral-600 space-y-2">
+              {data.hospitals.slice(0, 5).map(hospital => (
+                <li>• {hospital}</li>
+              ))}
+            </ul>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-xl p-6">
+            <h3 class="font-semibold mb-4 text-neutral-900">Universities</h3>
+            <ul class="text-sm text-neutral-600 space-y-2">
+              {data.universities.slice(0, 5).map(university => (
+                <li>• {university}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  
+  <!-- FAQ Section -->
+  <FAQ 
+    faqs={locationFAQs}
+    title={`${data.city} Service FAQs`}
+    description={`Frequently asked questions about our mobile notary, apostille, and translation services in ${data.city}`}
+  />
+  
+  <!-- CTA Section -->
+  <section class="py-16 bg-primary text-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl font-bold mb-4">
+          Ready for Service in {data.city}?
+        </h2>
+        <p class="text-xl text-primary-100 mb-8">
+          Book online now or call for immediate assistance. Available with extended hours in {data.city}.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-colors"
+          >
+            Book Service Now
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href="/quote"
+            class="inline-flex items-center px-8 py-4 bg-white text-primary font-semibold rounded-lg hover:bg-neutral-50 transition-colors"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+            </svg>
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

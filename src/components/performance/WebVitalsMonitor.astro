@@ -1,0 +1,217 @@
+---
+// WebVitalsMonitor.astro - Real-time Core Web Vitals monitoring
+---
+
+<script>
+  // Web Vitals monitoring with enhanced INP tracking
+  (function() {
+    'use strict';
+    
+    let vitalsData = {};
+    
+    // Enhanced INP tracking
+    function trackInteractions() {
+      let interactionCount = 0;
+      
+      const observeInteractions = new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (entry.interactionId) {
+            interactionCount++;
+            
+            // Track slow interactions (INP optimization)
+            if (entry.duration > 200) {
+              console.warn('Slow interaction detected:', {
+                type: entry.name,
+                duration: entry.duration,
+                target: entry.target?.tagName || 'unknown',
+                timestamp: entry.startTime
+              });
+              
+              // Send to analytics for monitoring
+              if (typeof gtag !== 'undefined') {
+                gtag('event', 'slow_interaction', {
+                  interaction_type: entry.name,
+                  duration: Math.round(entry.duration),
+                  custom_parameter: entry.target?.tagName || 'unknown'
+                });
+              }
+            }
+          }
+        }
+      });
+      
+      observeInteractions.observe({ type: 'event', buffered: true });
+    }
+    
+    // CLS tracking with detailed attribution
+    function trackCLS() {
+      let clsValue = 0;
+      let clsEntries = [];
+      
+      const observer = new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (!entry.hadRecentInput) {
+            clsValue += entry.value;
+            clsEntries.push({
+              value: entry.value,
+              sources: entry.sources?.map(source => ({
+                element: source.node?.tagName || 'unknown',
+                rect: source.currentRect
+              })) || []
+            });
+          }
+        }
+      });
+      
+      observer.observe({ type: 'layout-shift', buffered: true });
+      
+      // Report CLS periodically
+      setInterval(() => {
+        if (clsValue > 0.1) {
+          console.warn('High CLS detected:', {
+            value: clsValue,
+            entries: clsEntries.slice(-5) // Last 5 entries
+          });
+        }
+      }, 5000);
+    }
+    
+    // LCP optimization tracking
+    function trackLCP() {
+      const observer = new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        const lastEntry = entries[entries.length - 1];
+        
+        vitalsData.lcp = {
+          value: lastEntry.startTime,
+          element: lastEntry.element?.tagName || 'unknown',
+          url: lastEntry.url || 'inline',
+          size: lastEntry.size
+        };
+        
+        // Log slow LCP
+        if (lastEntry.startTime > 2500) {
+          console.warn('Slow LCP detected:', vitalsData.lcp);
+        }
+      });
+      
+      observer.observe({ type: 'largest-contentful-paint', buffered: true });
+    }
+    
+    // TTFB tracking
+    function trackTTFB() {
+      const observer = new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (entry.name === location.href) {
+            const ttfb = entry.responseStart - entry.requestStart;
+            vitalsData.ttfb = ttfb;
+            
+            if (ttfb > 600) {
+              console.warn('Slow TTFB detected:', ttfb);
+            }
+          }
+        }
+      });
+      
+      observer.observe({ type: 'navigation', buffered: true });
+    }
+    
+    // Resource loading optimization
+    function optimizeResourceLoading() {
+      // Preload critical resources based on user behavior
+      const criticalResources = [
+        '/images/logo.svg'
+      ];
+      
+      // Intersection observer for lazy loading optimization
+      const imageObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            if (img.dataset.src) {
+              img.src = img.dataset.src;
+              img.removeAttribute('data-src');
+              imageObserver.unobserve(img);
+            }
+          }
+        });
+      }, {
+        rootMargin: '50px 0px',
+        threshold: 0.1
+      });
+      
+      // Observe all lazy images
+      document.querySelectorAll('img[data-src]').forEach(img => {
+        imageObserver.observe(img);
+      });
+    }
+    
+    // Initialize monitoring
+    function init() {
+      trackInteractions();
+      trackCLS();
+      trackLCP();
+      trackTTFB();
+      optimizeResourceLoading();
+      
+      // Load Web Vitals library for comprehensive monitoring
+      if (typeof window !== 'undefined') {
+        import('https://unpkg.com/web-vitals@3/dist/web-vitals.attribution.js')
+          .then(({ onCLS, onINP, onLCP, onFCP, onTTFB }) => {
+            function sendToAnalytics(metric) {
+              // Send to Google Analytics
+              if (typeof gtag !== 'undefined') {
+                gtag('event', metric.name, {
+                  value: Math.round(metric.name === 'CLS' ? metric.value * 1000 : metric.value),
+                  metric_id: metric.id,
+                  navigation_type: metric.navigationType || 'unknown'
+                });
+              }
+              
+              // Console logging for development
+              console.log(`${metric.name}:`, {
+                value: metric.value,
+                rating: metric.rating,
+                attribution: metric.attribution
+              });
+              
+              // Store for debugging
+              vitalsData[metric.name.toLowerCase()] = {
+                value: metric.value,
+                rating: metric.rating,
+                attribution: metric.attribution
+              };
+            }
+            
+            onCLS(sendToAnalytics);
+            onINP(sendToAnalytics);
+            onLCP(sendToAnalytics);
+            onFCP(sendToAnalytics);
+            onTTFB(sendToAnalytics);
+          })
+          .catch(error => {
+            console.warn('Web Vitals library failed to load:', error);
+          });
+      }
+      
+      // Make vitals data available globally for debugging
+      window.getVitalsData = () => vitalsData;
+    }
+    
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+
+<!-- Performance hints for the browser -->
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="dns-prefetch" href="//www.google-analytics.com">
+<link rel="dns-prefetch" href="//unpkg.com">
+
+<!-- Preconnect to critical domains -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.google-analytics.com" crossorigin>

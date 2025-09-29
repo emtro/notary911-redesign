@@ -1,0 +1,224 @@
+---
+// Mobile Notary at the Hospital - Blog Post
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import ResponsiveImage from '../../../components/optimized/ResponsiveImage.astro';
+import BreadcrumbSchema from '../../../components/seo/BreadcrumbSchema.astro';
+
+// Page metadata for SEO
+const pageTitle = "Mobile Notary at the Hospital: Emergency Notarization Services | Notary911";
+const pageDescription = "When medical emergencies strike, you need a mobile notary at the hospital. Learn about emergency notarization services for medical documents, power of attorney, and critical legal papers.";
+const canonicalURL = "https://notary911.com/resources/blog/mobile-notary-at-the-hospital";
+const publishDate = "2025-08-25";
+const featuredImage = "https://notary911.com/wp-content/uploads/2025/01/hospital-notary-1.webp";
+
+// Breadcrumb data
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Resources", url: "/resources" },
+  { name: "Blog", url: "/resources/blog" },
+  { name: "Mobile Notary at the Hospital", url: "/resources/blog/mobile-notary-at-the-hospital" }
+];
+
+// Schema.org markup for the blog post
+const blogPostSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": pageTitle,
+  "description": pageDescription,
+  "image": featuredImage,
+  "author": {
+    "@type": "Organization",
+    "name": "Notary911"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Notary911",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://notary911.com/images/logo.svg"
+    }
+  },
+  "datePublished": publishDate,
+  "dateModified": publishDate,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": canonicalURL
+  }
+};
+---
+
+<Layout 
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonicalURL}
+  ogImage={featuredImage}
+  ogType="article"
+  schema={blogPostSchema}
+>
+  <!-- Hero Section -->
+  <section class="relative py-16 bg-gradient-to-br from-primary/5 via-white to-secondary/5">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <Breadcrumbs items={breadcrumbs} />
+        <BreadcrumbSchema items={breadcrumbs} />
+        
+        <div class="text-center mb-8">
+          <span class="inline-block px-4 py-2 bg-primary/10 text-primary text-sm font-semibold rounded-full mb-4">
+            Emergency Services
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight font-display">
+            <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              Mobile Notary at the Hospital
+            </span>
+          </h1>
+          <p class="text-xl text-neutral-700 mb-6 leading-relaxed">
+            When medical emergencies strike, you need a mobile notary at the hospital. Learn about emergency notarization services for medical documents, power of attorney, and critical legal papers.
+          </p>
+          <div class="flex items-center justify-center text-sm text-neutral-500">
+            <span>{new Date(publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+            <span class="mx-2">•</span>
+            <span>8-12 min read</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Image -->
+  <section class="py-8 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <ResponsiveImage 
+          src={featuredImage}
+          alt="Mobile notary services at hospital for emergency document notarization"
+          width={800}
+          height={400}
+          sizes="(max-width: 1024px) 100vw, 800px"
+          class="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-xl shadow-lg"
+          priority={true}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Content -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <article class="prose prose-lg max-w-none">
+          
+          <h2>When Medical Emergencies Require Legal Documents</h2>
+          <p>Medical emergencies don't wait for business hours. When you or a loved one is hospitalized and needs critical legal documents notarized, time is of the essence. A mobile notary at the hospital can provide the essential services you need when you need them most.</p>
+
+          <h2>Common Hospital Notarization Needs</h2>
+          <p>Hospitals often require notarized documents for various medical and legal purposes. Here are the most common situations where you might need a mobile notary at the hospital:</p>
+
+          <h3>Power of Attorney Documents</h3>
+          <p>When a patient cannot make medical decisions for themselves, a power of attorney document may be required. This legal document must be notarized to be valid and enforceable.</p>
+
+          <h3>Medical Consent Forms</h3>
+          <p>Certain medical procedures or treatments may require notarized consent forms, especially for patients who cannot provide consent themselves.</p>
+
+          <h3>Living Wills and Advance Directives</h3>
+          <p>These important documents outline a patient's wishes for medical care and must be properly notarized to ensure they are legally binding.</p>
+
+          <h3>Insurance and Financial Documents</h3>
+          <p>Insurance claims, beneficiary designations, and other financial documents often require notarization, especially in emergency situations.</p>
+
+          <h2>Why Choose a Mobile Notary for Hospital Services</h2>
+          <p>Mobile notary services are specifically designed for situations like hospital visits where traditional notary services are not available or convenient.</p>
+
+          <h3>24/7 Availability</h3>
+          <p>Medical emergencies can happen at any time. A mobile notary can provide services outside of normal business hours, including evenings, weekends, and holidays.</p>
+
+          <h3>Hospital-Accessible</h3>
+          <p>Mobile notaries are familiar with hospital procedures and can navigate the complex environment to provide services at the patient's bedside or in designated areas.</p>
+
+          <h3>Compassionate Service</h3>
+          <p>Understanding the stress and urgency of medical situations, mobile notaries provide compassionate, efficient service to help families during difficult times.</p>
+
+          <h2>What to Expect from Hospital Notary Services</h2>
+          <p>When you request mobile notary services at a hospital, here's what you can expect:</p>
+
+          <h3>Quick Response Time</h3>
+          <p>Most mobile notary services can arrive at the hospital within 1-2 hours of your request, depending on location and availability.</p>
+
+          <h3>Proper Identification</h3>
+          <p>The notary will verify the identity of all parties involved using government-issued photo identification.</p>
+
+          <h3>Document Review</h3>
+          <p>The notary will review all documents to ensure they are complete and ready for notarization before proceeding.</p>
+
+          <h3>Professional Notarization</h3>
+          <p>All documents will be properly notarized according to state laws and regulations, ensuring they are legally valid.</p>
+
+          <h2>Preparing for Hospital Notarization</h2>
+          <p>To ensure a smooth notarization process at the hospital, consider these preparation steps:</p>
+
+          <h3>Gather Required Documents</h3>
+          <p>Have all necessary documents ready and ensure they are complete before the notary arrives.</p>
+
+          <h3>Prepare Identification</h3>
+          <p>Ensure all parties have valid government-issued photo identification available.</p>
+
+          <h3>Coordinate with Hospital Staff</h3>
+          <p>Inform hospital staff about the notary visit and ensure they can accommodate the notarization process.</p>
+
+          <h3>Have Witnesses Ready</h3>
+          <p>Some documents may require witnesses. Have appropriate witnesses available if needed.</p>
+
+          <h2>Emergency Notary Services in New York</h2>
+          <p>For residents of New York, emergency mobile notary services are available throughout the state, including:</p>
+
+          <ul>
+            <li>New York City (Manhattan, Brooklyn, Queens, Bronx, Staten Island)</li>
+            <li>Long Island</li>
+            <li>Westchester County</li>
+            <li>Upstate New York</li>
+          </ul>
+
+          <h2>Cost of Hospital Notary Services</h2>
+          <p>Mobile notary services for hospital visits typically include:</p>
+
+          <ul>
+            <li>Travel fees to the hospital location</li>
+            <li>After-hours or emergency service fees</li>
+            <li>Standard notarization fees per signature</li>
+            <li>Additional fees for complex documents or multiple signatures</li>
+          </ul>
+
+          <h2>Conclusion</h2>
+          <p>When medical emergencies require legal document notarization, mobile notary services at the hospital provide essential support during difficult times. With 24/7 availability, compassionate service, and expertise in hospital procedures, these services ensure that critical legal documents can be properly notarized when time is of the essence.</p>
+
+          <p>If you find yourself in need of emergency notarization services at a hospital, don't hesitate to contact a mobile notary service immediately. They understand the urgency of medical situations and are prepared to provide the professional, efficient service you need.</p>
+
+        </article>
+
+        <!-- CTA Section -->
+        <div class="mt-16 bg-gradient-to-r from-primary/5 to-secondary/5 rounded-xl p-8 text-center">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-4">
+            Need Emergency Notary Services?
+          </h3>
+          <p class="text-neutral-700 mb-6">
+            Our mobile notary services are available 24/7 for hospital visits and emergency situations.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a 
+              href="/book-appointment"
+              class="inline-flex items-center px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+            >
+              Book Emergency Service
+            </a>
+            <a 
+              href="/contact"
+              class="inline-flex items-center px-8 py-4 border-2 border-primary text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors"
+            >
+              Contact Us Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,129 @@
+---
+// ServiceSchema.astro - Enhanced Service schema component
+import JsonLd from './JsonLd.astro';
+import siteData from '../../data/siteData.json';
+
+interface OpeningHoursSpec {
+  dayOfWeek: string[];
+  opens: string;
+  closes: string;
+}
+
+interface Props {
+  serviceName: string;
+  serviceType: string;
+  serviceUrl: string;
+  description?: string;
+  areaServed?: string[];
+  hoursAvailable?: OpeningHoursSpec[];
+  offers?: Array<{
+    name: string;
+    description: string;
+    price?: string;
+    priceCurrency?: string;
+  }>;
+}
+
+const { 
+  serviceName, 
+  serviceType, 
+  serviceUrl, 
+  description = "Professional notary services",
+  areaServed = ["New York City", "Miami"],
+  hoursAvailable,
+  offers = []
+} = Astro.props;
+
+const defaultHours: OpeningHoursSpec[] = [
+  {
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "21:30"
+  },
+  {
+    dayOfWeek: ["Saturday", "Sunday"],
+    opens: "10:00",
+    closes: "21:00"
+  }
+];
+
+const resolvedHours = hoursAvailable && hoursAvailable.length > 0 ? hoursAvailable : defaultHours;
+
+// Main service schema
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": serviceName,
+  "description": description,
+  "serviceType": serviceType,
+  "url": serviceUrl,
+  "provider": {
+    "@type": "Notary",
+    "name": siteData.business.name,
+    "url": siteData.business.website,
+    "telephone": siteData.business.phone,
+    "email": siteData.business.email,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "115 Broadway",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10006",
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": areaServed.map(area => ({
+    "@type": "City",
+    "name": area
+  })),
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": serviceUrl,
+    "serviceName": "Online Booking"
+  },
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock",
+    "validFrom": new Date().toISOString().split('T')[0]
+  },
+  "hoursAvailable": resolvedHours.map(spec => ({
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": spec.dayOfWeek,
+    "opens": spec.opens,
+    "closes": spec.closes
+  }))
+};
+
+// Additional offers schema if provided
+const offersSchema = offers.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  "name": `${serviceName} - Additional Services`,
+  "itemListElement": offers.map((offer, index) => ({
+    "@type": "Offer",
+    "position": index + 1,
+    "name": offer.name,
+    "description": offer.description,
+    "availability": "https://schema.org/InStock",
+    "itemOffered": {
+      "@type": "Service",
+      "name": offer.name,
+      "description": offer.description,
+      "provider": {
+        "@type": "Notary",
+        "name": siteData.business.name
+      }
+    }
+  }))
+} : null;
+
+// Combine schemas
+const allSchemas = [serviceSchema];
+if (offersSchema) {
+  allSchemas.push(offersSchema);
+}
+---
+
+{allSchemas.map((schema, index) => (
+  <JsonLd schema={schema} />
+))}

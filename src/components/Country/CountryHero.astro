@@ -1,0 +1,134 @@
+---
+interface Props {
+  name: string;
+  localName?: string;
+  flagAlt?: string;
+  hagueMember: boolean;
+  hagueJoinYear?: number;
+}
+
+const { name, localName, flagAlt, hagueMember, hagueJoinYear } = Astro.props;
+
+// Generate flag emoji based on country name
+const getFlagEmoji = (countryName: string) => {
+  const flagMap: Record<string, string> = {
+    'Spain': '🇪🇸',
+    'Argentina': '🇦🇷',
+    'China': '🇨🇳',
+    'France': '🇫🇷',
+    'Germany': '🇩🇪',
+    'Italy': '🇮🇹',
+    'Portugal': '🇵🇹',
+    'Brazil': '🇧🇷',
+    'Mexico': '🇲🇽',
+    'Canada': '🇨🇦',
+    'United Kingdom': '🇬🇧',
+    'Ireland': '🇮🇪',
+    'Japan': '🇯🇵',
+    'South Korea': '🇰🇷',
+    'Australia': '🇦🇺',
+    'New Zealand': '🇳🇿',
+    'India': '🇮🇳',
+    'Poland': '🇵🇱',
+    'Ukraine': '🇺🇦',
+    'Russia': '🇷🇺',
+    'Turkey': '🇹🇷',
+    'South Africa': '🇿🇦',
+    'Chile': '🇨🇱',
+    'Colombia': '🇨🇴',
+    'Peru': '🇵🇪',
+    'Venezuela': '🇻🇪',
+    'Romania': '🇷🇴',
+    'Bulgaria': '🇧🇬',
+    'Greece': '🇬🇷'
+  };
+  return flagMap[countryName] || '🏳️';
+};
+---
+
+<!-- Hero Section -->
+<section class="py-16 bg-gradient-to-br from-primary/5 to-white">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto text-center">
+      <!-- Flag and Country Info -->
+      <div class="flex justify-center mb-6">
+        <div class="relative group">
+          <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center border-2 border-primary/20 shadow-lg group-hover:scale-110 transition-all duration-300">
+            <span class="text-4xl">{getFlagEmoji(name)}</span>
+          </div>
+          {hagueMember && (
+            <div class="absolute -top-1 -right-1 w-6 h-6 bg-success rounded-full flex items-center justify-center border-2 border-white">
+              <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+          )}
+        </div>
+      </div>
+      
+      <h1 class="text-4xl sm:text-5xl font-bold mb-6 leading-tight font-display">
+        <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+          {hagueMember ? 'Apostille' : 'Document Legalization'} for {name}
+        </span>
+      </h1>
+      
+      {localName && (
+        <p class="text-xl text-neutral-600 mb-6 font-medium">
+          {localName}
+        </p>
+      )}
+      
+      <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+        {hagueMember 
+          ? `Get your documents apostilled for ${name} quickly and reliably. We handle the entire process from notarization to apostille certification with fast turnaround times.`
+          : `Complete document legalization for ${name}. We guide you through the full authentication process including notarization, state authentication, and consulate legalization.`
+        }
+      </p>
+      
+      <!-- Trust indicators -->
+      <div class="flex flex-wrap justify-center gap-6 mb-8">
+        <div class="flex items-center text-neutral-600">
+          <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+          </svg>
+          <span>{hagueMember ? 'Hague Convention Member' : 'Full Legalization'}</span>
+        </div>
+        <div class="flex items-center text-neutral-600">
+          <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+          </svg>
+          <span>Fast Turnaround</span>
+        </div>
+        <div class="flex items-center text-neutral-600">
+          <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+          </svg>
+          <span>Expert Guidance</span>
+        </div>
+      </div>
+      
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a 
+          href="#contact-form"
+          class="inline-flex items-center px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-colors"
+        >
+          Get Started Now
+          <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+          </svg>
+        </a>
+        <a 
+          href="#faq"
+          class="inline-flex items-center px-8 py-4 border border-primary text-primary hover:bg-primary hover:text-white font-semibold rounded-lg transition-colors"
+        >
+          <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+          </svg>
+          View FAQs
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+

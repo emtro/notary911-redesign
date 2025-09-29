@@ -1,0 +1,46 @@
+---
+// OrganizationSchema.astro - Organization and WebSite schema
+import JsonLd from './JsonLd.astro';
+import { ORGANIZATION_DATA } from '../../lib/env';
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": ORGANIZATION_DATA.name,
+  "url": ORGANIZATION_DATA.url,
+  "logo": ORGANIZATION_DATA.logo,
+  "telephone": ORGANIZATION_DATA.telephone,
+  "email": ORGANIZATION_DATA.email,
+  "areaServed": ORGANIZATION_DATA.areaServed,
+  "address": [
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "115 Broadway",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10006",
+      "addressCountry": "US"
+    }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/notary911",
+    "https://www.linkedin.com/company/notary911",
+    "https://twitter.com/notary911"
+  ]
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "url": ORGANIZATION_DATA.url,
+  "name": ORGANIZATION_DATA.name,
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": `${ORGANIZATION_DATA.url}/search?q={query}`,
+    "query-input": "required name=query"
+  }
+};
+---
+
+<JsonLd schema={organizationSchema} />
+<JsonLd schema={websiteSchema} />

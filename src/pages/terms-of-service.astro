@@ -1,0 +1,516 @@
+---
+// terms-of-service.astro - Comprehensive terms of service page
+export const prerender = true;
+
+import Layout from '../components/layout/Layout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+
+const title = "Terms of Service - Notary911 | Legal Terms & Conditions";
+const description = "Read Notary911's Terms of Service. Our comprehensive terms cover service usage, user responsibilities, liability, and legal conditions for notary and apostille services.";
+
+const breadcrumbItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Terms of Service', href: '/terms-of-service' }
+];
+
+// Terms of service schema
+const termsOfServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Terms of Service",
+  "description": "Notary911 Terms of Service - Legal Terms and Conditions",
+  "url": "https://notary911.com/terms-of-service",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "Notary911",
+    "url": "https://notary911.com"
+  }
+};
+---
+
+<Layout 
+  title={title}
+  description={description}
+  canonical="https://notary911.com/terms-of-service"
+  schema={termsOfServiceSchema}
+>
+  <Breadcrumbs items={breadcrumbItems} />
+  
+  <!-- Terms of Service Content -->
+  <main class="min-h-screen bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12">
+          <h1 class="text-4xl md:text-5xl font-bold mb-6 font-display">
+            <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              Terms of Service
+            </span>
+          </h1>
+          <p class="text-xl text-neutral-600 mb-4">
+            Last reviewed: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </p>
+          <p class="text-lg text-neutral-700">
+            Please read these terms carefully before using our services.
+          </p>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="bg-neutral-50 rounded-xl p-8 mb-12">
+          <h2 class="text-2xl font-bold text-neutral-900 mb-6">Table of Contents</h2>
+          <nav class="space-y-2">
+            <a href="#acceptance" class="block text-primary hover:text-primary/80 font-medium">1. Acceptance of Terms</a>
+            <a href="#services" class="block text-primary hover:text-primary/80 font-medium">2. Description of Services</a>
+            <a href="#user-responsibilities" class="block text-primary hover:text-primary/80 font-medium">3. User Responsibilities</a>
+            <a href="#appointments" class="block text-primary hover:text-primary/80 font-medium">4. Appointments and Scheduling</a>
+            <a href="#payments" class="block text-primary hover:text-primary/80 font-medium">5. Payments and Refunds</a>
+            <a href="#liability" class="block text-primary hover:text-primary/80 font-medium">6. Limitation of Liability</a>
+            <a href="#intellectual-property" class="block text-primary hover:text-primary/80 font-medium">7. Intellectual Property</a>
+            <a href="#prohibited-uses" class="block text-primary hover:text-primary/80 font-medium">8. Prohibited Uses</a>
+            <a href="#termination" class="block text-primary hover:text-primary/80 font-medium">9. Termination</a>
+            <a href="#governing-law" class="block text-primary hover:text-primary/80 font-medium">10. Governing Law</a>
+            <a href="#changes" class="block text-primary hover:text-primary/80 font-medium">11. Changes to Terms</a>
+            <a href="#contact" class="block text-primary hover:text-primary/80 font-medium">12. Contact Information</a>
+          </nav>
+        </div>
+
+        <!-- Section 1: Acceptance of Terms -->
+        <section id="acceptance" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">1. Acceptance of Terms</h2>
+          
+          <div class="space-y-4">
+            <p class="text-neutral-700">
+              By accessing or using Notary911's services, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using or accessing this site.
+            </p>
+            
+            <p class="text-neutral-700">
+              These terms apply to all visitors, users, and others who access or use our services. Your use of our services constitutes acceptance of these terms.
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Description of Services -->
+        <section id="services" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">2. Description of Services</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Notary Services</h3>
+              <p class="text-neutral-700 mb-4">
+                Notary911 provides professional notary services including:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Mobile notary services at your location</li>
+                <li>Document notarization and authentication</li>
+                <li>Apostille services for international documents</li>
+                <li>Certified translation services</li>
+                <li>Emergency and after-hours notary services</li>
+                <li>Document preparation assistance</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Service Areas</h3>
+              <p class="text-neutral-700">
+                Our services are available in New York City (all five boroughs) and Miami, Florida. Service availability may vary based on location and scheduling.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Licensing and Certification</h3>
+              <p class="text-neutral-700">
+                All notary services are performed by licensed, bonded, and insured notaries public in accordance with applicable state and federal laws.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: User Responsibilities -->
+        <section id="user-responsibilities" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">3. User Responsibilities</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Accurate Information</h3>
+              <p class="text-neutral-700 mb-4">
+                You are responsible for providing accurate, complete, and current information when:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Creating an account or profile</li>
+                <li>Scheduling appointments</li>
+                <li>Providing document information</li>
+                <li>Making payments</li>
+                <li>Communicating with our staff</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Document Requirements</h3>
+              <p class="text-neutral-700 mb-4">
+                You must ensure that all documents presented for notarization:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Are complete and properly filled out</li>
+                <li>Are not blank or incomplete</li>
+                <li>Do not contain false or misleading information</li>
+                <li>Are legally valid and enforceable</li>
+                <li>Meet all applicable legal requirements</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Identity Verification</h3>
+              <p class="text-neutral-700">
+                You must provide valid government-issued photo identification at the time of notarization. Acceptable forms of ID include driver's license, passport, or state-issued ID card.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Prohibited Activities</h3>
+              <p class="text-neutral-700 mb-4">
+                You agree not to:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Present false or fraudulent documents</li>
+                <li>Attempt to notarize documents for illegal purposes</li>
+                <li>Interfere with or disrupt our services</li>
+                <li>Use our services for any unlawful purpose</li>
+                <li>Attempt to gain unauthorized access to our systems</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Appointments and Scheduling -->
+        <section id="appointments" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">4. Appointments and Scheduling</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Scheduling</h3>
+              <p class="text-neutral-700 mb-4">
+                Appointments can be scheduled through our website, phone, or email. We reserve the right to:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Accept or decline appointment requests</li>
+                <li>Reschedule appointments due to unforeseen circumstances</li>
+                <li>Modify appointment times based on availability</li>
+                <li>Require advance notice for certain services</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Cancellation Policy</h3>
+              <p class="text-neutral-700 mb-4">
+                Cancellation policies vary by service type:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li><strong>Standard Services:</strong> 24-hour notice required for full refund</li>
+                <li><strong>Emergency Services:</strong> 2-hour notice required for full refund</li>
+                <li><strong>Same-Day Services:</strong> 1-hour notice required for full refund</li>
+                <li><strong>No-Show:</strong> Full service fee applies</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Service Availability</h3>
+              <p class="text-neutral-700">
+                While we strive to provide extended service availability, we cannot guarantee that services will be available at all times. Emergency services may be subject to additional fees and availability.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 5: Payments and Refunds -->
+        <section id="payments" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">5. Payments and Refunds</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Payment Terms</h3>
+              <p class="text-neutral-700 mb-4">
+                Payment is required at the time of service unless other arrangements have been made in advance. We accept:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Credit cards (Visa, MasterCard, American Express)</li>
+                <li>Debit cards</li>
+                <li>Digital payment methods (Apple Pay, Google Pay)</li>
+                <li>Bank transfers (for corporate accounts)</li>
+                <li>Cash (exact change required)</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Pricing</h3>
+              <p class="text-neutral-700 mb-4">
+                Service prices are subject to change without notice. Current pricing is available on our website and will be confirmed at the time of booking. Additional fees may apply for:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>After-hours services</li>
+                <li>Emergency or rush services</li>
+                <li>Travel to remote locations</li>
+                <li>Additional document copies</li>
+                <li>Specialized services</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Refund Policy</h3>
+              <p class="text-neutral-700 mb-4">
+                Refunds are provided in the following circumstances:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Service cancellation within the required notice period</li>
+                <li>Service failure due to our error</li>
+                <li>Document rejection due to our mistake</li>
+                <li>Duplicate charges or billing errors</li>
+              </ul>
+              <p class="text-neutral-700 mt-4">
+                Refunds will be processed within 5-10 business days and returned to the original payment method.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 6: Limitation of Liability -->
+        <section id="liability" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">6. Limitation of Liability</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Service Limitations</h3>
+              <p class="text-neutral-700 mb-4">
+                Our liability is limited to the following:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>We are not responsible for the legal validity or enforceability of documents</li>
+                <li>We do not provide legal advice or opinions on document content</li>
+                <li>We are not liable for delays caused by third parties or circumstances beyond our control</li>
+                <li>Our liability is limited to the amount paid for the specific service</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Indemnification</h3>
+              <p class="text-neutral-700">
+                You agree to indemnify and hold harmless Notary911, its officers, directors, employees, and agents from any claims, damages, or expenses arising from your use of our services or violation of these terms.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Insurance Coverage</h3>
+              <p class="text-neutral-700">
+                We maintain professional liability insurance as required by law. Coverage details are available upon request.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 7: Intellectual Property -->
+        <section id="intellectual-property" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">7. Intellectual Property</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Our Content</h3>
+              <p class="text-neutral-700 mb-4">
+                All content on our website, including text, graphics, logos, images, and software, is the property of Notary911 or its licensors and is protected by copyright and other intellectual property laws.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Your Content</h3>
+              <p class="text-neutral-700">
+                You retain ownership of any documents or content you provide to us. By using our services, you grant us a limited license to use such content solely for the purpose of providing our services.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Trademarks</h3>
+              <p class="text-neutral-700">
+                "Notary911" and related trademarks are the property of Notary911. You may not use our trademarks without written permission.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 8: Prohibited Uses -->
+        <section id="prohibited-uses" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">8. Prohibited Uses</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Unlawful Activities</h3>
+              <p class="text-neutral-700 mb-4">
+                You may not use our services for any unlawful purpose or in any way that could damage, disable, or impair our services. Prohibited uses include:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Fraudulent or illegal activities</li>
+                <li>Identity theft or impersonation</li>
+                <li>Money laundering or financial crimes</li>
+                <li>Harassment or threatening behavior</li>
+                <li>Violation of any applicable laws or regulations</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">System Abuse</h3>
+              <p class="text-neutral-700">
+                You may not attempt to gain unauthorized access to our systems, interfere with our operations, or use automated systems to access our services without permission.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 9: Termination -->
+        <section id="termination" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">9. Termination</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Termination by You</h3>
+              <p class="text-neutral-700">
+                You may terminate your use of our services at any time by discontinuing use of our website and services. Cancellation of scheduled appointments must be done according to our cancellation policy.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Termination by Us</h3>
+              <p class="text-neutral-700 mb-4">
+                We may terminate or suspend your access to our services immediately, without prior notice, for any reason, including:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Violation of these terms</li>
+                <li>Fraudulent or illegal activity</li>
+                <li>Non-payment of fees</li>
+                <li>Abuse of our services or staff</li>
+                <li>Any other reason at our sole discretion</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Effect of Termination</h3>
+              <p class="text-neutral-700">
+                Upon termination, your right to use our services will cease immediately. We may delete your account and any associated data at our discretion.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 10: Governing Law -->
+        <section id="governing-law" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">10. Governing Law</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Applicable Law</h3>
+              <p class="text-neutral-700">
+                These terms are governed by and construed in accordance with the laws of the State of New York, without regard to conflict of law principles.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Dispute Resolution</h3>
+              <p class="text-neutral-700 mb-4">
+                Any disputes arising from these terms or our services will be resolved through:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Good faith negotiation</li>
+                <li>Mediation if negotiation fails</li>
+                <li>Binding arbitration in New York, NY if mediation fails</li>
+                <li>Class action waiver applies</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Jurisdiction</h3>
+              <p class="text-neutral-700">
+                Any legal action must be brought in the state or federal courts located in New York County, New York.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 11: Changes to Terms -->
+        <section id="changes" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">11. Changes to Terms</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Right to Modify</h3>
+              <p class="text-neutral-700">
+                We reserve the right to modify these terms at any time. Changes will be effective immediately upon posting on our website. Your continued use of our services after changes constitutes acceptance of the new terms.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Notification of Changes</h3>
+              <p class="text-neutral-700">
+                We will notify users of material changes through email or website notification. It is your responsibility to review these terms periodically.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 12: Contact Information -->
+        <section id="contact" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">12. Contact Information</h2>
+          
+          <div class="bg-primary/5 rounded-xl p-8">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-4">Questions About These Terms</h3>
+            <p class="text-neutral-700 mb-6">
+              If you have any questions about these Terms of Service, please contact us:
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Email</h4>
+                <a href="mailto:legal@notary911.com" class="text-primary hover:text-primary/80 font-medium">
+                  legal@notary911.com
+                </a>
+              </div>
+              
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Phone</h4>
+                <a href="tel:+1-646-350-2807" class="text-primary hover:text-primary/80 font-medium">
+                  +1 (646) 350-2807
+                </a>
+              </div>
+              
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Response Time</h4>
+                <p class="text-neutral-700">
+                  We will respond to your inquiry within 5 business days.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer Note -->
+        <div class="border-t border-neutral-200 pt-8 mt-12">
+          <p class="text-sm text-neutral-500 text-center">
+            These terms of service are effective as of the date listed above and apply to all users of Notary911 services.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  /* Smooth scrolling for anchor links */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Table of contents styling */
+  nav a {
+    transition: all 0.2s ease;
+  }
+  
+  /* Section spacing */
+  section {
+    scroll-margin-top: 2rem;
+  }
+</style>

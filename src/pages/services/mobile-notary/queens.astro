@@ -1,0 +1,413 @@
+---
+// Queens Mobile Notary Service Page
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../../components/seo/BreadcrumbSchema.astro';
+import RelatedMobileNotaryLinks from '../../../components/content/RelatedMobileNotaryLinks.astro';
+import siteData from '../../../data/siteData.json';
+
+// Page metadata
+const pageTitle = "Queens Mobile Notary Services | Astoria to JFK Airport | Notary911";
+const pageDescription = "Multilingual mobile notary services across Queens' diverse communities - from Flushing international business to Astoria family services. Serving LIC, Forest Hills, Jackson Heights, and all Queens neighborhoods with extended hours.";
+const canonicalURL = "https://notary911.com/services/mobile-notary/queens";
+
+// Queens-specific neighborhoods and specialties
+const queensNeighborhoods = [
+  {
+    name: "Long Island City",
+    specialties: ["Corporate relocations", "Commercial leases", "Development projects", "Tech company docs"],
+    landmarks: ["Queensboro Bridge", "Corporate towers", "Waterfront development"],
+    description: "Business district services for Queens' corporate hub"
+  },
+  {
+    name: "Flushing",
+    specialties: ["International business docs", "Immigration papers", "Multilingual services", "Import/export agreements"],
+    landmarks: ["Flushing Meadows", "International businesses", "Cultural centers"],
+    description: "Multilingual notary services for Queens' international community"
+  },
+  {
+    name: "Astoria",
+    specialties: ["Small business formation", "Restaurant licenses", "Entertainment contracts", "Family documents"],
+    landmarks: ["Kaufman Studios", "Steinway Street", "Astoria Park"],
+    description: "Community-focused services in culturally diverse Astoria"
+  },
+  {
+    name: "Forest Hills",
+    specialties: ["Residential real estate", "Estate planning", "Education documents", "Healthcare directives"],
+    landmarks: ["Forest Hills Gardens", "Tennis Stadium area", "Residential districts"],
+    description: "Premium residential notary services in Forest Hills"
+  },
+  {
+    name: "Jackson Heights",
+    specialties: ["Immigration documents", "Small business licenses", "Multilingual contracts", "Community services"],
+    landmarks: ["Roosevelt Avenue", "Diversity Plaza", "International corridor"],
+    description: "Specialized services for Queens' most diverse neighborhood"
+  },
+  {
+    name: "JFK Airport Area",
+    specialties: ["Travel documents", "International contracts", "Cargo agreements", "Aviation industry docs"],
+    landmarks: ["JFK International Airport", "Cargo facilities", "Hotel district"],
+    description: "Airport and travel industry specialized notary services"
+  }
+];
+
+// Queens-specific case studies
+const queensCaseStudies = [
+  {
+    title: "Flushing International Business Deal",
+    scenario: "Chinese company needed bilingual notarization for US subsidiary formation",
+    solution: "Mandarin-speaking notary provided culturally appropriate service",
+    outcome: "Successful business launch, ongoing corporate relationship established"
+  },
+  {
+    title: "JFK Airport Emergency Document",
+    scenario: "Traveler needed power of attorney notarized before international flight",
+    solution: "Airport-area notary arrived at hotel within 30 minutes",
+    outcome: "Flight caught on time, family emergency handled successfully"
+  },
+  {
+    title: "Astoria Restaurant Opening",
+    scenario: "Family restaurant needed multiple licenses and agreements notarized",
+    solution: "Evening service accommodated restaurant family's work schedule",
+    outcome: "Restaurant opened on schedule, became neighborhood favorite"
+  }
+];
+
+// Breadcrumb data
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Services", url: "/services" },
+  { name: "Mobile Notary Service", url: "/services/mobile-notary" },
+  { name: "Queens", url: "/services/mobile-notary/queens" }
+];
+
+// Schema.org markup for the Queens service page
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Queens Mobile Notary Services",
+  "description": "Professional mobile notary services in Queens with extended evening and weekend availability. We come to your location for convenient document notarization.",
+  "provider": {
+    "@type": "Organization",
+    "name": siteData.business.name,
+    "@id": "https://notary911.com/#organization"
+  },
+  "url": "https://notary911.com/services/mobile-notary/queens/",
+  "areaServed": {
+    "@type": "City",
+    "name": "Queens",
+    "containedInPlace": {
+      "@type": "City",
+      "name": "New York City"
+    }
+  },
+  "serviceType": "Mobile Notary Service",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "url": "https://notary911.com/services/mobile-notary/queens/",
+    "availability": "https://schema.org/InStock"
+  },
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://notary911.com/book-appointment",
+    "serviceName": "Online Booking"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Queens Mobile Notary Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Document Notarization",
+          "description": "Professional notarization of legal documents in Queens"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Mobile Notary Service",
+          "description": "We come to your Queens location for convenience"
+        }
+      }
+    ]
+  }
+};
+---
+
+<Layout 
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonicalURL}
+  schema={serviceSchema}
+  bodyClass="page-mobile-notary"
+>
+  <Breadcrumbs items={breadcrumbs} />
+  <BreadcrumbSchema items={breadcrumbs} />
+  
+  <!-- Hero Section -->
+  <section class="relative py-16 bg-gradient-to-br from-primary/5 via-white to-secondary/5 overflow-hidden">
+    <!-- Queens Background -->
+    <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <picture class="block h-full w-full">
+        <source 
+          srcset="/images/queens-hero-640.webp 640w, /images/queens-hero-1024.webp 1024w, /images/queens-hero-1600.webp 1600w"
+          sizes="(max-width: 1024px) 100vw, 1000px"
+          type="image/webp"
+        />
+        <img 
+          src="/images/queens-hero-1024.webp" 
+          alt="Queens skyline illustration" 
+          class="w-full h-full object-cover opacity-20"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </div>
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+        <Breadcrumbs items={breadcrumbs} />
+        <BreadcrumbSchema items={breadcrumbs} />
+        
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight font-display">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Queens Mobile Notary Services
+          </span>
+        </h1>
+        
+        <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+          Professional mobile notary services with extended hours throughout Queens. Licensed, insured notaries come to your home, office, or any convenient location.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            Reserve Your Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href="/quote"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+            </svg>
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Features Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center font-display">
+          Why Choose Our Queens Mobile Notary Service?
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Rapid Response</h3>
+            </div>
+            <p class="text-neutral-700">
+              Our Queens notaries typically arrive within 1-2 hours, with emergency service available for urgent needs. We understand Queens' diverse neighborhoods.
+            </p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Convenient Locations</h3>
+            </div>
+            <p class="text-neutral-700">
+              We come to your Queens home, office, hospital, hotel, or any other convenient location. No need to navigate Queens' extensive subway system or find parking.
+            </p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Licensed Professionals</h3>
+            </div>
+            <p class="text-neutral-700">
+              All our Queens notaries are licensed by the New York Secretary of State, and insured. Experienced with all document types and legal requirements.
+            </p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Extended Availability</h3>
+            </div>
+            <p class="text-neutral-700">
+              Available early in the morning, or late at night - including weekends and holidays.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Queens Neighborhoods Section -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center font-display">
+          Serving All Queens Neighborhoods
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Northwest Queens</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Astoria</li>
+              <li>• Long Island City</li>
+              <li>• Sunnyside</li>
+              <li>• Woodside</li>
+              <li>• Jackson Heights</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Northeast Queens</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Flushing</li>
+              <li>• Bayside</li>
+              <li>• Douglaston</li>
+              <li>• Little Neck</li>
+              <li>• Oakland Gardens</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Central Queens</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Forest Hills</li>
+              <li>• Rego Park</li>
+              <li>• Kew Gardens</li>
+              <li>• Briarwood</li>
+              <li>• Jamaica Estates</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Southeast Queens</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Jamaica</li>
+              <li>• St. Albans</li>
+              <li>• Hollis</li>
+              <li>• Queens Village</li>
+              <li>• Cambria Heights</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Southwest Queens</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Richmond Hill</li>
+              <li>• Ozone Park</li>
+              <li>• Howard Beach</li>
+              <li>• South Ozone Park</li>
+              <li>• Lindenwood</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Rockaway Peninsula</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Rockaway Beach</li>
+              <li>• Belle Harbor</li>
+              <li>• Neponsit</li>
+              <li>• Breezy Point</li>
+              <li>• Far Rockaway</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Document Types Section -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center font-display">
+          Documents We Notarize in Queens
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-xl p-6 border border-neutral-200">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-4">Business Documents</h3>
+            <ul class="text-neutral-700 space-y-2">
+              <li>• Corporate resolutions and bylaws</li>
+              <li>• Business contracts and agreements</li>
+              <li>• Employment verification documents</li>
+              <li>• Vendor agreements and contracts</li>
+              <li>• Business loan documents</li>
+              <li>• Partnership agreements</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-4">Personal & Legal Documents</h3>
+            <ul class="text-neutral-700 space-y-2">
+              <li>• Powers of attorney</li>
+              <li>• Wills and estate planning documents</li>
+              <li>• Real estate closing documents</li>
+              <li>• Affidavits and sworn statements</li>
+              <li>• Immigration documents</li>
+              <li>• School and medical records</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <RelatedMobileNotaryLinks current="queens" />
+
+  <!-- Legal Disclaimer -->
+  <section class="py-8 bg-neutral-100">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-sm text-neutral-600">
+          <strong>New York | Miami</strong><br/>
+          Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+        </p>
+        <p class="text-xs text-neutral-500 mt-4">
+          The information on this website is for general informational purposes only and is not legal advice.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,295 @@
+---
+// Financial District Mobile Notary Services - Hyperlocal Landing Page
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../../components/seo/BreadcrumbSchema.astro';
+import LocalBusinessSchema from '../../../components/seo/LocalBusinessSchema.astro';
+import siteData from '../../../data/siteData.json';
+
+// Page metadata for local SEO
+const title = "Financial District Mobile Notary Services | Wall Street Notary | Notary911";
+const description = "Professional mobile notary services in Financial District, Manhattan. Meet near Wall Street, NYSE, One World Trade Center. Extended evening and weekend notary services for corporate documents, real estate closings, and legal papers.";
+const canonical = "https://notary911.com/locations/manhattan/financial-district/";
+
+// Breadcrumb data
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Locations", url: "/locations/" },
+  { name: "Manhattan", url: "/locations/manhattan/" },
+  { name: "Financial District", url: "/locations/manhattan/financial-district/" }
+];
+
+// Financial District specific content
+const localContent = {
+  neighborhoods: ["Financial District", "Battery Park City", "Tribeca", "SoHo"],
+  landmarks: ["One World Trade Center", "New York Stock Exchange", "Federal Hall", "Brookfield Place", "Wall Street"],
+  streets: ["Wall Street", "Broad Street", "Water Street", "Broadway", "Church Street"],
+  courthouses: ["New York County Supreme Court", "U.S. District Court SDNY", "Thurgood Marshall U.S. Courthouse"],
+  popularMeetups: ["Oculus at WTC", "NYSE steps", "Brookfield Place", "Federal Hall plaza"],
+  businessTypes: ["Investment Banks", "Law Firms", "Real Estate Companies", "Corporate Headquarters", "Financial Services"],
+  commonDocuments: ["Corporate Resolutions", "Securities Filings", "Real Estate Closings", "Power of Attorney", "Apostilles", "International Business Documents"]
+};
+
+const geoCoordinates = { latitude: 40.7074, longitude: -74.0113 };
+const websiteOrigin = siteData.business.website.replace(/\/$/, '');
+---
+
+<Layout 
+  title={title}
+  description={description}
+  canonical={canonical}
+>
+  <Breadcrumbs items={breadcrumbs} />
+  <BreadcrumbSchema items={breadcrumbs} />
+  <LocalBusinessSchema 
+    businessType="Notary"
+    name="Notary911 - Financial District"
+    description="Professional mobile notary services in Manhattan's Financial District for corporate, real estate, and international documents."
+    url={canonical}
+    address={{
+      streetAddress: '123 Broadway',
+      addressLocality: 'New York',
+      addressRegion: 'NY',
+      postalCode: '10007',
+      addressCountry: 'US'
+    }}
+    geo={geoCoordinates}
+    sameAs={[
+      `${websiteOrigin}/services/mobile-notary/manhattan`,
+      `${websiteOrigin}/services/apostille-services`,
+      `${websiteOrigin}/services/translation-services`
+    ]}
+    services={[
+      {
+        name: 'Corporate Document Notarization',
+        description: 'Notarization of corporate resolutions, securities filings, and business agreements for Wall Street firms.'
+      },
+      {
+        name: 'Real Estate Closing Notary',
+        description: 'Experienced notaries for commercial and residential closings throughout the Financial District.'
+      },
+      {
+        name: 'International Document Apostille',
+        description: 'Expedited apostille and legalization support for international transactions.'
+      }
+    ]}
+  />
+  
+  <!-- Hero Section -->
+  <section class="py-16 bg-gradient-to-br from-primary/5 to-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl sm:text-5xl font-bold mb-6 leading-tight font-display">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Financial District Mobile Notary Services
+          </span>
+        </h1>
+        
+        <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+          Professional mobile notary services in the heart of Manhattan's Financial District. 
+          We meet you near Wall Street, NYSE, One World Trade Center, and other major financial landmarks.
+        </p>
+        
+        <!-- Trust indicators -->
+        <div class="flex flex-wrap justify-center gap-6 mb-8">
+          <div class="flex items-center text-neutral-600">
+            <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Extended Hours</span>
+          </div>
+          <div class="flex items-center text-neutral-600">
+            <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>1-Hour Response</span>
+          </div>
+          <div class="flex items-center text-neutral-600">
+            <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Corporate Specialists</span>
+          </div>
+        </div>
+        
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-colors"
+          >
+            Book Financial District Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          <a 
+            href={`tel:${siteData.business.phone}`}
+            class="inline-flex items-center px-8 py-4 border border-primary text-primary hover:bg-primary hover:text-white font-semibold rounded-lg transition-colors"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+            </svg>
+            Call {siteData.business.phone}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Financial District Specialization -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Financial District Notary Specialists
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="text-center p-6 bg-gradient-to-br from-primary/5 to-secondary/5 rounded-xl">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm0 2h12v8H4V6z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Corporate Documents</h3>
+            <p class="text-neutral-700 mb-4">
+              Securities filings, corporate resolutions, board minutes, and executive documents for investment banks and law firms.
+            </p>
+            <ul class="text-sm text-neutral-600 space-y-1">
+              <li>• Board Resolutions</li>
+              <li>• Securities Filings</li>
+              <li>• Executive Agreements</li>
+              <li>• Corporate Minutes</li>
+            </ul>
+          </div>
+          
+          <div class="text-center p-6 bg-gradient-to-br from-secondary/5 to-accent/5 rounded-xl">
+            <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Real Estate Closings</h3>
+            <p class="text-neutral-700 mb-4">
+              Professional notary services for luxury real estate transactions, co-op closings, and commercial properties.
+            </p>
+            <ul class="text-sm text-neutral-600 space-y-1">
+              <li>• Co-op Closings</li>
+              <li>• Condo Transactions</li>
+              <li>• Commercial Real Estate</li>
+              <li>• Luxury Properties</li>
+            </ul>
+          </div>
+          
+          <div class="text-center p-6 bg-gradient-to-br from-accent/5 to-primary/5 rounded-xl">
+            <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">International Business</h3>
+            <p class="text-neutral-700 mb-4">
+              Document authentication and apostille services for international transactions and global business operations.
+            </p>
+            <ul class="text-sm text-neutral-600 space-y-1">
+              <li>• Apostille Services</li>
+              <li>• International Documents</li>
+              <li>• Embassy Legalization</li>
+              <li>• Global Transactions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Popular Meeting Locations -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Popular Meeting Locations in Financial District
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-lg font-semibold text-neutral-900 mb-3">One World Trade Center</h3>
+            <p class="text-neutral-600 text-sm mb-4">
+              Meet at the Oculus or nearby coffee shops. Convenient for Wall Street professionals.
+            </p>
+            <div class="text-xs text-neutral-500">
+              <span class="font-medium">Address:</span> 285 Fulton St, New York, NY 10007
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-lg font-semibold text-neutral-900 mb-3">New York Stock Exchange</h3>
+            <p class="text-neutral-600 text-sm mb-4">
+              NYSE steps or nearby Federal Hall. Perfect for financial industry meetings.
+            </p>
+            <div class="text-xs text-neutral-500">
+              <span class="font-medium">Address:</span> 11 Wall St, New York, NY 10005
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-lg font-semibold text-neutral-900 mb-3">Brookfield Place</h3>
+            <p class="text-neutral-600 text-sm mb-4">
+              Shopping center with multiple meeting spots. Great for corporate clients.
+            </p>
+            <div class="text-xs text-neutral-500">
+              <span class="font-medium">Address:</span> 230 Vesey St, New York, NY 10281
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-lg font-semibold text-neutral-900 mb-3">Federal Hall</h3>
+            <p class="text-neutral-600 text-sm mb-4">
+              Historic landmark with public plaza. Convenient for government-related documents.
+            </p>
+            <div class="text-xs text-neutral-500">
+              <span class="font-medium">Address:</span> 26 Wall St, New York, NY 10005
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CTA Section -->
+  <section class="py-16 bg-primary text-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl font-bold mb-4">
+          Ready for Financial District Notary Service?
+        </h2>
+        <p class="text-xl text-primary-100 mb-8">
+          Book your Financial District notary appointment now. We understand the fast-paced business environment and can accommodate tight schedules.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-colors"
+          >
+            Book Financial District Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href={`tel:${siteData.business.phone}`}
+            class="inline-flex items-center px-8 py-4 bg-white text-primary font-semibold rounded-lg hover:bg-neutral-50 transition-colors"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+            </svg>
+            Call {siteData.business.phone}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,413 @@
+---
+// Emergency Notary Services Page - Focused on urgent notarization needs
+export const prerender = true;
+import Layout from '../../components/layout/Layout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../components/seo/BreadcrumbSchema.astro';
+import FAQ from '../../components/interactive/FAQ.astro';
+import LocalBusinessSchema from '../../components/seo/LocalBusinessSchema.astro';
+import siteData from '../../data/siteData.json';
+
+const title = "Emergency Notary Services NYC & Miami - Same Day Urgent Notarization";
+const description = "Emergency notary services in NYC and Miami. Same-day urgent notarization available. Licensed, insured, and ready to help. Call now for immediate service!";
+
+const phoneHref = siteData.business.phone.replace(/[^\d+]/g, '');
+
+const breadcrumbs = [
+  { name: 'Services', url: '/services/' },
+  { name: 'Emergency Notary Services', url: '/services/emergency-notary/' }
+];
+
+// Emergency notary service schema
+const emergencyNotarySchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Emergency Notary Services",
+  "description": "Urgent mobile notary services with same-day availability for emergency situations",
+  "serviceType": "Notary Services",
+  "url": "https://notary911.com/services/emergency-notary/",
+  "provider": {
+    "@type": "Organization",
+    "name": siteData.business.name,
+    "url": siteData.business.website,
+    "telephone": siteData.business.phone
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "New York City",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "New York"
+      }
+    },
+    {
+      "@type": "City", 
+      "name": "Miami",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Florida"
+      }
+    }
+  ],
+  "offers": {
+    "@type": "Offer",
+    "description": "Emergency notary services with same-day availability",
+    "priceCurrency": "USD",
+    "url": "https://notary911.com/services/emergency-notary/",
+    "availability": "https://schema.org/InStock"
+  }
+};
+
+---
+
+<Layout 
+  title={title}
+  description={description}
+  canonical="https://notary911.com/services/emergency-notary/"
+  ogImage="/images/emergency-notary-og.jpg"
+  ogType="website"
+  schema={[emergencyNotarySchema]}
+  pageType="service"
+>
+  <Breadcrumbs items={breadcrumbs} />
+  <BreadcrumbSchema items={breadcrumbs} />
+  
+  <!-- Schema Components -->
+  <LocalBusinessSchema businessType="Notary" />
+  
+  <!-- Hero Section -->
+  <section class="py-20 bg-gradient-to-br from-red-50 to-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left Column - Main Content -->
+          <div class="text-center lg:text-left">
+            <!-- Emergency Badge -->
+            <div class="inline-flex items-center px-4 py-2 bg-red-100 text-red-600 text-sm font-medium rounded-full mb-6">
+              🚨 EMERGENCY NOTARY - Same Day Service
+            </div>
+            
+            <h1 class="text-5xl sm:text-6xl font-bold mb-6 leading-tight text-neutral-900">
+              Emergency Notary Services
+            </h1>
+            <p class="text-xl text-neutral-600 mb-8 leading-relaxed">
+              <span class="text-red-600 font-semibold">Urgent notarization needed?</span> We're here to help. 
+              Licensed notaries available for same-day emergency service in NYC and Miami with rapid response times.
+            </p>
+            
+            <!-- Response Time Info -->
+            <div class="bg-red-50 rounded-lg p-6 mb-8 border border-red-200">
+              <h3 class="text-xl font-bold mb-4 text-red-900">Emergency Response Times</h3>
+              <div class="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <div class="font-semibold text-red-900">Manhattan</div>
+                  <div class="text-red-700">45 minutes - 2 hours</div>
+                </div>
+                <div>
+                  <div class="font-semibold text-red-900">Other NYC & Miami</div>
+                  <div class="text-red-700">1-3 hours</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Primary CTA -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <a 
+                href={`tel:${phoneHref}`}
+                class="inline-flex items-center px-8 py-4 bg-red-600 text-white font-bold text-lg rounded-lg hover:bg-red-700 transition-colors shadow-lg animate-pulse"
+              >
+                📞 CALL NOW: {siteData.business.phone}
+              </a>
+              <a 
+                href="/book-appointment"
+                class="inline-flex items-center px-8 py-4 bg-accent text-white font-bold text-lg rounded-lg hover:bg-accent/90 transition-colors shadow-lg"
+              >
+                📝 Book Emergency Service
+              </a>
+            </div>
+          </div>
+          
+          <!-- Right Column - Emergency Info -->
+          <div class="bg-white rounded-xl shadow-lg p-8 border border-red-200">
+            <h3 class="text-2xl font-bold text-neutral-900 mb-6 text-center">Emergency Notary Process</h3>
+            
+            <div class="space-y-6">
+              <div class="flex items-start">
+                <div class="w-8 h-8 bg-red-600 text-white rounded-full flex items-center justify-center text-sm font-bold mr-4 flex-shrink-0">
+                  1
+                </div>
+                <div>
+                  <h4 class="font-semibold text-neutral-900 mb-1">Call Immediately</h4>
+                  <p class="text-sm text-neutral-600">Call us right away to explain your emergency situation and document needs.</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="w-8 h-8 bg-red-600 text-white rounded-full flex items-center justify-center text-sm font-bold mr-4 flex-shrink-0">
+                  2
+                </div>
+                <div>
+                  <h4 class="font-semibold text-neutral-900 mb-1">We Rush to You</h4>
+                  <p class="text-sm text-neutral-600">Our notary will come to your location as quickly as possible.</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="w-8 h-8 bg-red-600 text-white rounded-full flex items-center justify-center text-sm font-bold mr-4 flex-shrink-0">
+                  3
+                </div>
+                <div>
+                  <h4 class="font-semibold text-neutral-900 mb-1">Documents Notarized</h4>
+                  <p class="text-sm text-neutral-600">Your documents are notarized immediately and you're ready to proceed.</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-8 p-4 bg-red-50 rounded-lg border border-red-200">
+              <p class="text-sm text-red-800 text-center">
+                <strong>Available 7 days a week</strong><br>
+                Monday-Friday: 9 AM-9:30 PM<br>
+                Saturday-Sunday: 10 AM-9 PM
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency Situations We Handle -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Emergency Notary Situations We Handle
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-red-50 rounded-lg p-6 border-l-4 border-red-500 hover:shadow-lg transition-shadow">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Real Estate Closings</h3>
+            <p class="text-neutral-600">Urgent closing documents that need immediate notarization to meet deadlines and avoid costly delays.</p>
+          </div>
+          
+          <div class="bg-red-50 rounded-lg p-6 border-l-4 border-red-500 hover:shadow-lg transition-shadow">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Legal Documents</h3>
+            <p class="text-neutral-600">Power of attorney, wills, affidavits needed for urgent legal matters and court proceedings.</p>
+          </div>
+          
+          <div class="bg-red-50 rounded-lg p-6 border-l-4 border-red-500 hover:shadow-lg transition-shadow">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Business Contracts</h3>
+            <p class="text-neutral-600">Urgent business agreements, loan documents, and financial contracts with tight deadlines.</p>
+          </div>
+          
+          <div class="bg-red-50 rounded-lg p-6 border-l-4 border-red-500 hover:shadow-lg transition-shadow">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 2L3 7v11a1 1 0 001 1h12a1 1 0 001-1V7l-7-5zM8 15v-4h4v4H8z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Immigration Papers</h3>
+            <p class="text-neutral-600">Urgent immigration documents, visa applications, and travel documents with strict deadlines.</p>
+          </div>
+          
+          <div class="bg-red-50 rounded-lg p-6 border-l-4 border-red-500 hover:shadow-lg transition-shadow">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Court Documents</h3>
+            <p class="text-neutral-600">Urgent court filings, legal pleadings, and judicial documents with immediate deadlines.</p>
+          </div>
+          
+          <div class="bg-red-50 rounded-lg p-6 border-l-4 border-red-500 hover:shadow-lg transition-shadow">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Medical Documents</h3>
+            <p class="text-neutral-600">Urgent medical forms, insurance documents, and healthcare paperwork for emergency situations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us for Emergencies -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Why Choose Us for Emergency Notary Services
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="text-center bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Fast Response</h3>
+            <p class="text-neutral-600">We understand urgency and respond quickly to emergency requests with rapid deployment.</p>
+          </div>
+          
+          <div class="text-center bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 9.586V8z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Licensed & Insured</h3>
+            <p class="text-neutral-600">Professional notaries with proper licensing, insurance coverage, and bonding for your protection.</p>
+          </div>
+          
+          <div class="text-center bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Flexible Locations</h3>
+            <p class="text-neutral-600">We meet you anywhere - home, office, hospital, courthouse, or any public location you need.</p>
+          </div>
+          
+          <div class="text-center bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Extended Hours</h3>
+            <p class="text-neutral-600">Available 7 days a week with extended hours including evenings and weekends for true emergencies.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Areas -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Emergency Notary Service Areas
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-red-50 rounded-lg p-8 border border-red-200">
+            <h3 class="text-2xl font-bold text-neutral-900 mb-6 text-center">New York City</h3>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div class="space-y-2">
+                <div class="font-semibold text-red-900">Manhattan</div>
+                <div class="text-red-700">45 min - 2 hours</div>
+              </div>
+              <div class="space-y-2">
+                <div class="font-semibold text-red-900">Brooklyn</div>
+                <div class="text-red-700">1-2 hours</div>
+              </div>
+              <div class="space-y-2">
+                <div class="font-semibold text-red-900">Queens</div>
+                <div class="text-red-700">1-2.5 hours</div>
+              </div>
+              <div class="space-y-2">
+                <div class="font-semibold text-red-900">Bronx</div>
+                <div class="text-red-700">1-2.5 hours</div>
+              </div>
+              <div class="space-y-2">
+                <div class="font-semibold text-red-900">Staten Island</div>
+                <div class="text-red-700">1.5-3 hours</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-red-50 rounded-lg p-8 border border-red-200">
+            <h3 class="text-2xl font-bold text-neutral-900 mb-6 text-center">Miami-Dade County</h3>
+            <div class="space-y-4">
+              <div class="text-center">
+                <div class="font-semibold text-red-900 text-lg">Miami & Surrounding Areas</div>
+                <div class="text-red-700">1-3 hours response time</div>
+              </div>
+              <div class="text-sm text-red-700 text-center">
+                Including Miami Beach, Coral Gables, Aventura, Doral, and surrounding communities
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <div>
+    <FAQ 
+      title="Emergency Notary Services FAQ"
+      description="Get answers to common questions about our emergency notary services"
+      maxItems={5}
+    />
+  </div>
+
+  <!-- Final CTA Section -->
+  <section class="py-20 bg-red-600 text-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-4xl font-bold mb-6">
+          Need Emergency Notary Service Right Now?
+        </h2>
+        <p class="text-xl text-red-100 mb-12">
+          Don't wait - call us immediately for same-day emergency notary service in NYC and Miami. 
+          We're standing by to help with your urgent notarization needs.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <a 
+            href={`tel:${phoneHref}`}
+            class="inline-flex items-center px-8 py-4 bg-red-700 text-white font-bold text-lg rounded-lg hover:bg-red-500 transition-colors shadow-lg animate-pulse"
+          >
+            📞 CALL NOW: {siteData.business.phone}
+          </a>
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-bold text-lg rounded-lg hover:bg-accent/90 transition-colors border-2 border-accent"
+          >
+            📝 Book Emergency Service
+          </a>
+        </div>
+        
+        <div class="bg-red-700 rounded-lg p-6 max-w-2xl mx-auto">
+          <h3 class="text-xl font-bold mb-4">Emergency Service Hours</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div>
+              <div class="font-semibold">Monday - Friday</div>
+              <div class="text-red-200">9:00 AM - 9:30 PM</div>
+            </div>
+            <div>
+              <div class="font-semibold">Saturday - Sunday</div>
+              <div class="text-red-200">10:00 AM - 9:00 PM</div>
+            </div>
+          </div>
+          <p class="text-red-200 text-sm mt-4">
+            *After-hours emergency service available for additional fee
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,13 @@
+# Redirects for Notary911.org
+# This file is used by Cloudflare Pages for URL redirects and caching rules
+
+# Sitemap redirects - redirect old sitemap to new domain
+/sitemap_index.xml https://notary911-redesign.pages.dev/sitemap.xml 301
+
+# Ensure trailing slashes for consistency (optional)
+# /services /services/ 301
+# /locations /locations/ 301
+# /resources /resources/ 301
+
+# Cache optimization rules
+# These help Cloudflare understand how to cache different types of content

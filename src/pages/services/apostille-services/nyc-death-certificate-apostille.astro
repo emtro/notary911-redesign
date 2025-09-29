@@ -1,0 +1,445 @@
+---
+// nyc-death-certificate-apostille.astro - NYC Death Certificate Apostille Service Page
+export const prerender = true;
+
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../../components/seo/BreadcrumbSchema.astro';
+import LocalBusinessSchema from '../../../components/seo/LocalBusinessSchema.astro';
+import ServiceCard from '../../../components/content/ServiceCard.astro';
+import FAQ from '../../../components/interactive/FAQ.astro';
+import siteData from '../../../data/siteData.json';
+
+const title = "NYC Death Certificate Apostille - Fast Service | Notary911";
+const description = "Get your NYC death certificate apostilled quickly and professionally. We offer same-day expedited service for death certificate authentication in New York City. Professional handling for estate settlement and international legal matters.";
+
+const breadcrumbItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Apostille Services', href: '/services/apostille-services/' },
+  { label: 'NYC Death Certificate Apostille', href: '/services/apostille-services/nyc-death-certificate-apostille/' }
+];
+
+// Structured data for NYC death certificate apostille service
+const deathCertificateApostilleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "NYC Death Certificate Apostille Service",
+  "description": "Professional apostille service for New York City death certificates for international use",
+  "serviceType": "Document Authentication",
+  "url": "https://notary911.com/services/apostille-services/nyc-death-certificate-apostille/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Notary911",
+    "url": "https://notary911.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New York City",
+      "addressRegion": "NY",
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "New York City",
+    "containedInPlace": {
+      "@type": "State",
+      "name": "New York"
+    }
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "310.50",
+    "priceCurrency": "USD",
+    "description": "First document apostille service",
+    "url": "https://notary911.com/services/apostille-services/nyc-death-certificate-apostille/"
+  },
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://notary911.com/services/apostille-services/nyc-death-certificate-apostille/",
+    "serviceSmsNumber": "+1-646-350-2807"
+  }
+};
+
+const faqData = [
+  {
+    question: "How long does the NYC death certificate apostille process take?",
+    answer: "Our standard turnaround is 1 business day for expedited service. The regular process through the state can take several weeks by mail. We handle the entire process including County Clerk authentication and NYS Department of State submission."
+  },
+  {
+    question: "What documents do I need for death certificate apostille?",
+    answer: "You need a certified copy of the death certificate with a letter of exemplification from the NYC Department of Health and Mental Hygiene. Photocopies or notarized copies are not acceptable for apostille purposes."
+  },
+  {
+    question: "Why would I need a death certificate apostille?",
+    answer: "Common reasons include estate settlement abroad, insurance claims with foreign companies, pension or benefit claims, dual citizenship issues, and foreign legal proceedings. The apostille certifies the document's authenticity for international use."
+  },
+  {
+    question: "Who can request a death certificate in NYC?",
+    answer: "Only immediate family members can request death certificates from the NYC Department of Health. You'll need proof of identity and documentation showing your relationship to the deceased."
+  },
+  {
+    question: "Do I need multiple apostilles for multiple copies?",
+    answer: "Yes, if you need multiple copies of the death certificate apostilled, you must go through the apostille process for each individual copy. Each document requires its own authentication and apostille."
+  }
+];
+---
+
+<Layout title={title} description={description} canonical="https://notary911.com/services/apostille-services/nyc-death-certificate-apostille/">
+  <Breadcrumbs items={breadcrumbItems} />
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <LocalBusinessSchema businessType="Notary" />
+  
+  <!-- Structured Data -->
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(deathCertificateApostilleSchema)}></script>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-primary/5 to-secondary/5 py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-neutral-900 mb-6">
+          NYC Death Certificate Apostille Service
+        </h1>
+        <p class="text-xl text-neutral-600 mb-8">
+          Professional apostille service for New York City death certificates. 
+          Get your documents authenticated for international use with same-day expedited service.
+        </p>
+        
+        <!-- Key Stats -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">$310.50</div>
+            <div class="text-sm text-neutral-600">First document</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">1 business day</div>
+            <div class="text-sm text-neutral-600">Expedited turnaround</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">100%</div>
+            <div class="text-sm text-neutral-600">Hague Convention compliant</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            Reserve Your Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href="/quote"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+            </svg>
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        
+        <!-- Introduction -->
+        <div class="prose prose-lg max-w-none mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">
+            We offer one business day NYC-issued Death Certificates Apostilles
+          </h2>
+          <p class="text-lg text-neutral-600 mb-6">
+            How to apostille New York City issued Death Certificate. When dealing with the loss of a loved one, 
+            the last thing you want to worry about is complex document authentication processes. Our professional 
+            apostille service for NYC death certificates ensures your documents are properly authenticated for 
+            international use with minimal stress and maximum efficiency.
+          </p>
+        </div>
+
+        <!-- Process Steps -->
+        <div class="bg-white rounded-xl p-8 shadow-sm border mb-12">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6">How Can I Get an Apostille for a Death Certificate Issued in NYC?</h3>
+          
+          <div class="space-y-6">
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                1
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Obtain a New Copy</h4>
+                <p class="text-neutral-600 mb-3">
+                  You must obtain a copy of the <strong>death certificate with a letter of exemplification</strong> from the 
+                  New York City Department of Health and Mental Hygiene, Vital Records Division (NYS DOH), or online from VitalChek.
+                </p>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <p class="text-sm text-blue-800">
+                    <strong>Important:</strong> The NYS DOH Department will issue the letter of exemplification only upon request. 
+                    Applications may be made in person at the Department's Office, by mail, or online. There are restrictions on 
+                    who may submit the applications (immediate family). Proof of identity is required.
+                  </p>
+                </div>
+                <p class="text-sm text-neutral-500 mt-2">
+                  Currently, processing of applications by mail takes about four weeks. Remember, only certified copies are 
+                  acceptable for apostille purposes. Photocopies or notarized copies will not be accepted.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                2
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Authentication</h4>
+                <p class="text-neutral-600 mb-3">
+                  Once you have the certified death certificate, you need to get it authenticated by the County Clerk's Office. 
+                  This step verifies the signature and seal on your document.
+                </p>
+                <p class="text-neutral-600">
+                  You can do this in person at the County Clerk's office or by mail to the appropriate County Clerk's office. 
+                  Please remember that according to the New York Department of State's official rules, only a certificate 
+                  accompanied by the letter of exemplification can be apostilled.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                3
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Apostille or Certificate of Authentication</h4>
+                <p class="text-neutral-600 mb-3">
+                  After the County Clerk authenticates your document, you can submit it to the New York State Department of State 
+                  for the apostille. You can do this either by mail or in person.
+                </p>
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                  <h5 class="font-semibold text-green-900 mb-2">When submitting your request, include:</h5>
+                  <ul class="text-sm text-green-800 space-y-1">
+                    <li>• The authenticated death certificate</li>
+                    <li>• A cover letter stating the country where you'll be using the apostille</li>
+                    <li>• The required fee (check the NYS Department of State website for current pricing)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why Apostille is Required -->
+        <div class="bg-white rounded-xl p-8 shadow-sm border mb-12">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6">Why Death Certificate Apostille Is Required?</h3>
+          <p class="text-neutral-600 mb-6">
+            There are several common reasons why you might need to get an apostille for a death certificate issued in New York City:
+          </p>
+          
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+              <div class="flex gap-3">
+                <div class="flex-shrink-0 w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center">
+                  <span class="text-primary text-sm font-bold">1</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-neutral-900 mb-1">Estate Settlement Abroad</h4>
+                  <p class="text-sm text-neutral-600">
+                    If the deceased owned assets or property in a foreign country, you may need to provide the foreign 
+                    authorities with an apostilled death certificate to settle the estate or transfer ownership.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <div class="flex-shrink-0 w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center">
+                  <span class="text-primary text-sm font-bold">2</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-neutral-900 mb-1">Insurance Claims</h4>
+                  <p class="text-sm text-neutral-600">
+                    When making a life insurance claim with a foreign insurance company, they may require an apostilled 
+                    death certificate as proof of the policyholder's death.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <div class="flex-shrink-0 w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center">
+                  <span class="text-primary text-sm font-bold">3</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-neutral-900 mb-1">Pension or Benefit Claims</h4>
+                  <p class="text-sm text-neutral-600">
+                    Similar to insurance, if you're claiming a foreign pension or survivor benefits on behalf of the deceased, 
+                    the pension or benefit administrator may need an apostilled death certificate.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex gap-3">
+                <div class="flex-shrink-0 w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center">
+                  <span class="text-primary text-sm font-bold">4</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-neutral-900 mb-1">Dual Citizenship or Foreign Visas</h4>
+                  <p class="text-sm text-neutral-600">
+                    If your foreign-born relative passed away in NYC, you might need their apostilled death certificate 
+                    to resolve dual citizenship issues or cancel a foreign visa in their home country.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <div class="flex-shrink-0 w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center">
+                  <span class="text-primary text-sm font-bold">5</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-neutral-900 mb-1">Foreign Legal Proceedings</h4>
+                  <p class="text-sm text-neutral-600">
+                    In some cases, foreign courts may require an apostilled NYC death certificate as evidence in legal 
+                    matters related to the deceased, such as probate or inheritance disputes.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 p-4 bg-neutral-50 rounded-lg">
+            <p class="text-sm text-neutral-600">
+              <strong>An apostille essentially certifies the authenticity of the death certificate for use in another country 
+              that is part of the Hague Apostille Convention.</strong> It assures foreign authorities that the document is 
+              genuine and can be trusted for legal purposes abroad.
+            </p>
+          </div>
+        </div>
+
+        <!-- Important Considerations -->
+        <div class="bg-warning/10 border border-warning/20 rounded-lg p-6 mb-8">
+          <h4 class="text-lg font-bold text-neutral-900 mb-3">Important Considerations:</h4>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="space-y-2">
+              <div class="flex items-start">
+                <span class="text-warning mr-2">•</span>
+                <span><strong>Time Sensitivity:</strong> Start the process as early as possible. The entire procedure can take several weeks, especially if done by mail.</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-warning mr-2">•</span>
+                <span><strong>Document Care:</strong> Make copies of all documents before sending them. While rare, documents can get lost in transit.</span>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-start">
+                <span class="text-warning mr-2">•</span>
+                <span><strong>Professional Services:</strong> If you're pressed for time or find the process overwhelming, consider using a professional apostille service like ours.</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-warning mr-2">•</span>
+                <span><strong>Multiple Copies:</strong> If you need multiple copies of the death certificate apostilled, you must go through this process for each copy.</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 p-3 bg-warning/20 rounded-lg">
+            <p class="text-sm text-warning-800">
+              <strong>Translation:</strong> If the receiving country requires the document in a language other than English, 
+              you may need to have the death certificate translated by a certified translator after obtaining the apostille. 
+              We also offer certified and notarized translation services.
+            </p>
+          </div>
+        </div>
+
+        <!-- Emotional Support Note -->
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
+          <div class="flex items-start gap-3">
+            <div class="flex-shrink-0 w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <div>
+              <h5 class="font-semibold text-blue-900 mb-2">We Understand This Is Difficult</h5>
+              <p class="text-sm text-blue-800">
+                Remember, dealing with death certificates can be emotionally challenging. Don't hesitate to ask for help from 
+                family, friends, or professional services if you find the process difficult to manage during grief. At Notary911, 
+                we provide apostille services with compassion and understanding, ensuring your documents are handled with care 
+                and professionalism.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <FAQ faqs={faqData} />
+
+  <!-- Related Services -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 text-center mb-12">
+          Related Apostille Services
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <ServiceCard
+            service={{
+              id: "birth-certificate-apostille",
+              name: "Birth Certificate Apostille",
+              description: "Get your NYC birth certificate apostilled for international use with fast turnaround service.",
+              icon: "👶",
+              price: "$310.50",
+              url: "/services/apostille-services/nyc-birth-certificate-apostille/",
+              features: [
+                "Long-form and short-form certificates",
+                "Same-day expedited service",
+                "Hague Convention compliant",
+                "Professional authentication"
+              ]
+            }}
+          />
+          <ServiceCard
+            service={{
+              id: "marriage-certificate-apostille",
+              name: "Marriage Certificate Apostille",
+              description: "Professional apostille service for NYC marriage certificates with same-day expedited processing.",
+              icon: "💍",
+              price: "$310.50",
+              url: "/services/apostille-services/marriage-certificate-apostille/",
+              features: [
+                "Fast processing",
+                "Certified authentication",
+                "International use",
+                "Expert handling"
+              ]
+            }}
+          />
+          <ServiceCard
+            service={{
+              id: "power-of-attorney-apostille",
+              name: "Power of Attorney Apostille",
+              description: "Authenticate your power of attorney documents for international legal proceedings.",
+              icon: "⚖️",
+              price: "$310.50",
+              url: "/services/apostille-services/power-of-attorney-apostille/",
+              features: [
+                "Legal document authentication",
+                "International compliance",
+                "Professional service",
+                "Quick turnaround"
+              ]
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

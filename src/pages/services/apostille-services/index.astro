@@ -1,0 +1,747 @@
+---
+import faqScript from '../../../scripts/faq-accordion.js?url';
+// index.astro - Pillar page for Document Authentication cluster
+export const prerender = true;
+
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import FAQ from '../../../components/interactive/FAQ.astro';
+import siteData from '../../../data/siteData.json';
+
+const title = "Apostille Services - New York City & Miami | Document Authentication";
+const description = "Professional apostille and document authentication services in NYC and Miami. Fast turnaround for birth certificates, marriage certificates, and legal documents. Same-day expedited service available.";
+
+const { business } = siteData;
+
+type DocumentLink = {
+  label: string;
+  href?: string;
+};
+
+type ApostilleStep = {
+  number: number;
+  title: string;
+  description?: string;
+  descriptionBeforeLink?: string;
+  descriptionAfterLink?: string;
+  link?: {
+    href: string;
+    label: string;
+  };
+};
+
+type ServiceLocation = {
+  name: string;
+  description: string;
+  href: string;
+  linkLabel: string;
+};
+
+import { formatUSD } from '../../../lib/currency';
+
+const pricingDetails = {
+  firstDocument: 310.5,
+  additionalDocument: 103.5,
+  turnaround: '1 business day'
+};
+
+const heroStats = [
+  { label: 'First document', value: formatUSD(pricingDetails.firstDocument) },
+  { label: 'Each additional document', value: formatUSD(pricingDetails.additionalDocument) },
+  { label: 'Standard turnaround', value: pricingDetails.turnaround }
+];
+
+const nycDocuments: DocumentLink[] = [
+  {
+    label: 'Birth certificates issued in NYC (5 boroughs)',
+    href: '/services/apostille-services/nyc-birth-certificate-apostille/'
+  },
+  {
+    label: 'Marriage certificates issued in NYC (5 boroughs)',
+    href: '/services/apostille-services/nyc-marriage-certificate-apostille/'
+  },
+  {
+    label: 'Death certificates issued in NYC (5 boroughs)',
+    href: '/services/apostille-services/nyc-death-certificate-apostille/'
+  }
+];
+
+const additionalDocuments: DocumentLink[] = [
+  {
+    label: 'School transcripts and diplomas',
+    href: '/services/apostille-services/school-records-apostille/'
+  },
+  {
+    label: 'Power of Attorney documents',
+    href: '/services/apostille-services/power-of-attorney-apostille/'
+  },
+  {
+    label: 'Letter of Exemplification',
+    href: '/services/apostille-services/letter-of-exemplification/'
+  },
+  { label: 'Notarized copies of documents' },
+  { label: 'Legal documents and contracts' },
+  { label: 'Vital documents from all 50 states' }
+];
+
+const apostilleSteps: ApostilleStep[] = [
+  {
+    number: 1,
+    title: 'Notarization',
+    descriptionBeforeLink: 'Official fraud-deterrent process that ensures document authenticity through',
+    link: {
+      href: '/services/mobile-notary/',
+      label: 'professional notary services'
+    },
+    descriptionAfterLink: '. We verify signer identity, willingness, and awareness.'
+  },
+  {
+    number: 2,
+    title: 'County Clerk Authentication',
+    description: 'Documents must be authenticated by the County Clerk before Department of State submission. NYC birth/death certificates require a letter of exemplification.'
+  },
+  {
+    number: 3,
+    title: 'Department of State Apostille',
+    description: 'Final step where New York State Department of State issues the apostille certificate. We handle the complete application process and required fees.'
+  }
+];
+
+const locationSlugMap: Record<string, string> = {
+  Manhattan: 'manhattan',
+  Brooklyn: 'brooklyn',
+  Queens: 'queens',
+  Bronx: 'bronx',
+  'Staten Island': 'staten-island',
+  Miami: 'miami'
+};
+
+const locationDescriptions: Record<string, string> = {
+  Manhattan: 'All Manhattan neighborhoods',
+  Brooklyn: 'All Brooklyn neighborhoods',
+  Queens: 'All Queens neighborhoods',
+  Bronx: 'All Bronx neighborhoods',
+  'Staten Island': 'All Staten Island areas',
+  Miami: 'Miami'
+};
+
+const serviceLocations: ServiceLocation[] = (business.serviceAreas ?? [])
+  .map((area: string) => {
+    const slug = locationSlugMap[area];
+    if (!slug) {
+      return null;
+    }
+
+    return {
+      name: area,
+      description: locationDescriptions[area] ?? `All ${area} neighborhoods`,
+      href: `/services/mobile-notary/${slug}/`,
+      linkLabel: `${area} apostille services →`
+    };
+  })
+  .filter((location): location is ServiceLocation => Boolean(location));
+
+const breadcrumbItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Apostille Services', href: '/services/apostille-services/' }
+];
+
+// Structured data for the apostille service
+const apostilleServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Apostille Services",
+  "description": "Professional apostille and document authentication services for international use",
+  "provider": {
+    "@type": "Organization",
+    "name": business.name,
+    "url": business.website,
+    "telephone": business.phone
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "New York City",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "New York"
+      }
+    },
+    {
+      "@type": "City", 
+      "name": "Miami",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Florida"
+      }
+    }
+  ],
+  "serviceType": "Document Authentication",
+  "offers": {
+    "@type": "Offer",
+    "price": pricingDetails.firstDocument.toFixed(2),
+    "priceCurrency": "USD",
+    "description": `First apostille service with additional apostilles at ${formatUSD(pricingDetails.additionalDocument)} each`
+  }
+};
+
+// FAQ data for apostille services
+const apostilleFAQs = [
+  {
+    question: "What is an apostille and why do I need one?",
+    answer: "An apostille is a special certificate that authenticates the signature and seal of a public document for use in foreign countries. It's required by over 150 countries that are part of the Hague Apostille Convention (1961). Without an apostille, your U.S. documents may not be recognized abroad for legal, educational, or business purposes."
+  },
+  {
+    question: "How much does apostille service cost?",
+    answer: "Our apostille service costs $310.50 for the first document and $103.50 for each additional apostille in the same order. Same-day expedited service is available for an additional $185.00. Personal pickup and delivery each cost an additional $119."
+  },
+  {
+    question: "What documents can be apostilled?",
+    answer: "We provide apostilles for birth certificates, marriage certificates, death certificates, school transcripts and diplomas, notarized copies of documents, power of attorney documents, and other legal documents. We handle documents from New York City, New York State, and all 50 states."
+  },
+  {
+    question: "How long does the apostille process take?",
+    answer: "Standard New York State apostille service takes one business day. For same-day expedited service, documents must be ready for pickup or delivered to our office by noon, with an additional fee of $185.00."
+  },
+  {
+    question: "What are the steps for getting a New York apostille?",
+    answer: "The process involves three steps: 1) <a href='/services/mobile-notary/' class='text-primary hover:text-primary/80 font-medium'>Notarization of the document</a>, 2) County Clerk authentication, and 3) Department of State apostille. We handle the entire process for you, ensuring proper authentication at each level."
+  }
+];
+---
+
+<Layout 
+  title={title}
+  description={description}
+  structuredData={apostilleServiceSchema}
+>
+  <Breadcrumbs items={breadcrumbItems} />
+  
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-br from-primary/5 via-white to-secondary/5 pt-20 pb-16">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6 font-display">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Professional Apostille Services
+          </span>
+        </h1>
+        <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+          Fast, reliable document authentication for international use in <a href="/locations/new-york-city/" class="text-primary hover:text-primary/80 font-medium">New York City</a> and <a href="/locations/miami/" class="text-primary hover:text-primary/80 font-medium">Miami</a>. 
+          Get your documents apostilled with same-day expedited service available.
+        </p>
+        
+        <!-- Key Stats -->
+        <div id="pricing" class="grid md:grid-cols-3 gap-6 mb-[30px]">
+          {heroStats.map((stat) => (
+            <div class="bg-white rounded-xl p-6 shadow-sm border">
+              <div class="text-3xl font-bold text-primary mb-2">{stat.value}</div>
+              <div class="text-sm text-neutral-600">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Detailed Pricing Information -->
+        <div class="bg-white rounded-xl p-8 shadow-sm border mb-8 max-w-4xl mx-auto">
+          <div class="text-center mb-6">
+            <h3 class="text-2xl font-bold text-neutral-900 mb-4">Service Details & Pricing</h3>
+          </div>
+          
+          <div class="space-y-4 text-neutral-700">
+            <p class="text-lg font-medium text-center mb-6">
+              The standard turnaround for a New York State Apostille is <span class="text-primary font-bold">1 Business Day</span>.
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <h4 class="font-semibold text-neutral-900">Expedited Services</h4>
+                <p>For Same-Day Expedited Service, an additional <span class="font-semibold text-primary">$185 fee</span> applies.</p>
+                <p class="text-sm text-neutral-600">(Documents must be ready for pick up by our courier or delivered to our office by noon.)</p>
+              </div>
+              
+              <div class="space-y-3">
+                <h4 class="font-semibold text-neutral-900">Additional Charges</h4>
+                <p>An additional charge of <span class="font-semibold text-primary">$115</span> applies to personal pick-up and <span class="font-semibold text-primary">$115</span> for delivery (in Manhattan).</p>
+              </div>
+            </div>
+            
+            
+            <div class="mt-6">
+              <h4 class="font-semibold text-neutral-900 mb-3">County Clerk Surcharges</h4>
+              <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+                <div class="flex justify-between">
+                  <span>Queens County Clerk:</span>
+                  <span class="font-semibold text-primary">$212</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Richmond County Clerk:</span>
+                  <span class="font-semibold text-primary">$212</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Westchester County Clerk:</span>
+                  <span class="font-semibold text-primary">$274</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Nassau County Clerk:</span>
+                  <span class="font-semibold text-primary">$274</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Suffolk County Clerk:</span>
+                  <span class="font-semibold text-primary">$346</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            Reserve Your Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href="/quote"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+            </svg>
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is an Apostille Section -->
+  <section class="py-8 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center font-display">
+          What is an Apostille?
+        </h2>
+        
+        <div class="prose prose-lg max-w-none">
+          <p class="text-lg text-neutral-700 mb-6 leading-relaxed">
+            An apostille is a special certificate affixed to a public document that authenticates the signature 
+            and seal of the issuing official. It serves as a declaration to other countries, assuring them of 
+            the document's authenticity and the official's signature. This certification allows the document 
+            to be effectively utilized in foreign countries that are part of the 
+            <strong>Hague Apostille Convention (1961)</strong>.
+          </p>
+          
+          <p class="text-lg text-neutral-700 mb-8 leading-relaxed">
+            Imagine you have a birth certificate issued in the United States and must use it in France. 
+            French authorities may recognize it only if it has an apostille attached, which confirms that 
+            the document is genuine and issued by a certified official. Our comprehensive 
+            <a href="/services/mobile-notary/" class="text-primary hover:text-primary/80 font-medium">mobile notary services</a> 
+            can handle the complete authentication process.
+          </p>
+        </div>
+
+        <!-- Steps for New York Apostille -->
+        <div class="bg-neutral-50 rounded-xl p-8 mb-12">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6">Steps for New York Apostille</h3>
+          <div class="grid md:grid-cols-3 gap-6">
+            {apostilleSteps.map((step) => (
+              <div class="text-center">
+                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span class="text-lg font-bold text-white">{step.number}</span>
+                </div>
+                <h4 class="text-lg font-bold text-neutral-900 mb-3">{step.title}</h4>
+                <p class="text-neutral-700 text-sm leading-relaxed">
+                  {step.descriptionBeforeLink ? (
+                    <>
+                      {step.descriptionBeforeLink}{' '}
+                      {step.link && (
+                        <a href={step.link.href} class="text-primary hover:text-primary/80 font-medium">{step.link.label}</a>
+                      )}
+                      {step.descriptionAfterLink}
+                    </>
+                  ) : (
+                    step.description
+                  )}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Country-Specific Information Section -->
+  <section class="py-8 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-4 font-display">
+            Country-Specific Apostille Information
+          </h2>
+          <p class="text-lg text-neutral-700 max-w-3xl mx-auto">
+            Each country has unique requirements for document authentication. Our comprehensive country guides 
+            provide detailed information about apostille processes, requirements, and turnaround times.
+          </p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Country Hub Link -->
+          <div class="bg-white rounded-xl p-8 shadow-sm border hover:shadow-md transition-shadow">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Complete Country Guide</h3>
+            </div>
+            <p class="text-neutral-600 mb-6">
+              Browse our comprehensive database of countries with detailed information about apostille requirements, 
+              processing times, and specific documentation needs for each destination.
+            </p>
+            <a 
+              href="/apostille/countries/" 
+              class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors duration-200"
+            >
+              View All Countries
+              <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+          
+          <!-- Popular Countries -->
+          <div class="bg-white rounded-xl p-8 shadow-sm border">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Popular Destinations</h3>
+            </div>
+            <p class="text-neutral-600 mb-4">
+              Quick access to the most frequently requested countries for apostille services:
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="/apostille/spain/" class="text-primary hover:text-primary/80 font-medium text-sm">🇪🇸 Spain</a>
+              <a href="/apostille/france/" class="text-primary hover:text-primary/80 font-medium text-sm">🇫🇷 France</a>
+              <a href="/apostille/germany/" class="text-primary hover:text-primary/80 font-medium text-sm">🇩🇪 Germany</a>
+              <a href="/apostille/italy/" class="text-primary hover:text-primary/80 font-medium text-sm">🇮🇹 Italy</a>
+              <a href="/apostille/united-kingdom/" class="text-primary hover:text-primary/80 font-medium text-sm">🇬🇧 UK</a>
+              <a href="/apostille/china/" class="text-primary hover:text-primary/80 font-medium text-sm">🇨🇳 China</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apostille vs Legalization Section -->
+  <section class="py-8 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center font-display">
+          Apostille vs Legalization - Key Differences
+        </h2>
+        
+        <div class="prose prose-lg max-w-none mb-8">
+          <p class="text-lg text-neutral-700 mb-6 leading-relaxed">
+            Documents destined for countries party to the Hague Apostille Convention must have an Apostille. 
+            This international certification, comparable to notarization, simplifies <strong>the authentication process</strong> 
+            among member countries.
+          </p>
+          
+          <p class="text-lg text-neutral-700 mb-8 leading-relaxed">
+            On the other hand, documents intended for use in countries not part of the Hague Apostille Convention 
+            necessitate legalization/attestation. Embassy/consular legalization involves a slightly more complex process. 
+            The document must be authenticated by the foreign embassy or consulate of the country where it is to be used.
+          </p>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+          <!-- Apostille -->
+          <div class="bg-white rounded-xl p-8 shadow-sm border">
+            <div class="text-center mb-6">
+              <h3 class="text-2xl font-bold text-neutral-900 mb-2">Apostille</h3>
+              <p class="text-sm text-neutral-600">For Hague Convention Countries</p>
+            </div>
+            
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <span class="text-primary mr-2">•</span>
+                <span class="text-sm text-neutral-700">Simplified authentication process</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-primary mr-2">•</span>
+                <span class="text-sm text-neutral-700">Single certification from Secretary of State</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-primary mr-2">•</span>
+                <span class="text-sm text-neutral-700">No embassy/consulate involvement needed</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-primary mr-2">•</span>
+                <span class="text-sm text-neutral-700">Faster processing time</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-primary mr-2">•</span>
+                <span class="text-sm text-neutral-700">Lower cost</span>
+              </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-primary/5 rounded-lg">
+              <h4 class="font-semibold text-primary mb-2">Process:</h4>
+              <ol class="text-sm text-neutral-700 space-y-1">
+                <li>1. Notarization</li>
+                <li>2. County Clerk authentication</li>
+                <li>3. Secretary of State apostille</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Legalization -->
+          <div class="bg-white rounded-xl p-8 shadow-sm border">
+            <div class="text-center mb-6">
+              <h3 class="text-2xl font-bold text-neutral-900 mb-2">Legalization</h3>
+              <p class="text-sm text-neutral-600">For Non-Hague Convention Countries</p>
+            </div>
+            
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <span class="text-neutral-600 mr-2">•</span>
+                <span class="text-sm text-neutral-700">More complex authentication process</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-neutral-600 mr-2">•</span>
+                <span class="text-sm text-neutral-700">Multiple certifications required</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-neutral-600 mr-2">•</span>
+                <span class="text-sm text-neutral-700">Embassy/consulate authentication needed</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-neutral-600 mr-2">•</span>
+                <span class="text-sm text-neutral-700">Longer processing time</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-neutral-600 mr-2">•</span>
+                <span class="text-sm text-neutral-700">Higher cost</span>
+              </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-neutral-50 rounded-lg">
+              <h4 class="font-semibold text-neutral-900 mb-2">Process:</h4>
+              <ol class="text-sm text-neutral-700 space-y-1">
+                <li>1. Notarization</li>
+                <li>2. County Clerk authentication</li>
+                <li>3. Secretary of State certification</li>
+                <li>4. US Department of State certification</li>
+                <li>5. Foreign Embassy/Consulate legalization</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legalization Process Details -->
+        <div class="bg-white rounded-xl p-8 shadow-sm border mb-8">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6">Legalization/Attestation Process</h3>
+          <p class="text-neutral-700 mb-6">
+            The legalization/attestation procedure consists of getting a document certified through the chain authentication process, 
+            which includes the following:
+          </p>
+          
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="text-center">
+              <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <span class="text-primary font-bold">1</span>
+              </div>
+              <h4 class="font-semibold text-neutral-900 mb-2">Secretary of State Certification</h4>
+              <p class="text-sm text-neutral-600">State-level document authentication</p>
+            </div>
+            
+            <div class="text-center">
+              <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <span class="text-primary font-bold">2</span>
+              </div>
+              <h4 class="font-semibold text-neutral-900 mb-2">US Department of State Certification</h4>
+              <p class="text-sm text-neutral-600">Federal-level attestation (not Apostille)</p>
+            </div>
+            
+            <div class="text-center">
+              <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <span class="text-primary font-bold">3</span>
+              </div>
+              <h4 class="font-semibold text-neutral-900 mb-2">Foreign Embassy Legalization</h4>
+              <p class="text-sm text-neutral-600">Final authentication by destination country</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- Related Services Section -->
+  <section class="py-8 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-12 text-center font-display">
+          Related Document Services
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-neutral-50 rounded-xl p-6 text-center">
+            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-neutral-900 mb-3">Mobile Notary</h3>
+            <p class="text-neutral-700 text-sm mb-4">
+              Professional notarization services at your location throughout NYC and Miami.
+            </p>
+            <a href="/services/mobile-notary/" class="text-primary hover:text-primary/80 font-medium text-sm">
+              Mobile Notary Services in NYC →
+            </a>
+          </div>
+
+          <div class="bg-neutral-50 rounded-xl p-6 text-center">
+            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-neutral-900 mb-3">Translation Services</h3>
+            <p class="text-neutral-700 text-sm mb-4">
+              Certified translations with notarization for international document use.
+            </p>
+            <a href="/services/translation-services/" class="text-primary hover:text-primary/80 font-medium text-sm">
+              Certified Translation Services →
+            </a>
+          </div>
+
+          <div class="bg-neutral-50 rounded-xl p-6 text-center">
+            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-neutral-900 mb-3">Business Services</h3>
+            <p class="text-neutral-700 text-sm mb-4">
+              Corporate document notarization and authentication for business needs.
+            </p>
+            <a href="/services/business-services/" class="text-primary hover:text-primary/80 font-medium text-sm">
+              Business Notary Services →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- FAQ Section -->
+  <section class="py-8 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold text-neutral-900 mb-4 font-display">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-lg text-neutral-600 max-w-2xl mx-auto">
+            Get answers to common questions about our apostille services
+          </p>
+        </div>
+        
+        <!-- FAQ Accordion -->
+        <div class="space-y-4" id="faq-accordion">
+          {apostilleFAQs.map((faq, index) => (
+            <div class="bg-white rounded-lg shadow-sm border border-neutral-200 overflow-hidden">
+              <!-- Question Button -->
+              <button
+                class="w-full px-6 py-5 flex items-center justify-between text-left bg-white hover:bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-inset faq-toggle"
+                data-target={`faq-answer-${index}`}
+                aria-expanded="false"
+                aria-controls={`faq-answer-${index}`}
+                type="button"
+                id={`faq-button-${index}`}
+              >
+                <h3 class="text-lg font-semibold text-neutral-900 pr-4 leading-relaxed">
+                  {faq.question}
+                </h3>
+                
+                <!-- Expand/Collapse Icon -->
+                <div class="flex-shrink-0">
+                  <svg 
+                    class="w-6 h-6 text-neutral-500 transition-transform duration-200 faq-icon"
+                    fill="none" 
+                    viewBox="0 0 24 24" 
+                    stroke="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </button>
+              
+              <!-- Answer Panel -->
+              <div
+                id={`faq-answer-${index}`}
+                class="overflow-hidden transition-all duration-300 faq-panel"
+                style="display: none;"
+                role="region"
+                aria-labelledby={`faq-button-${index}`}
+              >
+                <div class="px-6 pb-5 pt-2">
+                  <div class="text-neutral-700 leading-relaxed prose prose-sm max-w-none">
+                    <p set:html={faq.answer}></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Shared FAQ Accordion Script -->
+  <script src={faqScript} async defer></script>
+
+  <!-- Legal Disclaimer -->
+  <section class="py-8 bg-neutral-100">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-sm text-neutral-600">
+          <strong>New York | Miami</strong><br/>
+          Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+        </p>
+        <p class="text-xs text-neutral-500 mt-4">
+          The information on this website is for general informational purposes only and is not legal advice.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .prose a {
+    color: var(--accent-primary, #1e3a5f);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  
+  .prose a:hover {
+    color: rgba(30, 58, 95, 0.8);
+    text-decoration: underline;
+  }
+</style>

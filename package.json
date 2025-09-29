@@ -1,0 +1,40 @@
+{
+  "name": "notary911-redesign",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "dev:cloudflare": "node scripts/dev-cloudflare.js",
+    "start": "astro dev",
+    "build": "astro build && tsx scripts/validate-structured-data.ts",
+    "preview": "astro preview",
+    "preview:cloudflare": "wrangler pages dev dist --port 8788",
+    "astro": "astro",
+    "test": "playwright test",
+    "test:seo": "playwright test tests/seo.spec.ts",
+    "gen:locations": "tsx scripts/generate-locations.ts",
+    "optimize:seo": "node scripts/optimize-seo.js",
+    "build:optimized": "npm run optimize:seo && npm run build"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/cloudflare": "^12.6.7",
+    "@astrojs/sitemap": "^3.0.0",
+    "@astrojs/tailwind": "^5.0.0",
+    "@emailjs/browser": "^4.4.1",
+    "astro": "^5.13.5",
+    "astro-compress": "^2.0.0",
+    "astro-critters": "^2.0.0",
+    "resend": "^6.0.3",
+    "tailwindcss": "^3.3.0",
+    "web-vitals": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@tailwindcss/typography": "^0.5.18",
+    "@types/node": "^20.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.2",
+    "wrangler": "^4.40.2"
+  }
+}

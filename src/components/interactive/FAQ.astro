@@ -1,0 +1,152 @@
+---
+import faqScript from '../../scripts/faq-accordion.js?url';
+// FAQ.astro - SEO-optimized FAQ component with FAQPage schema markup
+import siteData from '../../data/siteData.json';
+
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  faqs?: FAQItem[];
+  title?: string;
+  description?: string;
+  showAll?: boolean;
+  maxItems?: number;
+  sectionId?: string;
+  noSchema?: boolean;
+}
+
+const { 
+  faqs = siteData.faqs,
+  title = "Frequently Asked Questions",
+  description = "Get answers to common questions about our notary services",
+  showAll = false,
+  maxItems = 6,
+  sectionId = 'faq-section',
+  noSchema = false
+} = Astro.props;
+
+const displayedFaqs = showAll ? faqs : faqs.slice(0, maxItems);
+
+// Generate FAQPage schema markup
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": displayedFaqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+---
+
+<section class="py-8 bg-neutral-50" id={sectionId}>
+  <!-- Schema Markup -->
+  {!noSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+  
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-neutral-900 mb-4">
+          {title}
+        </h2>
+        <p class="text-lg text-neutral-600 max-w-2xl mx-auto">
+          {description}
+        </p>
+      </div>
+      
+      <!-- FAQ Accordion -->
+      <div class="space-y-4" id="faq-accordion">
+        {displayedFaqs.map((faq, index) => (
+          <div class="bg-white rounded-lg shadow-sm border border-neutral-200 overflow-hidden">
+            <!-- Question Button -->
+            <button
+              class="w-full px-6 py-5 flex items-center justify-between text-left bg-white hover:bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-inset faq-toggle"
+              data-target={`faq-answer-${index}`}
+              aria-expanded="false"
+              aria-controls={`faq-answer-${index}`}
+              type="button"
+              id={`faq-button-${index}`}
+            >
+              <h3 class="text-lg font-semibold text-neutral-900 pr-4 leading-relaxed">
+                {faq.question}
+              </h3>
+              
+              <!-- Expand/Collapse Icon -->
+              <div class="flex-shrink-0">
+                <svg 
+                  class="w-6 h-6 text-neutral-500 transition-transform duration-200 faq-icon"
+                  fill="none" 
+                  viewBox="0 0 24 24" 
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+            
+            <!-- Answer Panel -->
+            <div
+              id={`faq-answer-${index}`}
+              class="overflow-hidden transition-all duration-300 faq-panel"
+              style="display: none;"
+              role="region"
+              aria-labelledby={`faq-button-${index}`}
+            >
+              <div class="px-6 pb-5 pt-2">
+                <div class="text-neutral-700 leading-relaxed prose prose-sm max-w-none">
+                  <p set:html={faq.answer}></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      
+      <!-- Show More/Contact CTA -->
+      <div class="text-center mt-12">
+        {!showAll && faqs.length > maxItems && (
+          <a 
+            href="/faq"
+            class="inline-flex items-center px-6 py-3 bg-slate-900 text-white border border-slate-900 font-semibold rounded-lg hover:bg-slate-700 transition-colors mr-4 mb-4"
+          >
+            View All FAQs ({faqs.length} total)
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+        )}
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Shared FAQ Accordion Script -->
+<script src={faqScript} async defer></script>
+
+<style>
+  .prose p {
+    margin-bottom: 1rem;
+  }
+  
+  .prose p:last-child {
+    margin-bottom: 0;
+  }
+  
+  .faq-panel {
+    transition: all 0.3s ease;
+  }
+  
+  .faq-icon {
+    transition: transform 0.2s ease;
+  }
+</style>

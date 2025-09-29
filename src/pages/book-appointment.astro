@@ -1,0 +1,287 @@
+---
+// book-appointment.astro - Comprehensive booking page with Google Calendar integration
+export const prerender = true;
+import Layout from '../components/layout/Layout.astro';
+import siteData from '../data/siteData.json';
+
+// SEO content for booking page
+const title = "Book Your Notary Appointment - Professional Mobile Notary Services";
+const description = "Schedule your mobile notary or apostille appointment online. Choose date, time, and service type. Get a personalized quote within 24 hours.";
+
+// Booking page schema
+const bookingSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Notary Appointment Booking",
+  "description": "Online booking system for mobile notary and apostille services",
+  "serviceType": "Notary and Apostille Booking",
+  "url": "https://notary911.com/book-appointment",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://notary911.com/#organization"
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "url": "https://notary911.com/book-appointment",
+    "availability": "https://schema.org/InStock"
+  },
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://notary911.com/book-appointment",
+    "serviceName": "Online Booking"
+  },
+  "areaServed": ["New York City", "Miami", "Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"],
+  "hoursAvailable": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "21:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday", "Sunday"],
+      "opens": "10:00",
+      "closes": "21:00"
+    }
+  ]
+};
+---
+
+<Layout 
+  title={title}
+  description={description}
+  canonical="https://notary911.com/book-appointment"
+  schema={bookingSchema}
+>
+  <!-- Booking Page Content -->
+  <main class="min-h-screen bg-white">
+    
+    <!-- Header Section -->
+    <section class="py-8 bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-3xl sm:text-4xl font-bold mb-4 font-display">
+            <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              Book Your Appointment
+            </span>
+          </h1>
+          <p class="text-lg text-neutral-600 mb-6 max-w-2xl mx-auto">
+            Schedule your mobile notary or apostille service. We'll send you a personalized quote within 15 minutes.
+          </p>
+          
+          <!-- Key Benefits - Compact -->
+          <div class="flex flex-wrap justify-center gap-4 mb-6 text-sm">
+            <div class="flex items-center text-neutral-600">
+              <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+              </svg>
+              <span class="font-medium">Free Quote</span>
+            </div>
+            <div class="flex items-center text-neutral-600">
+              <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+              </svg>
+              <span class="font-medium">15-Minute Response</span>
+            </div>
+            <div class="flex items-center text-neutral-600">
+              <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+              </svg>
+              <span class="font-medium">At Your Location</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Options Section -->
+    <section class="py-8 bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+          
+          <!-- Instant Booking (YouCanBook.me) -->
+          <div id="instant-booking-content">
+            <div class="bg-white rounded-2xl shadow-xl border border-neutral-100 overflow-hidden">
+              <div class="p-6 bg-white border-b border-neutral-200">
+                <h2 class="text-2xl font-bold text-neutral-900 mb-3 font-display">Book Your Appointment</h2>
+                <p class="text-neutral-600 text-base leading-relaxed">
+                  Select your preferred date and time from our real-time availability calendar. 
+                  You will receive a separate email with the quote. 
+                  Credit card payment required to confirm your appointment.
+                </p>
+              </div>
+              
+              <!-- YouCanBook.me Widget -->
+              <div class="booking-widget-container">
+                <iframe 
+                  src="https://notary911.youcanbook.me/" 
+                  width="100%" 
+                  height="600" 
+                  frameborder="0"
+                  title="Notary911 Booking Calendar"
+                  class="booking-iframe"
+                ></iframe>
+              </div>
+              
+              <!-- Booking Info -->
+              <div class="p-6 bg-neutral-50 border-t border-neutral-200">
+                <div class="grid md:grid-cols-3 gap-6 text-sm">
+                  <div class="flex items-center text-neutral-600">
+                    <svg class="w-5 h-5 mr-3 text-success" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+                    </svg>
+                    <span class="font-medium">30-minute appointments</span>
+                  </div>
+                  <div class="flex items-center text-neutral-600">
+                    <svg class="w-5 h-5 mr-3 text-success" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"/>
+                    </svg>
+                    <span class="font-medium">Credit card required</span>
+                  </div>
+                  <div class="flex items-center text-neutral-600">
+                    <svg class="w-5 h-5 mr-3 text-success" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"/>
+                    </svg>
+                    <span class="font-medium">2-hour cancellation policy</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="py-16 bg-neutral-50">
+      <!-- Subtle section separator -->
+      <div class="w-24 h-px bg-gradient-to-r from-transparent via-neutral-400 to-transparent mx-auto mb-12"></div>
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h3 class="text-3xl font-bold text-neutral-900 mb-6 font-display">
+            Need Immediate Service?
+          </h3>
+          <p class="text-lg text-neutral-600 mb-8">
+            For urgent appointments or questions, contact us directly
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a 
+              href={`tel:${siteData.business.phone}`}
+              class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+            >
+              <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+              </svg>
+              Call {siteData.business.phone}
+            </a>
+            <a 
+              href={`mailto:${siteData.business.email}`}
+              class="inline-flex items-center px-6 py-3 border border-primary text-primary hover:bg-primary hover:text-white font-semibold rounded-lg transition-colors"
+            >
+              <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+              </svg>
+              Email Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+// Handle iframe loading for YouCanBook.me widget
+document.addEventListener('DOMContentLoaded', function() {
+  const iframe = document.querySelector('.booking-iframe');
+  const container = document.querySelector('.booking-widget-container');
+  
+  if (iframe && container) {
+    // Add loading state
+    container.classList.add('loading');
+    
+    iframe.addEventListener('load', function() {
+      container.classList.remove('loading');
+      console.log('YouCanBook.me iframe loaded successfully');
+    });
+    
+    // Remove loading state after timeout
+    setTimeout(() => {
+      container.classList.remove('loading');
+      console.log('Iframe loading timeout reached');
+    }, 10000);
+  }
+});
+</script>
+
+<style>
+/* Enhanced form styling */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+}
+
+/* Radio button styling */
+input[type="radio"]:checked {
+  background-color: #1e3a5f;
+  border-color: #1e3a5f;
+}
+
+/* Checkbox styling */
+input[type="checkbox"]:checked {
+  background-color: #1e3a5f;
+  border-color: #1e3a5f;
+}
+
+/* Loading state for booking widget */
+.booking-widget-container {
+  position: relative;
+  min-height: 600px;
+}
+
+.booking-widget-container::before {
+  content: "Loading booking calendar...";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #6b7280;
+  font-size: 16px;
+  z-index: 1;
+  display: none;
+}
+
+.booking-widget-container.loading::before {
+  display: block;
+}
+
+/* YouCanBook.me iframe styling */
+.booking-iframe {
+  width: 100%;
+  height: 600px;
+  border: none;
+  border-radius: 8px;
+}
+
+</style>
+
+<!-- Legal Disclaimer -->
+<section class="py-8 bg-neutral-100">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-sm text-neutral-600">
+        <strong>New York | Miami</strong><br/>
+        Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+      </p>
+      <p class="text-xs text-neutral-500 mt-4">
+        The information on this website is for general informational purposes only and is not legal advice.
+      </p>
+    </div>
+  </div>
+</section>

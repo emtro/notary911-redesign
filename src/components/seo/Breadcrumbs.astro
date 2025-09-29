@@ -1,0 +1,91 @@
+---
+// Breadcrumbs.astro - SEO-optimized breadcrumb navigation with schema markup
+type BreadcrumbInput = { name: string; url: string } | { label: string; href: string };
+
+interface Props {
+  items: BreadcrumbInput[];
+  showHome?: boolean;
+  separator?: string;
+}
+
+const normalizeItem = (item: BreadcrumbInput): { name: string; url: string } => {
+  if ('name' in item && 'url' in item) {
+    return item;
+  }
+  return {
+    name: item.label,
+    url: item.href,
+  };
+};
+
+const { 
+  items, 
+  showHome = true,
+  separator = "/"
+} = Astro.props;
+
+// Normalize items to ensure consistent structure
+const normalizedItems = items.map(normalizeItem);
+
+// Always include home as first item if showHome is true
+const allItems = showHome 
+  ? [{ name: "Home", url: "/" }, ...normalizedItems]
+  : normalizedItems;
+
+// Generate BreadcrumbList schema markup
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": allItems.map((item, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "name": item.name,
+    "item": `https://notary911.com${item.url}`
+  }))
+};
+---
+
+{allItems.length > 1 && (
+  <nav class="bg-neutral-50 border-b border-neutral-200" aria-label="Breadcrumb">
+    <!-- Schema Markup -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <ol class="flex items-center space-x-2 text-sm" role="list">
+        {allItems.map((item, index) => (
+          <li class="flex items-center">
+            {index > 0 && (
+              <svg class="flex-shrink-0 h-4 w-4 text-neutral-400 mx-2" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"/>
+              </svg>
+            )}
+            
+            {index === allItems.length - 1 ? (
+              <!-- Current page - not linked -->
+              <span class="text-neutral-900 font-medium" aria-current="page">
+                {item.name}
+              </span>
+            ) : (
+              <!-- Linked breadcrumb -->
+              <a 
+                href={item.url}
+                class="text-neutral-600 hover:text-primary transition-colors focus:outline-none focus:underline"
+                aria-label={index === 0 ? `Go to ${item.name}` : `Go to ${item.name} page`}
+              >
+                {index === 0 && showHome ? (
+                  <!-- Home icon for first item -->
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                  </svg>
+                  <span class="sr-only">{item.name}</span>
+                ) : (
+                  item.name
+                )}
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </nav>
+)}

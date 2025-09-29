@@ -1,0 +1,48 @@
+/* Non-critical CSS - loaded after above-the-fold content */
+
+/* Secondary button styles - not critical for LCP */
+.btn-white {
+  background-color: #ffffff;
+  color: #1e3a5f;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-white:hover {
+  background-color: #f8fafc;
+  color: #1e3a5f;
+}
+
+.btn-outline-white {
+  background-color: transparent;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-white:hover {
+  background-color: #ffffff;
+  color: #1e3a5f;
+}
+
+/* Button focus styles */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.25);
+}
+
+/* Context-specific button overrides */
+.bg-primary .btn-white,
+.bg-accent .btn-white {
+  background-color: #ffffff;
+  color: #1e3a5f;
+  border: 1px solid #ffffff;
+}
+
+.bg-primary .btn-white:hover,
+.bg-accent .btn-white:hover {
+  background-color: #f8fafc;
+  color: #1e3a5f;
+}

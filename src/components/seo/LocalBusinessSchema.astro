@@ -1,0 +1,154 @@
+---
+// LocalBusinessSchema.astro - Configurable LocalBusiness structured data
+import JsonLd from './JsonLd.astro';
+import siteData from '../../data/siteData.json';
+
+interface ServiceItem {
+  name: string;
+  description?: string;
+  url?: string;
+}
+
+interface Address {
+  streetAddress?: string;
+  addressLocality: string;
+  addressRegion: string;
+  postalCode?: string;
+  addressCountry?: string;
+}
+
+interface GeoCoordinates {
+  latitude: number;
+  longitude: number;
+}
+
+interface Props {
+  name?: string;
+  description?: string;
+  url?: string;
+  phone?: string;
+  email?: string;
+  businessType?: string;
+  address?: Address;
+  geo?: GeoCoordinates;
+  serviceAreas?: string[];
+  sameAs?: string[];
+  services?: ServiceItem[];
+}
+
+const {
+  name,
+  description,
+  url,
+  phone,
+  email,
+  businessType = 'Notary',
+  address,
+  geo,
+  serviceAreas,
+  sameAs,
+  services
+} = Astro.props as Props;
+
+const business = siteData.business;
+const defaultLocation = business.locations.nyc;
+
+const resolvedName = name ?? business.name;
+const resolvedDescription = description ?? business.description;
+const resolvedUrl = url ?? business.website;
+const resolvedPhone = phone ?? business.phone;
+const resolvedEmail = email ?? business.email;
+
+const resolvedAddress: Address = {
+  streetAddress: address?.streetAddress ?? defaultLocation.address.streetAddress,
+  addressLocality: address?.addressLocality ?? defaultLocation.address.addressLocality,
+  addressRegion: address?.addressRegion ?? defaultLocation.address.addressRegion,
+  postalCode: address?.postalCode ?? defaultLocation.address.postalCode,
+  addressCountry: address?.addressCountry ?? defaultLocation.address.addressCountry
+};
+
+const resolvedGeo = geo ?? defaultLocation.coordinates;
+
+const resolvedServiceAreas = (serviceAreas && serviceAreas.length > 0)
+  ? serviceAreas
+  : business.serviceAreas;
+
+const resolvedSameAs = (sameAs && sameAs.length > 0)
+  ? sameAs.map(url => url.startsWith('http') ? url : `${business.website}${url}`)
+  : Object.values(business.socialMedia);
+
+const resolvedServices: ServiceItem[] = services && services.length
+  ? services
+  : siteData.services.map(service => ({
+      name: service.name,
+      description: service.description,
+      url: service.url
+    }));
+
+const weekdayOpeningHours = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(day => ({
+  "@type": "OpeningHoursSpecification",
+  "dayOfWeek": day,
+  "opens": "09:00",
+  "closes": "21:30"
+}));
+
+const weekendOpeningHours = ['Saturday', 'Sunday'].map(day => ({
+  "@type": "OpeningHoursSpecification",
+  "dayOfWeek": day,
+  "opens": "10:00",
+  "closes": "21:00"
+}));
+
+const openingHoursSpecification = [...weekdayOpeningHours, ...weekendOpeningHours];
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": businessType,
+  "name": resolvedName,
+  "description": resolvedDescription,
+  "url": resolvedUrl,
+  "telephone": resolvedPhone,
+  "email": resolvedEmail,
+  "logo": {
+    "@type": "ImageObject",
+    "url": `${business.website}/images/logo.png`,
+    "width": 300,
+    "height": 100
+  },
+  "image": `${business.website}/images/logo.png`,
+  "foundingDate": business.founded,
+  "address": {
+    "@type": "PostalAddress",
+    ...resolvedAddress
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": resolvedGeo.latitude,
+    "longitude": resolvedGeo.longitude
+  },
+  "openingHoursSpecification": openingHoursSpecification,
+  "areaServed": resolvedServiceAreas.map(area => ({
+    "@type": "City",
+    "name": area
+  })),
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Notary Services",
+    "itemListElement": resolvedServices.map(service => ({
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": service.name,
+        ...(service.description ? { description: service.description } : {}),
+        ...(service.url ? { url: service.url } : {})
+      }
+    }))
+  },
+  "priceRange": "$245-$265",
+  "paymentAccepted": ["Cash", "Credit Card", "Check", "PayPal", "Venmo"],
+  "currenciesAccepted": "USD",
+  "sameAs": resolvedSameAs
+};
+---
+
+<JsonLd schema={localBusinessSchema} />

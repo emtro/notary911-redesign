@@ -1,0 +1,530 @@
+---
+import Layout from '../components/layout/Layout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../components/seo/BreadcrumbSchema.astro';
+import siteData from '../data/siteData.json';
+
+const serviceTypes = [
+  'Mobile Notary Services',
+  'Apostille Services', 
+  'Translation Services',
+  'Real Estate Notarization',
+  'Wills & Estate Documents',
+  'Other'
+];
+
+// Contact page schema
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "mainEntity": {
+    "@type": "Notary",
+    "name": "Notary911 LLC",
+    "url": "https://notary911.com",
+    "telephone": siteData.business.phone,
+    "email": siteData.business.email,
+    "address": [
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "115 Broadway",
+        "addressLocality": "New York",
+        "addressRegion": "NY",
+        "postalCode": "10006",
+        "addressCountry": "US"
+      }
+    ],
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "New York City",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "New York"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Miami",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Florida"
+        }
+      }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "21:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday", "Sunday"],
+        "opens": "10:00",
+        "closes": "21:00"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Notary Services",
+      "itemListElement": serviceTypes.map(service => ({
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": service,
+          "provider": {
+            "@type": "Organization",
+            "name": "Notary911 LLC"
+          }
+        }
+      }))
+    }
+  }
+};
+
+// Breadcrumb data
+const breadcrumbs = [
+  { name: 'Contact', url: '/contact' }
+];
+---
+
+<Layout 
+  title="Contact Us - Notary911" 
+  description="Get in touch with Notary911 for professional mobile notary services in NYC and Miami. Available with extended hours."
+  schema={contactSchema}
+>
+  <main>
+    <!-- Breadcrumbs -->
+    <Breadcrumbs items={breadcrumbs} />
+    <BreadcrumbSchema items={breadcrumbs} />
+    <!-- Modern Hero Section -->
+    <section class="relative py-12 bg-gradient-to-br from-neutral-50 via-white to-neutral-100 overflow-hidden">
+      <!-- Background Elements -->
+      <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23f3f4f6" fill-opacity="0.3"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-40"></div>
+      
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-6xl mx-auto">
+          <div class="max-w-4xl mx-auto text-center">
+            <div class="space-y-6">
+              <div class="space-y-4">
+                                
+                <h1 class="text-5xl sm:text-6xl font-bold text-neutral-900 leading-tight font-display">
+                  Contact
+                  <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    Notary911
+                  </span>
+                </h1>
+                
+                <p class="text-xl text-neutral-600 leading-relaxed">
+                  Professional mobile notary services with extended hours in NYC and Miami. We're here to help with all your notarization needs.
+                </p>
+              </div>
+              
+              <!-- Trust Indicators -->
+              <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-neutral-600">
+                <div class="flex items-center gap-2">
+                  <div class="w-2 h-2 bg-success rounded-full"></div>
+                  <span>Extended Hours</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="w-2 h-2 bg-primary rounded-full"></div>
+                  <span>Always on time</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="w-2 h-2 bg-secondary rounded-full"></div>
+                  <span>Licensed & Insured</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-12 bg-gradient-to-br from-neutral-50 to-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+          <div class="grid lg:grid-cols-2 gap-12 items-start">
+            
+            <!-- Contact Form -->
+            <div class="space-y-6">
+              <div class="text-center lg:text-left">
+                <h2 class="text-3xl font-bold text-neutral-900 mb-4">
+                  Get Your Free Quote
+                </h2>
+                <p class="text-lg text-neutral-600 leading-relaxed">
+                  Fill out the form and we'll get back to you within 30 minutes with a personalized quote.
+                </p>
+              </div>
+              
+              <div class="bg-white rounded-2xl shadow-xl p-8 border border-neutral-100">
+                <form id="contact-form" class="space-y-6">
+                  <!-- Name Field -->
+                  <div class="space-y-2">
+                    <label for="name" class="block text-sm font-semibold text-neutral-900">
+                      Name*
+                    </label>
+                    <input 
+                      type="text" 
+                      id="name" 
+                      name="name" 
+                      autocomplete="name"
+                      required
+                      class="w-full px-4 py-3 text-base border border-neutral-300 rounded-xl focus:ring-2 focus:ring-accent focus:border-primary transition-all duration-300 bg-neutral-50 focus:bg-white"
+                      placeholder="Enter your full name"
+                    />
+                  </div>
+                  
+                  <!-- Contact Information -->
+                  <div class="space-y-2">
+                    <label for="email" class="block text-sm font-semibold text-neutral-900">
+                      Email Address*
+                    </label>
+                    <input 
+                      type="email" 
+                      id="email" 
+                      name="email" 
+                      autocomplete="email"
+                      required
+                      class="w-full px-4 py-3 text-base border border-neutral-300 rounded-xl focus:ring-2 focus:ring-accent focus:border-primary transition-all duration-300 bg-neutral-50 focus:bg-white"
+                      placeholder="your@email.com"
+                    />
+                  </div>
+                  
+                  <!-- Service Type -->
+                  <div class="space-y-2">
+                    <label for="serviceType" class="block text-sm font-semibold text-neutral-900">
+                      Service Needed*
+                    </label>
+                    <select 
+                      id="serviceType" 
+                      name="serviceType" 
+                      autocomplete="off"
+                      required
+                      class="w-full px-4 py-3 text-base border border-neutral-300 rounded-xl focus:ring-2 focus:ring-accent focus:border-primary transition-all duration-300 bg-neutral-50 focus:bg-white"
+                    >
+                      <option value="">Select a service...</option>
+                      {serviceTypes.map((service) => (
+                        <option value={service}>{service}</option>
+                      ))}
+                    </select>
+                  </div>
+                  
+                  <!-- Location -->
+                  <div class="space-y-2">
+                    <label for="zipcode" class="block text-sm font-semibold text-neutral-900">
+                      Zip Code (Service Location)*
+                    </label>
+                    <input 
+                      type="text" 
+                      id="zipcode" 
+                      name="zipcode" 
+                      autocomplete="postal-code"
+                      required
+                      pattern="[0-9]{5}(-[0-9]{4})?"
+                      class="w-full px-4 py-3 text-base border border-neutral-300 rounded-xl focus:ring-2 focus:ring-accent focus:border-primary transition-all duration-300 bg-neutral-50 focus:bg-white"
+                      placeholder="10001"
+                    />
+                  </div>
+                  
+                  <!-- Message -->
+                  <div class="space-y-2">
+                    <label for="message" class="block text-sm font-semibold text-neutral-900">
+                      Message
+                    </label>
+                    <textarea 
+                      id="message" 
+                      name="message" 
+                      autocomplete="off"
+                      rows="4"
+                      class="w-full px-4 py-3 text-base border border-neutral-300 rounded-xl focus:ring-2 focus:ring-accent focus:border-primary transition-all duration-300 bg-neutral-50 focus:bg-white resize-none"
+                      placeholder="Please provide details about your notarization needs, urgency, and any special requirements..."
+                    ></textarea>
+                  </div>
+              
+                  
+                  <!-- Enhanced Honeypot Fields for spam protection -->
+                  <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;">
+                    <label for="website">Website (leave blank):</label>
+                    <input type="text" id="website" name="website" autocomplete="off" tabindex="-1" />
+                    
+                    <label for="url">URL (leave blank):</label>
+                    <input type="text" id="url" name="url" autocomplete="off" tabindex="-1" />
+                    
+                    <label for="company">Company (leave blank):</label>
+                    <input type="text" id="company" name="company" autocomplete="off" tabindex="-1" />
+                    
+                    <label for="address2">Address 2 (leave blank):</label>
+                    <input type="text" id="address2" name="address2" autocomplete="off" tabindex="-1" />
+                  </div>
+                  
+                  <!-- Form timing field -->
+                  <input type="hidden" id="form-start-time" name="formStartTime" />
+                  
+                  <!-- Turnstile token field -->
+                  <input type="hidden" id="turnstile-token" name="turnstileToken" />
+                  
+                  <!-- Cloudflare Turnstile -->
+                  <div class="cf-turnstile" data-sitekey="0x4AAAAAAB3rhPf150MUd76z" data-theme="light" data-callback="onTurnstileSuccess" data-error-callback="onTurnstileError"></div>
+                  
+                  <!-- Submit Button -->
+                  <div class="pt-4">
+                    <button 
+                      type="submit"
+                      class="group w-full inline-flex items-center justify-center px-8 py-4 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                      onclick="window.trackEvent && window.trackEvent('quote_submit', { form_type: 'contact' })"
+                    >
+                      <svg class="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                      </svg>
+                      Send Message
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+            
+            <!-- Contact Information Cards -->
+            <div class="space-y-6">
+              <div class="text-center lg:text-left">
+                <h3 class="text-2xl font-bold text-neutral-900 mb-4">
+                  Contact Information
+                </h3>
+                <p class="text-neutral-600">
+                  Prefer to email? We're here to help with all your notarization needs.
+                </p>
+              </div>
+              
+              <div class="space-y-6">
+                
+                <!-- Email Card -->
+                <div class="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-neutral-100 hover:border-primary/20">
+                  <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      <svg class="w-6 h-6 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                      </svg>
+                    </div>
+                    <div class="flex-1">
+                      <h4 class="text-lg font-semibold text-neutral-900 mb-2">Email</h4>
+                      <a 
+                        href={`mailto:${siteData.business.email}`}
+                        class="text-secondary hover:text-secondary/80 text-lg font-medium transition-colors"
+                        onclick="window.trackEvent && window.trackEvent('email_click', { email: '${siteData.business.email}' })"
+                      >
+                        {siteData.business.email}
+                      </a>
+                      <p class="text-sm text-neutral-600 mt-2">Business inquiries and quotes</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Service Areas Card -->
+                <div class="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-neutral-100 hover:border-primary/20">
+                  <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+                      </svg>
+                    </div>
+                    <div class="flex-1">
+                      <h4 class="text-lg font-semibold text-neutral-900 mb-2">Service Areas</h4>
+                      <p class="text-accent text-lg font-medium">NYC & Miami</p>
+                      <p class="text-sm text-neutral-600 mt-2">Mobile service throughout both regions</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('contact-form');
+    
+    // Set form start time for timing validation
+    const formStartTime = Date.now();
+    document.getElementById('form-start-time').value = formStartTime;
+    
+    // Load Cloudflare Turnstile
+    const loadTurnstile = () => {
+      return new Promise((resolve) => {
+        if (typeof window.turnstile !== 'undefined') {
+          resolve();
+          return;
+        }
+        
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+        script.async = true;
+        script.defer = true;
+        script.onload = () => resolve();
+        document.head.appendChild(script);
+      });
+    };
+    
+    // Turnstile callbacks
+    window.onTurnstileSuccess = function(token) {
+      console.log('Turnstile verification successful');
+      document.getElementById('turnstile-token').value = token;
+    };
+    
+    window.onTurnstileError = function(error) {
+      console.error('Turnstile verification failed:', error);
+    };
+    
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const submitButton = form.querySelector('button[type="submit"]');
+      const originalText = submitButton.innerHTML;
+      
+      // Show loading state
+      submitButton.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Sending...
+      `;
+      submitButton.disabled = true;
+      
+      try {
+        // Collect form data
+        const formData = new FormData(form);
+        
+        // Enhanced honeypot check
+        const honeypotFields = ['website', 'url', 'company', 'address2'];
+        for (const field of honeypotFields) {
+          if (formData.get(field) && formData.get(field).trim() !== '') {
+            throw new Error('Spam detected - honeypot field filled');
+          }
+        }
+        
+        // Timing validation
+        const formTime = Date.now() - formStartTime;
+        if (formTime < 3000) { // Less than 3 seconds
+          throw new Error('Form submitted too quickly - possible spam');
+        }
+        
+        // Load Turnstile
+        try {
+          await loadTurnstile();
+        } catch (turnstileError) {
+          console.warn('Turnstile failed to load:', turnstileError);
+        }
+        
+        // Get Turnstile token
+        const turnstileToken = document.getElementById('turnstile-token').value;
+        if (!turnstileToken) {
+          throw new Error('Please complete the security verification');
+        }
+        
+        // Prepare contact data with additional spam protection fields
+        const contactData = {
+          name: formData.get('name') as string,
+          email: formData.get('email') as string,
+          serviceType: formData.get('serviceType') as string,
+          zipcode: formData.get('zipcode') as string,
+          requestedDate: formData.get('requestedDate') as string || '',
+          documentType: formData.get('documentType') as string || '',
+          message: formData.get('message') as string || '',
+          formStartTime: formStartTime,
+          formTime: formTime,
+          userAgent: navigator.userAgent,
+          referer: document.referrer,
+          turnstileToken: turnstileToken
+        };
+        
+        // Validate required fields
+        const requiredFields = ['name', 'email', 'serviceType', 'zipcode'];
+        for (const field of requiredFields) {
+          if (!contactData[field as keyof typeof contactData]) {
+            throw new Error(`Please fill in the ${field} field`);
+          }
+        }
+        
+        // Basic content validation
+        if (contactData.message && contactData.message.length > 2000) {
+          throw new Error('Message is too long');
+        }
+        
+        // Check for suspicious patterns
+        const suspiciousPatterns = [
+          /https?:\/\/[^\s]+/gi, // URLs
+          /[A-Z]{5,}/g, // Excessive caps
+          /[!]{3,}/g, // Multiple exclamation marks
+          /\$\d+/g // Money amounts
+        ];
+        
+        const allText = Object.values(contactData).join(' ').toLowerCase();
+        for (const pattern of suspiciousPatterns) {
+          if (pattern.test(allText)) {
+            throw new Error('Suspicious content detected');
+          }
+        }
+        
+        // Send email using Resend API
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(contactData)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          // Store contact reference for thank you page
+          sessionStorage.setItem('contactRef', result.contactRef);
+          
+          // Track conversion event
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'contact_form_submit', {
+              'event_category': 'Lead Generation',
+              'event_label': 'Contact Form',
+              'value': 1
+            });
+          }
+          
+          // Redirect to Thank You page
+          window.location.href = '/thank-you';
+        } else {
+          throw new Error(result.error || 'Failed to send message');
+        }
+      } catch (error) {
+        console.error('Error submitting form:', error);
+        alert(`There was an error sending your message: ${error.message}. Please try again or call us directly.`);
+        
+        // Reset button
+        submitButton.innerHTML = originalText;
+        submitButton.disabled = false;
+      }
+    });
+  });
+</script>
+
+<!-- Legal Disclaimer -->
+<section class="py-8 bg-neutral-100">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-sm text-neutral-600">
+        <strong>New York | Miami</strong><br/>
+        Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+      </p>
+      <p class="text-xs text-neutral-500 mt-4">
+        The information on this website is for general informational purposes only and is not legal advice.
+      </p>
+    </div>
+  </div>
+</section>

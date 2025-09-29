@@ -1,0 +1,38 @@
+---
+// PerformanceMonitor.astro - Minimal, safe performance observer
+---
+
+<script>
+  // Minimal LCP/CLS observation; rely on web-vitals in Layout for reporting
+  (function () {
+    if (!('PerformanceObserver' in window)) return;
+
+    const metrics = { lcp: undefined, cls: 0 };
+
+    try {
+      const lcpObserver = new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        const last = entries[entries.length - 1];
+        if (last) metrics.lcp = last.startTime;
+      });
+      lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
+
+      const clsObserver = new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) {
+          if (!e.hadRecentInput) metrics.cls += e.value;
+        }
+      });
+      clsObserver.observe({ entryTypes: ['layout-shift'] });
+
+      // Optionally expose for debugging only (no network calls here)
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          // Console for local inspection; GA reporting handled in Layout via web-vitals
+          console.debug('[Perf]', { lcp: metrics.lcp, cls: metrics.cls });
+        }
+      });
+    } catch (e) {
+      // Silently ignore
+    }
+  })();
+</script>

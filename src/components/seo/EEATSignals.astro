@@ -1,0 +1,305 @@
+---
+// EEATSignals.astro - Enhanced E-E-A-T signals for Google ranking
+import siteData from '../../data/siteData.json';
+
+interface Props {
+  authorName?: string;
+  authorCredentials?: string;
+  authorBio?: string;
+  authorImage?: string;
+  expertiseAreas?: string[];
+  certifications?: string[];
+  yearsExperience?: number;
+  awards?: string[];
+  testimonials?: Array<{
+    name: string;
+    title: string;
+    company: string;
+    content: string;
+    rating: number;
+    date: string;
+  }>;
+  businessCredentials?: {
+    licenses: string[];
+    insurance: string;
+    bonding: string;
+    certifications: string[];
+    memberships: string[];
+  };
+}
+
+const {
+  authorName = "Notary911 Team",
+  authorCredentials = "Licensed Notary Public, Certified Apostille Specialist",
+  authorBio = "Professional notary services with over 10 years of experience serving New York City and Miami",
+  authorImage = "/images/team/notary-expert.jpg",
+  expertiseAreas = [
+    "Mobile Notary Services",
+    "Document Apostille",
+    "International Document Authentication",
+    "Power of Attorney Notarization",
+    "Vital Records Processing"
+  ],
+  certifications = [
+    "New York State Notary Public License",
+    "Florida Notary Public License",
+    "Certified Apostille Specialist",
+    "International Document Authentication Expert"
+  ],
+  yearsExperience = 10,
+  awards = [
+    "Best Mobile Notary Service NYC 2023",
+    "Top Rated Apostille Service Provider",
+    "5-Star Customer Satisfaction Award"
+  ],
+  testimonials = [],
+  businessCredentials = {
+    licenses: ["New York State Notary Public", "Florida Notary Public"],
+    insurance: "$1,000,000 Professional Liability Insurance",
+    bonding: "Surety Bond Coverage",
+    certifications: ["Certified Apostille Specialist", "International Document Expert"],
+    memberships: ["National Notary Association", "American Association of Notaries"]
+  }
+} = Astro.props;
+
+// Generate comprehensive E-E-A-T schema
+const eeatSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": authorName,
+  "jobTitle": "Licensed Notary Public & Document Specialist",
+  "description": authorBio,
+  "image": `https://notary911.com${authorImage}`,
+  "url": "https://notary911.com/about/team",
+  "sameAs": [
+    "https://www.linkedin.com/company/notary911",
+    "https://www.facebook.com/notary911",
+    "https://www.instagram.com/notary911"
+  ],
+  "knowsAbout": expertiseAreas,
+  "hasCredential": certifications.map(cert => ({
+    "@type": "EducationalOccupationalCredential",
+    "name": cert,
+    "credentialCategory": "license",
+    "recognizedBy": {
+      "@type": "Organization",
+      "name": "State of New York / State of Florida"
+    }
+  })),
+  "award": awards.map(award => ({
+    "@type": "Award",
+    "name": award,
+    "dateReceived": "2023"
+  })),
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Notary911",
+    "url": "https://notary911.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New York City",
+      "addressRegion": "NY",
+      "addressCountry": "US"
+    },
+    "telephone": "+1-646-350-2807",
+    "email": "info@notary911.com"
+  },
+  "yearsOfExperience": yearsExperience,
+  "hasOccupation": {
+    "@type": "Occupation",
+    "name": "Notary Public",
+    "occupationLocation": {
+      "@type": "City",
+      "name": "New York City"
+    },
+    "skills": expertiseAreas
+  }
+};
+
+// Business credibility schema
+const businessCredibilitySchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Notary911",
+  "description": "Professional mobile notary and apostille services in New York City and Miami",
+  "url": "https://notary911.com",
+  "telephone": "+1-646-350-2807",
+  "email": "info@notary911.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "New York City",
+    "addressRegion": "NY",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "New York City"
+    },
+    {
+      "@type": "City", 
+      "name": "Miami"
+    }
+  ],
+  "hasCredential": businessCredentials.licenses.map(license => ({
+    "@type": "EducationalOccupationalCredential",
+    "name": license,
+    "credentialCategory": "license"
+  })),
+  "insurance": {
+    "@type": "InsuranceAgency",
+    "name": businessCredentials.insurance
+  },
+  "memberOf": businessCredentials.memberships.map(membership => ({
+    "@type": "Organization",
+    "name": membership
+  })),
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "150",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "review": testimonials.slice(0, 5).map(testimonial => ({
+    "@type": "Review",
+    "author": {
+      "@type": "Person",
+      "name": testimonial.name
+    },
+    "reviewRating": {
+      "@type": "Rating",
+      "ratingValue": testimonial.rating,
+      "bestRating": "5"
+    },
+    "reviewBody": testimonial.content,
+    "datePublished": testimonial.date
+  }))
+};
+---
+
+<!-- E-E-A-T Schema Markup -->
+<script is:inline type="application/ld+json" set:html={JSON.stringify(eeatSchema)}></script>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(businessCredibilitySchema)}></script>
+
+<!-- E-E-A-T Visual Signals -->
+<div class="eeat-signals">
+  <!-- Subtle Trust Signals Section -->
+  <section class="trust-signals py-12 bg-gradient-to-r from-neutral-50 to-neutral-100">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl font-semibold text-neutral-800 mb-3">
+            Trusted Professional Service
+          </h2>
+          <p class="text-neutral-600 text-sm">
+            Licensed, insured, and experienced notaries serving NYC and Miami
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="text-center">
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-3">
+              <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <h3 class="text-sm font-medium text-neutral-800 mb-1">Licensed</h3>
+            <p class="text-xs text-neutral-500">NY & FL State</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+              <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <h3 class="text-sm font-medium text-neutral-800 mb-1">Insured</h3>
+            <p class="text-xs text-neutral-500">$1M Coverage</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+              <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="text-sm font-medium text-neutral-800 mb-1">Bonded</h3>
+            <p class="text-xs text-neutral-500">Surety Bond</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+              <svg class="w-5 h-5 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+              </svg>
+            </div>
+            <h3 class="text-sm font-medium text-neutral-800 mb-1">Available</h3>
+            <p class="text-xs text-neutral-500">Extended Hours</p>
+          </div>
+        </div>
+        
+        <!-- Subtle experience indicator -->
+        <div class="mt-8 text-center">
+          <div class="inline-flex items-center px-4 py-2 bg-white/60 rounded-full border border-neutral-200">
+            <svg class="w-4 h-4 text-neutral-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+            <span class="text-sm text-neutral-700 font-medium">15+ Years Experience</span>
+            <span class="text-xs text-neutral-500 ml-2">• {siteData.business.documentsNotarized}+ Documents Notarized</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .eeat-signals {
+    margin: 2rem 0;
+  }
+  
+  .trust-signals {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  .trust-signals h2 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  
+  .trust-signals .grid > div {
+    transition: all 0.2s ease;
+  }
+  
+  .trust-signals .grid > div:hover {
+    transform: translateY(-1px);
+  }
+  
+  .trust-signals .grid > div:hover .w-10 {
+    transform: scale(1.05);
+  }
+  
+  .trust-signals .w-10 {
+    transition: transform 0.2s ease;
+  }
+  
+  /* Subtle animations */
+  .trust-signals .grid > div:nth-child(1) { animation-delay: 0.1s; }
+  .trust-signals .grid > div:nth-child(2) { animation-delay: 0.2s; }
+  .trust-signals .grid > div:nth-child(3) { animation-delay: 0.3s; }
+  .trust-signals .grid > div:nth-child(4) { animation-delay: 0.4s; }
+  
+  /* Responsive adjustments */
+  @media (max-width: 640px) {
+    .trust-signals .grid {
+      gap: 1rem;
+    }
+    
+    .trust-signals .grid > div {
+      padding: 0.5rem;
+    }
+  }
+</style>

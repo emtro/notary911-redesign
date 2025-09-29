@@ -1,0 +1,106 @@
+---
+interface Props {
+  required?: string[];
+  translations?: string[];
+  quirks?: string[];
+}
+
+const { required = [], translations = [], quirks = [] } = Astro.props;
+---
+
+<section class="py-12 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+        Document Requirements & Notes
+      </h2>
+      <p class="text-base text-gray-600 max-w-2xl mx-auto">
+        Important information about document preparation and processing
+      </p>
+    </div>
+    
+    <div class="grid lg:grid-cols-3 gap-6">
+      <!-- Required Documents -->
+      {required.length > 0 && (
+        <div class="bg-white rounded-lg p-5 shadow-sm border border-gray-200 hover:shadow-md transition-all duration-200 hover:-translate-y-1">
+          <div class="flex items-center mb-4">
+            <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center mr-3">
+              <span class="text-red-600 text-lg">📋</span>
+            </div>
+            <h3 class="text-base font-semibold text-gray-900">Required Documents</h3>
+          </div>
+          <ul class="space-y-3">
+            {required.map((note, index) => (
+              <li class="flex items-start">
+                <div class="w-2 h-2 bg-red-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <span class="text-sm text-gray-700">{note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      
+      <!-- Translation Notes -->
+      {translations.length > 0 && (
+        <div class="bg-white rounded-lg p-5 shadow-sm border border-gray-200 hover:shadow-md transition-all duration-200 hover:-translate-y-1">
+          <div class="flex items-center mb-4">
+            <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+              <span class="text-green-600 text-lg">🌐</span>
+            </div>
+            <h3 class="text-base font-semibold text-gray-900">Translation Notes</h3>
+          </div>
+          <ul class="space-y-3">
+            {translations.map((note, index) => (
+              <li class="flex items-start">
+                <div class="w-2 h-2 bg-green-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <span class="text-sm text-gray-700">{note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      
+      <!-- Special Quirks -->
+      {quirks.length > 0 && (
+        <div class="bg-white rounded-lg p-5 shadow-sm border border-gray-200 hover:shadow-md transition-all duration-200 hover:-translate-y-1">
+          <div class="flex items-center mb-4">
+            <div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center mr-3">
+              <span class="text-yellow-600 text-lg">⚠️</span>
+            </div>
+            <h3 class="text-base font-semibold text-gray-900">Important Notes</h3>
+          </div>
+          <ul class="space-y-3">
+            {quirks.map((note, index) => (
+              <li class="flex items-start">
+                <div class="w-2 h-2 bg-yellow-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <span class="text-sm text-gray-700">{note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+    
+    <!-- Call to Action -->
+    <div class="mt-8 text-center">
+      <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6 border border-blue-200">
+        <h3 class="text-lg font-semibold text-gray-900 mb-3">
+          Need Help with Document Preparation?
+        </h3>
+        <p class="text-gray-600 mb-4">
+          Our experts can guide you through the entire process and ensure your documents meet all requirements. 
+          <a href="/services/translation-services/" class="text-blue-600 hover:text-blue-700 font-medium">Need certified translations?</a>
+        </p>
+        <a 
+          href="#contact-form" 
+          class="inline-flex items-center px-5 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-all duration-200 hover:scale-105"
+        >
+          Get Expert Help
+          <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

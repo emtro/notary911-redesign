@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Menu Test</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .test-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #1e40af;
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .mobile-menu-button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .mobile-menu-button:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .mobile-menu {
+            display: none;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .mobile-menu[style*="display: block"] {
+            display: block;
+        }
+        
+        .mobile-menu-content {
+            padding: 1rem;
+        }
+        
+        .mobile-dropdown-trigger {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .mobile-dropdown-trigger:hover {
+            background: #f9fafb;
+        }
+        
+        .mobile-dropdown-menu {
+            display: none;
+            margin-top: 8px;
+            background: #f9fafb;
+            border-radius: 4px;
+            padding: 8px;
+        }
+        
+        .mobile-dropdown-menu[style*="display: block"] {
+            display: block;
+        }
+        
+        .mobile-dropdown-item {
+            display: block;
+            padding: 8px 12px;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .mobile-dropdown-item:hover {
+            background: white;
+        }
+        
+        .mobile-dropdown-arrow {
+            transition: transform 0.2s;
+        }
+        
+        .test-info {
+            padding: 1rem;
+            background: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+            margin: 1rem 0;
+        }
+        
+        .test-info h3 {
+            margin: 0 0 8px 0;
+            color: #0369a1;
+        }
+        
+        .test-info p {
+            margin: 0;
+            color: #0c4a6e;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="header">
+            <div class="logo">Notary911</div>
+            <button class="mobile-menu-button" aria-controls="mobile-menu" aria-expanded="false">
+                <span>☰</span>
+            </button>
+        </div>
+        
+        <div class="test-info">
+            <h3>Mobile Menu Test</h3>
+            <p>Click the hamburger menu to test the mobile menu functionality. The dropdowns should open and close properly.</p>
+        </div>
+        
+        <div id="mobile-menu" class="mobile-menu" style="display: none;">
+            <div class="mobile-menu-content">
+                <!-- Services Dropdown -->
+                <div>
+                    <button class="mobile-dropdown-trigger" data-target="mobile-services-dropdown">
+                        Services
+                        <span class="mobile-dropdown-arrow">▼</span>
+                    </button>
+                    <div id="mobile-services-dropdown" class="mobile-dropdown-menu" style="display: none;">
+                        <a href="#" class="mobile-dropdown-item">Mobile Notary</a>
+                        <a href="#" class="mobile-dropdown-item">Apostille Services</a>
+                        <a href="#" class="mobile-dropdown-item">Translation</a>
+                    </div>
+                </div>
+                
+                <!-- Locations Dropdown -->
+                <div>
+                    <button class="mobile-dropdown-trigger" data-target="mobile-locations-dropdown">
+                        Locations
+                        <span class="mobile-dropdown-arrow">▼</span>
+                    </button>
+                    <div id="mobile-locations-dropdown" class="mobile-dropdown-menu" style="display: none;">
+                        <a href="#" class="mobile-dropdown-item">Manhattan</a>
+                        <a href="#" class="mobile-dropdown-item">Brooklyn</a>
+                        <a href="#" class="mobile-dropdown-item">Queens</a>
+                    </div>
+                </div>
+                
+                <!-- Simple Link -->
+                <a href="#" class="mobile-dropdown-item" style="display: block; margin-top: 8px;">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu functionality (same as in Header.astro)
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.querySelector('.mobile-menu-button');
+            const mobileMenu = document.querySelector('#mobile-menu');
+            
+            // Handle mobile menu button
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const isOpen = mobileMenu.style.display === 'block';
+                    
+                    if (isOpen) {
+                        mobileMenu.style.display = 'none';
+                        mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    } else {
+                        mobileMenu.style.display = 'block';
+                        mobileMenuButton.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            }
+            
+            // Handle mobile dropdown triggers
+            const dropdownTriggers = document.querySelectorAll('.mobile-dropdown-trigger');
+            
+            dropdownTriggers.forEach(trigger => {
+                trigger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const targetId = this.getAttribute('data-target');
+                    const dropdown = document.querySelector(`#${targetId}`);
+                    const arrow = this.querySelector('.mobile-dropdown-arrow');
+                    
+                    if (dropdown) {
+                        const isOpen = dropdown.style.display === 'block';
+                        
+                        // Close all other dropdowns
+                        document.querySelectorAll('.mobile-dropdown-menu').forEach(menu => {
+                            menu.style.display = 'none';
+                        });
+                        document.querySelectorAll('.mobile-dropdown-trigger').forEach(btn => {
+                            btn.setAttribute('aria-expanded', 'false');
+                            const btnArrow = btn.querySelector('.mobile-dropdown-arrow');
+                            if (btnArrow) btnArrow.style.transform = 'rotate(0deg)';
+                        });
+                        
+                        // Toggle current dropdown
+                        if (!isOpen) {
+                            dropdown.style.display = 'block';
+                            this.setAttribute('aria-expanded', 'true');
+                            if (arrow) arrow.style.transform = 'rotate(180deg)';
+                        }
+                    }
+                });
+            });
+            
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.mobile-dropdown-trigger') && !e.target.closest('.mobile-dropdown-menu')) {
+                    document.querySelectorAll('.mobile-dropdown-menu').forEach(menu => {
+                        menu.style.display = 'none';
+                    });
+                    document.querySelectorAll('.mobile-dropdown-trigger').forEach(btn => {
+                        btn.setAttribute('aria-expanded', 'false');
+                        const arrow = btn.querySelector('.mobile-dropdown-arrow');
+                        if (arrow) arrow.style.transform = 'rotate(0deg)';
+                    });
+                }
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.mobile-menu-button') && !e.target.closest('.mobile-menu')) {
+                    if (mobileMenu && mobileMenu.style.display === 'block') {
+                        mobileMenu.style.display = 'none';
+                        mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

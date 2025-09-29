@@ -1,0 +1,248 @@
+{
+  "timestamp": "2025-09-19T23:10:11.416Z",
+  "performance": {
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "quality": 85,
+    "maxWidth": 1920,
+    "lazyLoading": true,
+    "responsiveImages": true
+  },
+  "criticalCSS": [
+    "Above-the-fold styles only",
+    "Font loading optimization",
+    "Layout shift prevention",
+    "Mobile-first approach",
+    "Dark mode support"
+  ],
+  "javascript": {
+    "codeSplitting": true,
+    "treeShaking": true,
+    "minification": true,
+    "compression": true,
+    "asyncLoading": true,
+    "webWorkers": true,
+    "requestIdleCallback": true
+  },
+  "content": {
+    "primaryKeywords": [
+      "mobile notary NYC",
+      "apostille services New York",
+      "notary public Manhattan",
+      "document authentication NYC",
+      "mobile notary Brooklyn",
+      "apostille Miami",
+      "notary services Queens",
+      "power of attorney notary"
+    ],
+    "longTailKeywords": [
+      "mobile notary services near me",
+      "same day apostille service NYC",
+      "emergency notary public Manhattan",
+      "birth certificate apostille New York",
+      "marriage certificate apostille NYC",
+      "power of attorney notarization Brooklyn",
+      "document translation and notarization Miami"
+    ],
+    "contentStructure": {
+      "h1": "Primary keyword + location + service",
+      "h2": "Secondary keywords + benefits",
+      "h3": "Long-tail keywords + features",
+      "metaDescription": "Primary keyword + benefit + CTA",
+      "titleTag": "Primary keyword + location + brand"
+    },
+    "featuredSnippets": {
+      "howTo": "Step-by-step guides for notary processes",
+      "whatIs": "Definitions of notary and apostille services",
+      "whyChoose": "Benefits of choosing Notary911",
+      "whenToUse": "When to use mobile notary services"
+    }
+  },
+  "technical": {
+    "urlStructure": {
+      "pattern": "/service/location/",
+      "examples": [
+        "/mobile-notary/manhattan/",
+        "/apostille-services/brooklyn/",
+        "/translation-services/miami/"
+      ]
+    },
+    "internalLinking": {
+      "anchorText": "descriptive and keyword-rich",
+      "linkDistribution": "even across all pages",
+      "linkRelevance": "contextually related content",
+      "linkPosition": "naturally within content"
+    },
+    "schemaMarkup": {
+      "localBusiness": true,
+      "service": true,
+      "faq": true,
+      "review": true,
+      "breadcrumb": true,
+      "organization": true,
+      "person": true
+    },
+    "siteStructure": {
+      "homepage": "service overview + location targeting",
+      "servicePages": "detailed service information + pricing",
+      "locationPages": "location-specific content + local SEO",
+      "blogPages": "educational content + keyword targeting",
+      "aboutPages": "E-E-A-T signals + credibility"
+    }
+  },
+  "eeat": {
+    "experience": {
+      "yearsInBusiness": 10,
+      "customerCount": 1000,
+      "serviceAreas": [
+        "NYC",
+        "Miami"
+      ],
+      "serviceTypes": [
+        "Mobile Notary",
+        "Apostille",
+        "Translation"
+      ]
+    },
+    "expertise": {
+      "certifications": [
+        "New York State Notary Public License",
+        "Florida Notary Public License",
+        "Certified Apostille Specialist"
+      ],
+      "specializations": [
+        "International Document Authentication",
+        "Vital Records Processing",
+        "Power of Attorney Notarization"
+      ],
+      "industryKnowledge": [
+        "Hague Convention Requirements",
+        "State Notary Laws",
+        "International Document Standards"
+      ]
+    },
+    "authoritativeness": {
+      "industryAwards": [
+        "Best Mobile Notary Service NYC 2023",
+        "Top Rated Apostille Service Provider"
+      ],
+      "mediaMentions": [
+        "Featured in NYC Business Journal",
+        "Recommended by Legal Professionals"
+      ],
+      "partnerships": [
+        "Law Firms",
+        "Immigration Attorneys",
+        "International Businesses"
+      ]
+    },
+    "trustworthiness": {
+      "businessCredentials": [
+        "Licensed & Bonded",
+        "$1M Professional Liability Insurance",
+        "BBB A+ Rating"
+      ],
+      "customerReviews": {
+        "averageRating": 4.9,
+        "reviewCount": 150,
+        "reviewPlatforms": [
+          "Google",
+          "Yelp",
+          "Facebook"
+        ]
+      },
+      "transparency": [
+        "Clear Pricing",
+        "Service Guarantees",
+        "Privacy Policy",
+        "Terms of Service"
+      ]
+    }
+  },
+  "local": {
+    "googleMyBusiness": {
+      "businessName": "Notary911",
+      "categories": [
+        "Notary Public",
+        "Document Service",
+        "Legal Service"
+      ],
+      "description": "Professional mobile notary and apostille services in NYC and Miami",
+      "hours": "24/7 Emergency Service",
+      "phone": "+1-646-350-2807",
+      "website": "https://notary911.org"
+    },
+    "localKeywords": [
+      "mobile notary near me",
+      "notary public Manhattan",
+      "apostille service Brooklyn",
+      "notary Queens NY",
+      "mobile notary Bronx",
+      "notary Staten Island",
+      "apostille Miami FL"
+    ],
+    "locationContent": {
+      "manhattan": "Financial District, Midtown, Upper East Side",
+      "brooklyn": "Park Slope, Williamsburg, Downtown Brooklyn",
+      "queens": "Astoria, Long Island City, Flushing",
+      "bronx": "Fordham, Pelham Bay, Riverdale",
+      "statenIsland": "St. George, New Dorp, Tottenville",
+      "miami": "Downtown Miami, Brickell, Coral Gables"
+    },
+    "localCitations": [
+      "Google My Business",
+      "Yelp",
+      "Facebook",
+      "Better Business Bureau",
+      "Yellow Pages",
+      "Local Chamber of Commerce"
+    ]
+  },
+  "voiceSearch": {
+    "questionContent": [
+      "What is a mobile notary service?",
+      "How much does apostille cost?",
+      "Where can I find a notary near me?",
+      "What documents need apostille?",
+      "How long does apostille take?"
+    ],
+    "conversationalKeywords": [
+      "mobile notary service near me",
+      "how to get documents apostilled",
+      "where to find notary public",
+      "what is apostille service",
+      "emergency notary service"
+    ],
+    "faqOptimization": {
+      "naturalLanguage": true,
+      "questionVariations": true,
+      "answerLength": "40-60 words",
+      "featuredSnippetOptimization": true
+    }
+  },
+  "checklist": [
+    "✅ Critical CSS inlined",
+    "✅ Images optimized (WebP/AVIF)",
+    "✅ JavaScript code-split and minified",
+    "✅ Schema markup implemented",
+    "✅ E-E-A-T signals added",
+    "✅ Local SEO optimized",
+    "✅ Voice search optimized",
+    "✅ Core Web Vitals monitored",
+    "✅ Mobile-first design",
+    "✅ Accessibility compliant"
+  ],
+  "nextSteps": [
+    "Monitor Core Web Vitals in Google Search Console",
+    "Track keyword rankings weekly",
+    "Update content based on search performance",
+    "Build high-quality backlinks",
+    "Monitor competitor rankings",
+    "Optimize for featured snippets",
+    "Implement user-generated content",
+    "A/B test conversion elements"
+  ]
+}

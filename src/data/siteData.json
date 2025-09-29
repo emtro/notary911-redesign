@@ -1,0 +1,202 @@
+{
+  "business": {
+    "name": "Notary911",
+    "tagline": "Mobile Notary Services with Extended Availability in NYC & Miami",
+    "description": "Professional mobile notary services with extended evening and weekend availability in New York City and Miami. Licensed, insured, and trusted by thousands of clients since 2015.",
+    "phone": "+1-646-350-2807",
+    "email": "info@notary911.com",
+    "website": "https://notary911.com",
+    "founded": "2010",
+    "employees": "15-20",
+    "documentsNotarized": "50000+",
+    "locations": {
+      "nyc": {
+        "name": "New York City Office",
+        "address": {
+          "streetAddress": "115 Broadway",
+          "addressLocality": "New York",
+          "addressRegion": "NY",
+          "postalCode": "10006",
+          "addressCountry": "US"
+        },
+        "coordinates": {
+          "latitude": 40.7128,
+          "longitude": -74.0060
+        },
+        "phone": "+1-646-350-2807"
+      },
+      "miami": {
+        "name": "Miami Office",
+        "address": {
+          "streetAddress": "456 Ocean Drive",
+          "addressLocality": "Miami",
+          "addressRegion": "FL",
+          "postalCode": "33139",
+          "addressCountry": "US"
+        },
+        "coordinates": {
+          "latitude": 25.7617,
+          "longitude": -80.1918
+        },
+        "phone": "+1-305-555-0200"
+      }
+    },
+    "serviceAreas": [
+      "Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island", "Miami"
+    ],
+    "openingHours": "Mo-Fr 09:00-21:30, Sa-Su 10:00-21:00",
+    "socialMedia": {
+      "facebook": "https://www.facebook.com/notary911",
+      "twitter": "https://twitter.com/notary911",
+      "linkedin": "https://www.linkedin.com/company/notary911",
+      "instagram": "https://instagram.com/notary911"
+    }
+  },
+  "services": [
+    {
+      "id": "mobile-notary",
+      "name": "Mobile Notary Services",
+      "description": "Professional notary services at your location with extended evening and weekend availability.",
+      "icon": "🏃",
+      "url": "/services/mobile-notary/",
+      "features": [
+        "Evening & weekend availability",
+        "Extended hours availability",
+        "Licensed & insured",
+        "All document types",
+        "Multiple locations served"
+      ],
+      "locations": [
+        {
+          "slug": "manhattan",
+          "name": "Manhattan",
+          "description": "Mobile notary services throughout Manhattan with extended evening and weekend availability"
+        },
+        {
+          "slug": "brooklyn", 
+          "name": "Brooklyn",
+          "description": "Professional notary services in Brooklyn with quick response times"
+        },
+        {
+          "slug": "queens",
+          "name": "Queens", 
+          "description": "Reliable mobile notary services across Queens neighborhoods"
+        },
+        {
+          "slug": "bronx",
+          "name": "Bronx",
+          "description": "Expert notary services in the Bronx with late-evening and weekend support"
+        },
+        {
+          "slug": "staten-island",
+          "name": "Staten Island",
+          "description": "Comprehensive notary services throughout Staten Island"
+        },
+        {
+          "slug": "miami",
+          "name": "Miami",
+          "description": "Professional mobile notary services in Miami"
+        }
+      ]
+    },
+    {
+      "id": "apostille-services",
+      "name": "Apostille Services",
+      "description": "Document authentication for international use. Fast and reliable.",
+      "icon": "📋",
+      "price": "$150",
+      "url": "/services/apostille-services/",
+      "features": [
+        "Same-day service available",
+        "State & federal apostilles",
+        "Document courier service",
+        "Translation if needed",
+        "Track your documents"
+      ],
+      "documentTypes": [
+        {
+          "slug": "birth-certificate",
+          "name": "Birth Certificate Apostille",
+          "description": "Authentication of birth certificates for international use"
+        },
+        {
+          "slug": "marriage-certificate", 
+          "name": "Marriage Certificate Apostille",
+          "description": "Apostille services for marriage certificates"
+        },
+        {
+          "slug": "power-of-attorney",
+          "name": "Power of Attorney Apostille", 
+          "description": "Legal document authentication for power of attorney documents"
+        }
+      ]
+    },
+    {
+      "id": "translation-services",
+      "name": "Translation Services", 
+      "description": "Certified translations with notarization. Multiple languages available.",
+      "icon": "🌐",
+      "price": "$125",
+      "url": "/services/translation-services/",
+      "features": [
+        "Certified translations",
+        "Multiple languages",
+        "Legal document specialty",
+        "Notarized translations",
+        "Quick turnaround"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Lucio S.",
+      "title": "Client", 
+      "content": "I had an excellent experience with Tariq. He not only helped me with the apostille, but also went out of his way to personally assist me in obtaining my birth certificate without charging me anything. He was attentive and supportive throughout the entire process. I highly recommend his services — and beyond being extremely professional, he also seems to be a truly great person.",
+      "rating": 5,
+      "location": "NYC"
+    },
+    {
+      "id": 2,
+      "name": "Theo K.",
+      "title": "Client",
+      "content": "Ronell and Tariq are the best at what they do. They've helped me (and several family members) over the years to obtain Apostille stamps and obscure government documents. If you are feeling daunted by bureaucracy or just don't have the time, these guys will make your life way easier. Super easy to work with and reasonably priced.",
+      "rating": 5,
+      "location": "NYC"
+    },
+    {
+      "id": 3,
+      "name": "Francesco L.", 
+      "title": "Client",
+      "content": "Marcin is the best! Can't believe the speed and diligence with fair pricing. We needed 6 documents, a rushed apostille, and one of them had to go pick up a new copy in person. Record timing and shipping were amazing. Can't recommend these guys enough.",
+      "rating": 5,
+      "location": "NYC"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How quickly can you respond to a notary request?",
+      "answer": "We typically arrive 90 minutes from your call in Manhattan and Brooklyn."
+    },
+    {
+      "question": "What forms of ID do you accept for notarization?",
+      "answer": "We accept government-issued photo IDs including driver's licenses, passports, state ID cards, and military IDs. The ID must be current and not expired."
+    },
+    {
+      "question": "Do you provide apostille services for federal documents?",
+      "answer": "Yes, we handle both state and federal apostilles. Federal documents are processed through the U.S. Department of State, while state documents go through the appropriate Secretary of State office."
+    },
+    {
+      "question": "What languages do you offer for translation services?",
+      "answer": "We provide certified translations in over 40 languages including Spanish, French, German, Chinese, Arabic, Russian, and many others. All translations include notarization."
+    },
+    {
+      "question": "How do I book mobile notary services?",
+      "answer": "You can book our mobile notary services by calling us, filling out our online form, or using our booking system. We'll confirm your appointment and provide all necessary details."
+    },
+    {
+      "question": "Are you licensed and insured?",
+      "answer": "Yes, we are fully licensed notaries in New York and Florida, bonded, and carry comprehensive liability insurance. All our notaries undergo background checks and continuing education."
+    }
+  ]
+}

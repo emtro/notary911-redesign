@@ -1,0 +1,188 @@
+---
+// Team Page - Meet our professional team
+import Layout from '../components/layout/Layout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../components/seo/BreadcrumbSchema.astro';
+import { canonicalFor } from '../lib/env';
+import { teamMembers } from '../data/team';
+
+const title = 'Meet Our Team - Professional Notary Public Services | Notary911';
+const description = 'Meet the Notary911 team of professional notary publics and couriers serving NYC and Miami. Our experienced team provides reliable mobile notary and apostille services with extended hours.';
+
+const breadcrumbs = [
+  { name: 'Team', url: '/team' }
+];
+
+// Team data now imported from ../data/team
+
+// Team page schema
+const teamSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "Notary911",
+    "url": "https://notary911.com",
+    "description": "Professional mobile notary and apostille services team serving NYC and Miami for over 10 years.",
+    "employee": teamMembers.map(member => ({
+      "@type": "Person",
+      "name": member.name,
+      "jobTitle": member.position,
+      "description": member.description
+    }))
+  }
+};
+---
+
+<Layout 
+  title={title}
+  description={description}
+  canonical={canonicalFor('/team')}
+  schema={teamSchema}
+>
+  <main class="min-h-screen bg-white">
+    <!-- Breadcrumbs -->
+    <Breadcrumbs items={breadcrumbs} />
+    <BreadcrumbSchema items={breadcrumbs} />
+
+    <!-- Hero Section -->
+    <section class="relative py-12 bg-gradient-to-br from-primary/5 via-white to-secondary/5">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight font-display">
+            <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              Meet Our Team
+            </span>
+          </h1>
+          
+          <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+            Our professional team of notary publics and couriers is dedicated to providing reliable, 
+            professional notary services throughout New York City and Miami.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Introduction -->
+    <section class="py-8 bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">
+            Professional Excellence in Every Interaction
+          </h2>
+          
+          <p class="text-lg text-neutral-700 mb-8 leading-relaxed">
+            Our skilled, professional, commissioned notary team in NY State and Florida is attentive to all circumstances 
+            and prioritizes customer satisfaction. We handle everything from simple acknowledgments to complex business 
+            transactions, ensuring your documents are legally valid and properly executed.
+          </p>
+          
+          <div class="bg-gradient-to-r from-primary/5 to-secondary/5 rounded-2xl p-8">
+            <p class="text-lg text-neutral-700 leading-relaxed">
+              Communication isn't just important to us - it's fundamental to how we operate. Clear, timely communication 
+              and punctual service create the foundation for successful notarial transactions, whether dealing with an 
+              emergency or a planned closing.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Combined Notary & Leadership Team -->
+    <section class="py-8 bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+            Our Professional Team
+          </h2>
+          
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {teamMembers.filter(member => member.role === 'Leadership' || member.role === 'Notary' || member.role === 'Courier').map((member, index) => (
+              <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-neutral-100">
+                <div class="text-center">
+                  <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center">
+                    {member.photo ? (
+                      <img src={member.photo} alt={member.name} class="w-full h-full object-cover" loading="lazy" />
+                    ) : (
+                      <span class="text-2xl font-bold text-primary">
+                        {member.name.split(' ').map(n => n[0]).join('')}
+                      </span>
+                    )}
+                  </div>
+                  <h3 class="text-lg font-bold text-neutral-900 mb-1">{member.name}</h3>
+                  <p class="text-sm font-semibold text-primary mb-2">{member.title}</p>
+                  <p class="text-xs text-neutral-600 mb-3">{member.position}</p>
+                  <p class="text-sm text-neutral-700 leading-relaxed">{member.description}</p>
+                  <div class="mt-4">
+                    <a href={`/team/${member.slug}`} class="inline-flex items-center text-primary font-semibold hover:underline">
+                      Details
+                      <svg class="w-4 h-4 ml-1" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L13.586 11H4a1 1 0 110-2h9.586l-3.293-3.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Areas -->
+    <section class="py-8 bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">
+            Service Areas
+          </h2>
+          
+          <p class="text-lg text-neutral-700 mb-8 leading-relaxed">
+            Our team serves clients throughout New York City and Miami with professional notary and courier services.
+          </p>
+          
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-2xl p-8">
+              <h3 class="text-2xl font-bold text-neutral-900 mb-4">New York City</h3>
+              <ul class="text-neutral-700 space-y-2">
+                <li>• Manhattan</li>
+                <li>• Brooklyn</li>
+                <li>• Queens</li>
+                <li>• Bronx</li>
+                <li>• Staten Island</li>
+                <li>• Nassau County</li>
+                <li>• Westchester County</li>
+              </ul>
+            </div>
+            
+            <div class="bg-gradient-to-br from-secondary/5 to-primary/5 rounded-2xl p-8">
+              <h3 class="text-2xl font-bold text-neutral-900 mb-4">Miami, Florida</h3>
+              <ul class="text-neutral-700 space-y-2">
+                <li>• Miami</li>
+                <li>• Miami Beach</li>
+                <li>• Coral Gables</li>
+                <li>• Aventura</li>
+                <li>• Doral</li>
+                <li>• Homestead</li>
+                <li>• And surrounding areas</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legal Disclaimer -->
+    <section class="py-8 bg-neutral-100">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <p class="text-sm text-neutral-600">
+            <strong>New York | Miami</strong><br/>
+            Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+          </p>
+          <p class="text-xs text-neutral-500 mt-4">
+            The information on this website is for general informational purposes only and is not legal advice.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,119 @@
+---
+import Layout from '../../components/layout/Layout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../components/seo/BreadcrumbSchema.astro';
+import { canonicalFor } from '../../lib/env';
+import { getTeamMemberBySlug, teamMembers } from '../../data/team';
+
+export function getStaticPaths() {
+  return teamMembers.map((member) => ({ params: { slug: member.slug } }));
+}
+
+const { slug } = Astro.params;
+const member = getTeamMemberBySlug(slug!);
+
+if (!member) {
+  throw new Error('Team member not found');
+}
+
+const title = `${member.name} - ${member.title} | Notary911`;
+const description = `${member.name}, ${member.position} at Notary911. ${member.description}`;
+
+const breadcrumbs = [
+  { name: 'Team', url: '/team' },
+  { name: member.name, url: `/team/${member.slug}` }
+];
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": member.name,
+  "jobTitle": member.title,
+  "description": member.description,
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Notary911 LLC",
+    "url": "https://notary911.com"
+  }
+};
+
+// Prepare nicely formatted details
+const detailsText = (member.details ?? member.description).trim();
+const detailLines = detailsText
+  .split('\n')
+  .map((l) => l.trim())
+  .filter((l) => l.length > 0);
+---
+
+<Layout title={title} description={description} canonical={canonicalFor(`/team/${member.slug}`)} schema={personSchema}>
+  <main class="min-h-screen bg-white">
+    <Breadcrumbs items={breadcrumbs} />
+    <BreadcrumbSchema items={breadcrumbs} />
+
+    <section class="py-16 bg-gradient-to-br from-neutral-50 to-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+          <div class="bg-white rounded-2xl shadow-lg border border-neutral-100 overflow-hidden">
+            <div class="p-8 grid md:grid-cols-3 gap-8 items-start">
+              <div class="md:col-span-1">
+                <div class="w-40 h-40 rounded-full overflow-hidden mx-auto bg-neutral-100 flex items-center justify-center">
+                  {member.photo ? (
+                    <img src={member.photo} alt={member.name} class="w-full h-full object-cover" loading="lazy" />
+                  ) : (
+                    <span class="text-4xl font-bold text-primary">
+                      {member.name.split(' ').map(n => n[0]).join('')}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div class="md:col-span-2">
+                <h1 class="text-3xl font-bold text-neutral-900 mb-2">{member.name}</h1>
+                <p class="text-primary font-semibold mb-1">{member.title}</p>
+                <p class="text-neutral-600 mb-6">{member.position}</p>
+                <div class="mt-2">
+                  <h2 class="text-xl font-semibold text-neutral-900 mb-4">Credentials & Commissions</h2>
+                  <div class="space-y-2">
+                    {detailLines.map((line) => {
+                      const hasColon = line.includes(':');
+                      if (hasColon) {
+                        const [label, ...rest] = line.split(':');
+                        const value = rest.join(':').trim();
+                        return (
+                          <p class="text-neutral-800"><span class="font-semibold">{label}:</span> {value}</p>
+                        );
+                      }
+                      return (<p class="text-neutral-800">{line}</p>);
+                    })}
+                  </div>
+                </div>
+                <div class="mt-8">
+                  <a href="/contact" class="inline-flex items-center px-6 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary/90 transition-colors">Contact</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12">
+            <a href="/team" class="text-sm text-neutral-600 hover:text-neutral-900">← Back to Team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-8 bg-neutral-100">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <p class="text-sm text-neutral-600">
+            <strong>New York | Miami</strong><br/>
+            Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+          </p>
+          <p class="text-xs text-neutral-500 mt-4">
+            The information on this website is for general informational purposes only and is not legal advice.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+

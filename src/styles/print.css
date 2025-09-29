@@ -1,0 +1,151 @@
+/* Print-specific CSS - Only loads when printing */
+
+@media print {
+  /* Hide non-essential elements when printing */
+  .no-print,
+  #theme-toggle,
+  .btn,
+  .cta-button,
+  .navigation,
+  .footer,
+  .social-links,
+  .mobile-menu,
+  .desktop-menu {
+    display: none !important;
+  }
+  
+  /* Print typography */
+  body {
+    font-size: 12pt !important;
+    line-height: 1.4 !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: #000 !important;
+    page-break-after: avoid !important;
+    margin-top: 1em !important;
+    margin-bottom: 0.5em !important;
+  }
+  
+  h1 {
+    font-size: 18pt !important;
+  }
+  
+  h2 {
+    font-size: 16pt !important;
+  }
+  
+  h3 {
+    font-size: 14pt !important;
+  }
+  
+  h4, h5, h6 {
+    font-size: 12pt !important;
+  }
+  
+  p {
+    margin-bottom: 0.5em !important;
+    orphans: 3 !important;
+    widows: 3 !important;
+  }
+  
+  /* Print layout */
+  .container {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  .grid {
+    display: block !important;
+  }
+  
+  .grid > * {
+    display: block !important;
+    margin-bottom: 1em !important;
+  }
+  
+  /* Print colors */
+  a {
+    color: #000 !important;
+    text-decoration: underline !important;
+  }
+  
+  a[href]:after {
+    content: " (" attr(href) ")" !important;
+    font-size: 10pt !important;
+    color: #666 !important;
+  }
+  
+  /* Print page breaks */
+  .page-break {
+    page-break-before: always !important;
+  }
+  
+  .no-page-break {
+    page-break-inside: avoid !important;
+  }
+  
+  /* Print margins */
+  @page {
+    margin: 1in !important;
+  }
+  
+  /* Print tables */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+  
+  th, td {
+    border: 1px solid #000 !important;
+    padding: 0.25em !important;
+    text-align: left !important;
+  }
+  
+  th {
+    background-color: #f0f0f0 !important;
+    font-weight: bold !important;
+  }
+  
+  /* Print images */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+    page-break-inside: avoid !important;
+  }
+  
+  /* Print forms */
+  input, textarea, select {
+    border: 1px solid #000 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  
+  
+  /* Print utility classes */
+  .print-only {
+    display: block !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  /* Print contact information */
+  .contact-info {
+    border-top: 2px solid #000 !important;
+    margin-top: 2em !important;
+    padding-top: 1em !important;
+  }
+  
+  .contact-info h3 {
+    margin-bottom: 0.5em !important;
+  }
+  
+  .contact-info p {
+    margin-bottom: 0.25em !important;
+  }
+}

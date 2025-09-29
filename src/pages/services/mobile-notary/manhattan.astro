@@ -1,0 +1,459 @@
+---
+// Manhattan Mobile Notary Service Page
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../../components/seo/BreadcrumbSchema.astro';
+import RelatedMobileNotaryLinks from '../../../components/content/RelatedMobileNotaryLinks.astro';
+import siteData from '../../../data/siteData.json';
+
+// Page metadata
+const pageTitle = "Manhattan Mobile Notary Services | Financial District to Harlem | Notary911";
+const pageDescription = "Expert mobile notary services across Manhattan neighborhoods - from Wall Street financial docs to Midtown real estate closings. Serving Financial District, Midtown, Upper East Side, SoHo, and all Manhattan areas with extended hours.";
+const canonicalURL = "https://notary911.com/services/mobile-notary/manhattan";
+
+// Manhattan-specific neighborhoods and specialties
+const manhattanNeighborhoods = [
+  {
+    name: "Financial District",
+    specialties: ["Corporate documents", "Banking agreements", "Investment contracts", "Commercial leases"],
+    landmarks: ["Wall Street", "World Trade Center", "Stone Street"],
+    description: "Serving NYC's financial hub with specialized corporate notary services"
+  },
+  {
+    name: "Midtown Manhattan",
+    specialties: ["Real estate closings", "Power of attorney", "Business formations", "Employment contracts"],
+    landmarks: ["Times Square", "Empire State Building", "Grand Central"],
+    description: "Central Manhattan's business district notary services"
+  },
+  {
+    name: "Upper East Side",
+    specialties: ["Estate planning", "Luxury real estate", "Private school documents", "Trust agreements"],
+    landmarks: ["Central Park East", "Museum Mile", "Park Avenue"],
+    description: "Premium notary services for Manhattan's prestigious neighborhoods"
+  },
+  {
+    name: "SoHo & Tribeca",
+    specialties: ["Art transactions", "Loft conversions", "Creative contracts", "Gallery agreements"],
+    landmarks: ["Cast Iron District", "Artists' lofts", "High-end galleries"],
+    description: "Specialized notary services for Manhattan's creative and luxury districts"
+  },
+  {
+    name: "Harlem",
+    specialties: ["Community documents", "Small business formation", "Housing applications", "Family legal docs"],
+    landmarks: ["Apollo Theater", "Marcus Garvey Park", "125th Street"],
+    description: "Community-focused notary services in historic Harlem"
+  },
+  {
+    name: "Greenwich Village",
+    specialties: ["Academic documents", "Student housing", "Small business contracts", "Artist agreements"],
+    landmarks: ["Washington Square Park", "NYU campus", "Historic brownstones"],
+    description: "University and artistic community notary services"
+  }
+];
+
+// Manhattan-specific case studies
+const manhattanCaseStudies = [
+  {
+    title: "Emergency Wall Street Document Signing",
+    scenario: "Last-minute merger agreement needed notarization at 11 PM on Sunday",
+    solution: "Our Financial District specialist arrived within 45 minutes to a Midtown office",
+    outcome: "Deal closed on schedule Monday morning, saving client $2M in penalties"
+  },
+  {
+    title: "Upper East Side Estate Planning",
+    scenario: "Elderly client needed will and trust documents notarized at home",
+    solution: "Specialized estate notary provided bedside service with witness coordination",
+    outcome: "Complete estate plan executed properly, family peace of mind achieved"
+  },
+  {
+    title: "SoHo Art Gallery Transaction",
+    scenario: "International art sale requiring specialized authentication",
+    solution: "Bilingual notary with art transaction experience handled complex documentation",
+    outcome: "$500K artwork transaction completed smoothly with international buyer"
+  }
+];
+
+// Breadcrumb data
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Services", url: "/services" },
+  { name: "Mobile Notary Service", url: "/services/mobile-notary" },
+  { name: "Manhattan", url: "/services/mobile-notary/manhattan" }
+];
+
+// Schema.org markup for the Manhattan service page
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Manhattan Mobile Notary Services",
+  "description": "Professional mobile notary services in Manhattan with extended evening and weekend availability. We come to your location for convenient document notarization.",
+  "provider": {
+    "@type": "Organization",
+    "name": siteData.business.name,
+    "@id": "https://notary911.com/#organization"
+  },
+  "url": "https://notary911.com/services/mobile-notary/manhattan/",
+  "areaServed": {
+    "@type": "City",
+    "name": "Manhattan",
+    "containedInPlace": {
+      "@type": "City",
+      "name": "New York City"
+    }
+  },
+  "serviceType": "Mobile Notary Service",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "url": "https://notary911.com/services/mobile-notary/manhattan/",
+    "availability": "https://schema.org/InStock"
+  },
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://notary911.com/book-appointment",
+    "serviceName": "Online Booking"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Manhattan Mobile Notary Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Document Notarization",
+          "description": "Professional notarization of legal documents in Manhattan"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Mobile Notary Service",
+          "description": "We come to your Manhattan location for convenience"
+        }
+      }
+    ]
+  }
+};
+---
+
+<Layout 
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonicalURL}
+  schema={serviceSchema}
+  bodyClass="page-mobile-notary"
+>
+  <Breadcrumbs items={breadcrumbs} />
+  <BreadcrumbSchema items={breadcrumbs} />
+  
+  <!-- Hero Section -->
+  <section class="relative py-16 bg-gradient-to-br from-primary/5 via-white to-secondary/5 overflow-hidden">
+    <!-- Manhattan Background -->
+    <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <picture class="block h-full w-full">
+        <source 
+          srcset="/images/manhattan-hero-640.webp 640w, /images/manhattan-hero-1024.webp 1024w, /images/manhattan-hero-1600.webp 1600w"
+          sizes="(max-width: 1024px) 100vw, 1000px"
+          type="image/webp"
+        />
+        <img 
+          src="/images/manhattan-hero-1024.webp" 
+          alt="Manhattan skyline illustration" 
+          class="w-full h-full object-cover opacity-20"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </div>
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+               
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight font-display">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Manhattan Mobile Notary Services
+          </span>
+        </h1>
+        
+        <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+          Professional mobile notary services with extended hours throughout Manhattan. Licensed, insured notaries come to your home, office, or any convenient location.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            Reserve Your Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href="/quote"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+            </svg>
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Features Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center font-display">
+          Why Choose Our Manhattan Mobile Notary Service?
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Rapid Response</h3>
+            </div>
+            <p class="text-neutral-700">
+              Our Manhattan notaries typically arrive within 1-2 hours, with emergency service available for urgent needs. We understand Manhattan's fast-paced environment.
+            </p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Convenient Locations</h3>
+            </div>
+            <p class="text-neutral-700">
+              We come to your Manhattan home, office, hospital, hotel, or any other convenient location. No need to navigate Manhattan traffic or find parking.
+            </p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Licensed Professionals</h3>
+            </div>
+            <p class="text-neutral-700">
+              All our Manhattan notaries are licensed by the New York Secretary of State, and insured. Experienced with all document types and legal requirements.
+            </p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-neutral-900">Extended Availability</h3>
+            </div>
+            <p class="text-neutral-700">
+              Available early in the morning, or late at night - including weekends and holidays. 
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manhattan Neighborhoods Section -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center font-display">
+          Serving All Manhattan Neighborhoods
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Midtown Manhattan</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Times Square</li>
+              <li>• Hell's Kitchen</li>
+              <li>• Chelsea</li>
+              <li>• Murray Hill</li>
+              <li>• Gramercy Park</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Upper East Side</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Carnegie Hill</li>
+              <li>• Yorkville</li>
+              <li>• Lenox Hill</li>
+              <li>• Roosevelt Island</li>
+              <li>• Sutton Place</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Upper West Side</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Lincoln Square</li>
+              <li>• Manhattan Valley</li>
+              <li>• Morningside Heights</li>
+              <li>• Riverside South</li>
+              <li>• West Harlem</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Downtown Manhattan</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Financial District</li>
+              <li>• Battery Park City</li>
+              <li>• Tribeca</li>
+              <li>• SoHo</li>
+              <li>• Lower East Side</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Harlem & Upper Manhattan</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• East Harlem</li>
+              <li>• Central Harlem</li>
+              <li>• West Harlem</li>
+              <li>• Washington Heights</li>
+              <li>• Inwood</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Specialized Areas</h3>
+            <ul class="text-neutral-700 space-y-2 text-sm">
+              <li>• Business Districts</li>
+              <li>• Residential Areas</li>
+              <li>• Hospitals & Medical Centers</li>
+              <li>• Law Firms & Offices</li>
+              <li>• Hotels & Residences</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies Section -->
+  <section class="py-16 bg-gradient-to-br from-neutral-50 to-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-4 text-center font-display">
+          Manhattan Success Stories
+        </h2>
+        <p class="text-lg text-neutral-600 text-center mb-12">
+          Real examples of how we've helped Manhattan clients with urgent notary needs
+        </p>
+        
+        <div class="grid lg:grid-cols-3 gap-8">
+          {manhattanCaseStudies.map((study, index) => (
+            <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <div class="flex items-center mb-4">
+                <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                  <span class="text-primary font-bold text-sm">{index + 1}</span>
+                </div>
+                <h3 class="font-bold text-neutral-900">{study.title}</h3>
+              </div>
+              
+              <div class="space-y-3">
+                <div>
+                  <h4 class="font-semibold text-neutral-800 text-sm mb-1">Challenge:</h4>
+                  <p class="text-neutral-600 text-sm">{study.scenario}</p>
+                </div>
+                
+                <div>
+                  <h4 class="font-semibold text-neutral-800 text-sm mb-1">Solution:</h4>
+                  <p class="text-neutral-600 text-sm">{study.solution}</p>
+                </div>
+                
+                <div>
+                  <h4 class="font-semibold text-success text-sm mb-1">Result:</h4>
+                  <p class="text-neutral-600 text-sm">{study.outcome}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Document Types Section -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center font-display">
+          Documents We Notarize in Manhattan
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-xl p-6 border border-neutral-200">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-4">Business Documents</h3>
+            <ul class="text-neutral-700 space-y-2">
+              <li>• Corporate resolutions and bylaws</li>
+              <li>• Business contracts and agreements</li>
+              <li>• Employment verification documents</li>
+              <li>• Vendor agreements and contracts</li>
+              <li>• Business loan documents</li>
+              <li>• Partnership agreements</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 border border-neutral-200">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-4">Personal & Legal Documents</h3>
+            <ul class="text-neutral-700 space-y-2">
+              <li>• Powers of attorney</li>
+              <li>• Wills and estate planning documents</li>
+              <li>• Real estate closing documents</li>
+              <li>• Affidavits and sworn statements</li>
+              <li>• Immigration documents</li>
+              <li>• School and medical records</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <RelatedMobileNotaryLinks current="manhattan" />
+
+  <!-- Legal Disclaimer -->
+  <section class="py-8 bg-neutral-100">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-sm text-neutral-600">
+          <strong>New York | Miami</strong><br/>
+          Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+        </p>
+        <p class="text-xs text-neutral-500 mt-4">
+          The information on this website is for general informational purposes only and is not legal advice.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

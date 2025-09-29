@@ -1,0 +1,83 @@
+---
+// LocalSEOMeta.astro - Enhanced local SEO meta tags component
+interface Props {
+  city: string;
+  state: string;
+  zipCode?: string;
+  coordinates?: {
+    latitude: number;
+    longitude: number;
+  };
+  businessType?: string;
+  serviceArea?: string[];
+}
+
+const { 
+  city, 
+  state, 
+  zipCode,
+  coordinates = { latitude: 40.7128, longitude: -74.0060 },
+  businessType = "Mobile Notary Services",
+  serviceArea = ["New York City", "Miami"]
+} = Astro.props;
+
+// Generate geo coordinates string
+const geoPosition = `${coordinates.latitude};${coordinates.longitude}`;
+const icbm = `${coordinates.latitude}, ${coordinates.longitude}`;
+
+// Generate service area string
+const serviceAreaString = serviceArea.join(", ");
+---
+
+<!-- Minimal Local SEO Meta (legacy geo tags removed) -->
+
+<!-- Local Business Information -->
+<meta name="business:contact_data:locality" content={city} />
+<meta name="business:contact_data:region" content={state} />
+{zipCode && <meta name="business:contact_data:postal_code" content={zipCode} />}
+<meta name="business:contact_data:country_name" content="United States" />
+
+<!-- Service Area Information -->
+<meta name="service-area" content={serviceAreaString} />
+<meta name="business-type" content={businessType} />
+
+<!-- Local Search Optimization -->
+<meta name="local-business" content="true" />
+<meta name="mobile-friendly" content="true" />
+<meta name="local-service" content="true" />
+
+<!-- Enhanced Open Graph for Local SEO -->
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="business.business" />
+<meta property="og:business:contact_data:locality" content={city} />
+<meta property="og:business:contact_data:region" content={state} />
+{zipCode && <meta property="og:business:contact_data:postal_code" content={zipCode} />}
+<meta property="og:business:contact_data:country_name" content="United States" />
+
+<!-- Twitter Card for Local Business -->
+<meta name="twitter:label1" content="Location" />
+<meta name="twitter:data1" content={`${city}, ${state}`} />
+<meta name="twitter:label2" content="Service Area" />
+<meta name="twitter:data2" content={serviceAreaString} />
+
+<!-- No robots/googlebot/bingbot here to avoid duplicates; SEOHead handles robots -->
+
+<!-- Local Business Schema Helper -->
+<script is:inline type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Notary911",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": city,
+    "addressRegion": state,
+    "addressCountry": "US",
+    ...(zipCode ? { "postalCode": zipCode } : {})
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": coordinates.latitude,
+    "longitude": coordinates.longitude
+  },
+  "areaServed": serviceArea
+})} />

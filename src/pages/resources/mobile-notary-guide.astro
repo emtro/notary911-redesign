@@ -1,0 +1,741 @@
+---
+// mobile-notary-guide.astro - Comprehensive guide for mobile notary services in NYC
+export const prerender = true;
+import Layout from '../../components/layout/Layout.astro';
+import siteData from '../../data/siteData.json';
+
+// Page metadata
+const title = "Complete Guide to Mobile Notary Services in NYC (2025) | Notary911";
+const description = "Comprehensive guide to mobile notary services in New York City. Learn what documents you need, how to book, requirements, and when you need apostille services. Expert advice from licensed notaries.";
+const canonical = "https://notary911.com/resources/mobile-notary-guide";
+const keywords = "mobile notary NYC, mobile notary services, notary public New York, document notarization, apostille services NYC, notary appointment, notary requirements";
+
+// Article schema data
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://notary911.com/resources/mobile-notary-guide"
+  },
+  "headline": "Complete Guide to Mobile Notary Services in NYC (2025)",
+  "description": "Comprehensive guide to mobile notary services in New York City. Learn what documents you need, how to book, requirements, and when you need apostille services. Expert advice from licensed notaries.",
+  "image": [
+    {
+      "@type": "ImageObject",
+      "url": "https://notary911.com/images/notary-nyc-og.jpg",
+      "width": 1200,
+      "height": 630
+    }
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Marcin T. Kirkley",
+    "jobTitle": "Licensed Notary Public",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Notary911 LLC",
+      "url": "https://notary911.com"
+    },
+    "url": "https://notary911.com",
+    "sameAs": [
+      "https://www.facebook.com/notary911nyc",
+      "https://www.instagram.com/notary911"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Notary911 LLC",
+    "url": "https://notary911.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://notary911.com/images/logo.png",
+      "width": 200,
+      "height": 60
+    }
+  },
+  "datePublished": "2025-01-06T00:00:00Z",
+  "dateModified": "2025-01-06T00:00:00Z",
+  "inLanguage": "en-US",
+  "isAccessibleForFree": true,
+  "keywords": "mobile notary NYC, mobile notary services, notary public New York, document notarization, apostille services NYC",
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Mobile Notary Services"
+    },
+    {
+      "@type": "Thing", 
+      "name": "Document Notarization"
+    },
+    {
+      "@type": "Thing",
+      "name": "Apostille Services"
+    }
+  ]
+};
+
+// LocalBusiness schema data
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Notary911 LLC",
+  "image": "https://notary911.com/images/logo.png",
+  "@id": "https://notary911.com",
+  "url": "https://notary911.com",
+  "telephone": "+1-646-350-2807",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "123 Broadway",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10006",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "21:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday", "Sunday"],
+      "opens": "10:00",
+      "closes": "21:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/notary911nyc",
+    "https://www.instagram.com/notary911"
+  ]
+};
+
+// FAQ schema data
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can a notary explain my form?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Notaries are not allowed to interpret legal documents or give legal advice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pre-sign my document?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You must sign the document in front of the notary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use online notarization in New York?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, remote online notarization is allowed in New York under specific conditions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I book mobile notary service in NYC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can book our mobile notary services by calling us, filling out our online form, or using our booking system. We'll confirm your appointment and provide all necessary details."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What documents can be notarized?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most legal documents can be notarized including powers of attorney, affidavits, real estate documents, contracts, and personal documents like birth certificates for apostille."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What types of ID are accepted for notarization?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Valid government-issued photo ID including driver's license, passport, state ID, military ID, or green card. The name must match the document being notarized."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can mobile notaries visit hospitals or nursing homes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, mobile notaries commonly visit healthcare facilities for patients who need to sign important documents like powers of attorney or healthcare proxies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly can a mobile notary arrive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Response times vary by location and availability. In Manhattan, we typically arrive within 2 hours. Emergency same-day service is available with extended hours and potential 1-hour response times for urgent needs."
+      }
+    }
+  ]
+};
+---
+
+<Layout 
+  title={title}
+  description={description}
+  canonical={canonical}
+  schema={[articleSchema, localBusinessSchema, faqSchema]}
+>
+  <!-- Article Schema -->
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
+  
+  <!-- LocalBusiness Schema -->
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)}></script>
+  
+  <!-- FAQ Schema -->
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+
+  <main class="py-16 bg-gradient-to-br from-primary/5 to-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+    <!-- Header Section -->
+    <header class="text-center mb-12">
+      <h1 class="text-4xl sm:text-5xl font-bold mb-6">
+        <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+          Complete Guide to Mobile Notary Services in New York City
+        </span>
+      </h1>
+      <div class="bg-primary/10 border-l-4 border-primary p-6 rounded-r-lg max-w-3xl mx-auto">
+        <p class="text-lg text-neutral-700 mb-4">
+          Everything you need to know about mobile notary services in NYC: what they do, how to book, what to bring, and when you need them.
+        </p>
+        <p class="text-sm text-neutral-600">
+          <strong>Last updated:</strong> January 6, 2025 | <strong>Reading time:</strong> 12 minutes
+        </p>
+      </div>
+      
+      <!-- Author Credentials Section -->
+      <div class="mt-8 bg-white border border-neutral-200 rounded-lg p-6 max-w-2xl mx-auto">
+        <div class="flex items-center justify-center mb-4">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+            <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div class="text-left">
+            <h3 class="font-semibold text-neutral-900">Written by Marcin T. Kirkley</h3>
+            <p class="text-sm text-neutral-600">Licensed Notary Public & Founder of Notary911 LLC</p>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4 text-center">
+          <div class="bg-neutral-50 rounded-lg p-3">
+            <div class="text-2xl font-bold text-primary">15+</div>
+            <div class="text-xs text-neutral-600">Years Experience</div>
+          </div>
+          <div class="bg-neutral-50 rounded-lg p-3">
+            <div class="text-2xl font-bold text-primary">10,000+</div>
+            <div class="text-xs text-neutral-600">Documents Notarized</div>
+          </div>
+          <div class="bg-neutral-50 rounded-lg p-3">
+            <div class="text-2xl font-bold text-primary">Extended</div>
+            <div class="text-xs text-neutral-600">Available Service</div>
+          </div>
+        </div>
+        <p class="text-sm text-neutral-600 mt-4 text-center">
+          <strong>Licensed & Insured</strong> • New York State Commissioned • Bonded & Certified
+        </p>
+      </div>
+    </header>
+
+    <!-- Table of Contents -->
+    <section class="mt-8 bg-neutral-50 p-6 rounded-lg">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">Table of Contents</h2>
+      <ul class="list-disc pl-6 space-y-1 text-neutral-700">
+        <li><a href="#introduction" class="text-primary hover:text-primary/80">Introduction</a></li>
+        <li><a href="#what-is-mobile-notary" class="text-primary hover:text-primary/80">What Is a Mobile Notary?</a></li>
+        <li><a href="#what-notary-can-cannot" class="text-primary hover:text-primary/80">What a Notary Can and Cannot Do</a></li>
+        <li><a href="#common-scenarios" class="text-primary hover:text-primary/80">Common Real-Life Scenarios</a></li>
+        <li><a href="#what-to-bring" class="text-primary hover:text-primary/80">What to Bring to Your Appointment</a></li>
+        <li><a href="#step-by-step" class="text-primary hover:text-primary/80">Step-by-Step: How the Process Works</a></li>
+        <li><a href="#apostille-services" class="text-primary hover:text-primary/80">Apostille Services in NYC</a></li>
+        <li><a href="#accessibility" class="text-primary hover:text-primary/80">Accessibility, Language, and Special Needs</a></li>
+        <li><a href="#borough-tips" class="text-primary hover:text-primary/80">Borough-by-Borough Tips in NYC</a></li>
+        <li><a href="#booking-checklist" class="text-primary hover:text-primary/80">Booking Checklist</a></li>
+        <li><a href="#faq" class="text-primary hover:text-primary/80">Frequently Asked Questions</a></li>
+        <li><a href="#conclusion" class="text-primary hover:text-primary/80">Conclusion</a></li>
+      </ul>
+    </section>
+
+    <!-- Introduction -->
+    <section id="introduction" class="mt-8">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">Introduction</h2>
+      <p class="mb-4 text-neutral-700">
+        If you've ever needed a document notarized, especially in a hurry or outside of regular business hours, you may have come across the term "mobile notary." In a busy, always-moving city like New York, mobile notary services offer a convenient solution for people who can't make it to a traditional office. Whether you're finalizing real estate paperwork, handling a family matter at the hospital, or navigating immigration forms, understanding how mobile notary services work can save you time, stress, and even legal trouble.
+      </p>
+      <p class="mb-4 text-neutral-700">
+        This guide is designed to help everyday people understand what a mobile notary does, what to expect during an appointment, what forms of identification are required, and what a notary can and cannot legally do. We'll also walk you through how to find a trustworthy mobile notary in NYC and explain some of the differences between boroughs and related services like apostilles or translations.
+      </p>
+    </section>
+
+    <!-- What Is a Mobile Notary -->
+    <section id="what-is-mobile-notary" class="mt-8">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">What Is a Mobile Notary?</h2>
+      <p class="mb-4 text-neutral-700">
+        A mobile notary is simply a notary public who travels to your location instead of requiring you to visit them. They're commissioned by New York State and have the same legal authority as notaries working in banks, law offices, or shipping centers, but with the added benefit of convenience.
+      </p>
+      <p class="mb-4 text-neutral-700">
+        Mobile notaries commonly visit:
+      </p>
+      <ul class="list-disc pl-6 space-y-1 text-neutral-700 mb-4">
+        <li>Private homes and apartments</li>
+        <li>Hospitals and nursing homes</li>
+        <li>Jails and detention centers</li>
+        <li>Offices and co-working spaces</li>
+        <li>Coffee shops or public libraries</li>
+      </ul>
+      <p class="mb-4 text-neutral-700">
+        Appointments can often be made the same day and are available on evenings or weekends, which makes this service ideal for people with limited mobility, demanding schedules, or urgent deadlines.
+      </p>
+    </section>
+
+    <!-- What a Notary Can and Cannot Do -->
+    <section id="what-notary-can-cannot" class="mt-8">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">What a Notary Can and Cannot Do</h2>
+      <p class="mb-4 text-neutral-700">
+        A notary public is not a lawyer. That distinction is extremely important.
+      </p>
+      
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-success/10 border border-success/20 rounded-lg p-4">
+          <h3 class="font-semibold text-success mb-3">What They <em>Can</em> Do:</h3>
+          <ul class="list-disc pl-6 space-y-1 text-neutral-700 text-sm">
+            <li>Verify your identity</li>
+            <li>Witness your signature</li>
+            <li>Administer oaths and affirmations</li>
+            <li>Complete notarial certificates on various forms (like affidavits, power of attorney, or acknowledgments)</li>
+          </ul>
+        </div>
+        
+        <div class="bg-error/10 border border-error/20 rounded-lg p-4">
+          <h3 class="font-semibold text-error mb-3">What They <em>Cannot</em> Do:</h3>
+          <ul class="list-disc pl-6 space-y-1 text-neutral-700 text-sm">
+            <li>Give legal advice</li>
+            <li>Draft or fill out documents for you</li>
+            <li>Tell you what kind of document you need</li>
+            <li>Explain the meaning of a legal form</li>
+          </ul>
+        </div>
+      </div>
+      
+      <p class="mb-4 text-neutral-700">
+        If you have legal questions, you need to speak with an attorney. It's against the law for notaries to act like lawyers unless they're also licensed as attorneys.
+      </p>
+      
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-4">
+        <p class="text-sm text-blue-800">
+          <strong>Need legal advice?</strong> While notaries cannot provide legal guidance, we can help you find qualified attorneys in your area. 
+          <a href="/contact" class="text-blue-600 hover:text-blue-800 underline">Contact us</a> for referrals to trusted legal professionals.
+        </p>
+      </div>
+    </section>
+
+    <!-- Common Real-Life Scenarios -->
+    <section id="common-scenarios" class="mt-8">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">Common Real-Life Scenarios for Mobile Notary Use</h2>
+      
+      <div class="space-y-6">
+        <div class="bg-white border border-neutral-200 rounded-lg p-6">
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">1. Hospital Patients and Elder Care</h3>
+          <p class="text-neutral-700 mb-3">
+            Mobile notaries are frequently called to hospitals, rehab centers, and nursing homes. Patients may need to sign a power of attorney, a health care proxy, or end-of-life planning documents. Notaries in these settings must be sensitive to the signer's mental awareness and consent. They cannot proceed if the signer appears sedated or confused.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-6">
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">2. Real Estate Closings and Refinances</h3>
+          <p class="text-neutral-700 mb-3">
+            Buying or refinancing a property often requires notarized signatures on loan documents. Mobile notaries can visit your home or office to witness these signings, saving you a trip to a title company or law office.
+          </p>
+          <p class="text-sm text-neutral-600">
+            <strong>Related:</strong> Explore our <a href="/services/mobile-notary" class="text-primary hover:text-primary/80 underline">mobile notary services</a> for real estate transactions.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-6">
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">3. Jail or Detention Center Visits</h3>
+          <p class="text-neutral-700 mb-3">
+            Families with incarcerated loved ones may need a notary to visit Rikers Island or another NYC jail facility. This process is more complex and typically requires advance clearance. Notaries who offer this service often charge a premium due to travel time and security procedures.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-6">
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">4. Immigration Paperwork</h3>
+          <p class="text-neutral-700 mb-3">
+            Many mobile notaries help families prepare immigration forms that require sworn statements, affidavits, or certified copies. While they can notarize documents, they cannot advise on what forms to use or how to complete them.
+          </p>
+          <p class="text-sm text-neutral-600">
+            <strong>Related:</strong> For international document authentication, see our <a href="/services/apostille-services" class="text-primary hover:text-primary/80 underline">apostille services</a>.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-6">
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">5. Divorce, Custody, and Court Filings</h3>
+          <p class="text-neutral-700 mb-3">
+            Courts frequently require notarized affidavits, custody agreements, or financial disclosures. A mobile notary can meet you at home to witness these documents, often on short notice.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What to Bring to Your Appointment -->
+    <section id="what-to-bring" class="mt-8">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">What to Bring to Your Appointment</h2>
+      <p class="mb-4 text-neutral-700">
+        Notaries are required by law to confirm your identity. You must show a valid, unexpired photo ID. Acceptable forms of identification in New York include:
+      </p>
+      <ul class="list-disc pl-6 space-y-1 text-neutral-700 mb-4">
+        <li>State-issued driver's license or non-driver ID</li>
+        <li>U.S. or foreign passport</li>
+        <li>Military ID</li>
+        <li>Green Card or Employment Authorization Card</li>
+        <li>NYC ID (in some cases, depending on the notary's policy)</li>
+      </ul>
+      
+      <div class="bg-warning/10 border border-warning/20 rounded-lg p-4 mb-4">
+        <h3 class="font-semibold text-warning mb-2">Important</h3>
+        <p class="text-sm text-neutral-700">
+          The name on your ID must match the name on the document you're signing. If you've recently changed your name, such as after marriage, be sure to bring proof.
+        </p>
+      </div>
+      
+      <p class="mb-4 text-neutral-700">
+        It's also important to:
+      </p>
+      <ul class="list-disc pl-6 space-y-1 text-neutral-700 mb-4">
+        <li>Have the document completely filled out before the notary arrives (but do not sign it yet)</li>
+        <li>Make sure all signers are present with their own ID</li>
+        <li>Know what type of notarization you need (acknowledgment vs jurat), if possible</li>
+      </ul>
+    </section>
+
+    <!-- Step-by-Step Process -->
+    <section id="step-by-step" class="mt-8">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">Step-by-Step: How the Process Works</h2>
+      
+      <div class="space-y-6">
+        <div class="bg-white border border-neutral-200 rounded-lg p-6">
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">Step 1: Make an Appointment</h3>
+          <p class="text-neutral-700 mb-3">
+            You can usually book a mobile notary by phone, email, or through a website. Be prepared to provide:
+          </p>
+          <ul class="list-disc pl-6 space-y-1 text-neutral-700">
+            <li>Your name and contact info</li>
+            <li>The address where the appointment will take place</li>
+            <li>Type of document you need notarized</li>
+            <li>Number of signers</li>
+            <li>Your preferred date and time</li>
+          </ul>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-6">
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">Step 2: Confirm Details</h3>
+          <p class="text-neutral-700 mb-3">
+            Before the notary arrives, confirm all necessary details for your appointment.
+          </p>
+          <p class="text-neutral-700 mb-3">You should ask:</p>
+          <ul class="list-disc pl-6 space-y-1 text-neutral-700">
+            <li>What services are included?</li>
+            <li>What documents need to be notarized?</li>
+            <li>What forms of payment are accepted?</li>
+          </ul>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-6">
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">Step 3: The Appointment</h3>
+          <p class="text-neutral-700 mb-3">The notary will:</p>
+          <ol class="list-decimal pl-6 space-y-1 text-neutral-700">
+            <li>Check IDs</li>
+            <li>Ensure the document is complete and accurate</li>
+            <li>Watch the signers apply their signatures</li>
+            <li>Administer an oath or affirmation, if required</li>
+            <li>Complete the notarial certificate</li>
+            <li>Stamp and sign the document</li>
+          </ol>
+          <p class="text-neutral-700 mt-3 text-sm">
+            Some notaries also keep a journal entry as part of their recordkeeping.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-6">
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">Step 4: Follow-Up</h3>
+          <p class="text-neutral-700">
+            After the appointment, you can submit the document to the requesting party. If the document is for international use, you may need an apostille, explained below.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apostille Services -->
+    <section id="apostille-services" class="mt-8">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">Apostille Services in NYC</h2>
+      <p class="mb-4 text-neutral-700">
+        An apostille is a special certificate issued by the New York Department of State that allows your notarized document to be recognized in other countries that are part of The Hague Apostille Convention.
+      </p>
+      
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-white border border-neutral-200 rounded-lg p-6">
+          <h3 class="text-lg font-semibold text-neutral-900 mb-3">When You Need It:</h3>
+          <ul class="list-disc pl-6 space-y-1 text-neutral-700 text-sm">
+            <li>Marriage abroad</li>
+            <li>International adoption</li>
+            <li>Dual citizenship applications</li>
+            <li>Power of attorney for foreign use</li>
+            <li>Immigration and visa paperwork</li>
+          </ul>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-6">
+          <h3 class="text-lg font-semibold text-neutral-900 mb-3">How a Mobile Notary Can Help:</h3>
+          <ul class="list-disc pl-6 space-y-1 text-neutral-700 text-sm">
+            <li>Properly notarize the document</li>
+            <li>Offer courier services to submit the document to Albany</li>
+            <li>Help track the status of the apostille</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="bg-primary/10 border border-primary/20 rounded-lg p-4">
+        <h3 class="font-semibold text-primary mb-2">Typical Processing Time:</h3>
+        <p class="text-sm text-neutral-700">
+          1 to 3 business days (expedited) or 2 to 3 weeks (standard) • Includes apostille filing and courier or mailing services
+        </p>
+      </div>
+    </section>
+
+    <!-- Accessibility, Language, and Special Needs -->
+    <section id="accessibility" class="mt-8">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">Accessibility, Language, and Special Needs</h2>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white border border-neutral-200 rounded-lg p-6">
+          <h3 class="text-lg font-semibold text-neutral-900 mb-3">Language Access</h3>
+          <p class="text-neutral-700 text-sm">
+            Notaries are not allowed to translate or explain documents. If a signer does not speak English well, you will need a certified interpreter present.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-6">
+          <h3 class="text-lg font-semibold text-neutral-900 mb-3">Disability Access</h3>
+          <p class="text-neutral-700 text-sm mb-3">Professional mobile notaries should be willing and able to:</p>
+          <ul class="list-disc pl-6 space-y-1 text-neutral-700 text-sm">
+            <li>Meet at wheelchair-accessible locations</li>
+            <li>Accommodate signers with hearing or vision impairments</li>
+            <li>Allow extra time for review and signing</li>
+            <li>Use alternative communication tools as needed</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Borough-by-Borough Tips -->
+    <section id="borough-tips" class="mt-8">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">Borough-by-Borough Tips in NYC</h2>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white border border-neutral-200 rounded-lg p-4">
+          <h3 class="font-semibold text-neutral-900 mb-2">Manhattan</h3>
+          <p class="text-sm text-neutral-700">
+            Many buildings have strict security and limited visitor parking. Notaries may charge more due to congestion or tolls.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-4">
+          <h3 class="font-semibold text-neutral-900 mb-2">Brooklyn</h3>
+          <p class="text-sm text-neutral-700">
+            Multilingual needs are common (Russian, Spanish, Haitian Creole). Weekend and evening appointments are popular.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-4">
+          <h3 class="font-semibold text-neutral-900 mb-2">Queens</h3>
+          <p class="text-sm text-neutral-700">
+            High demand for apostille and immigration-related services. Expect notaries to be familiar with consular documentation.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-4">
+          <h3 class="font-semibold text-neutral-900 mb-2">Bronx</h3>
+          <p class="text-sm text-neutral-700">
+            Healthcare and elder law documents are frequently notarized. Same-day visits to hospitals or rehab centers are common.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-4">
+          <h3 class="font-semibold text-neutral-900 mb-2">Staten Island</h3>
+          <p class="text-sm text-neutral-700">
+            Fewer available notaries means longer travel times. Plan appointments in advance, especially for urgent needs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Checklist -->
+    <section id="booking-checklist" class="mt-8">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">Booking Checklist</h2>
+      <p class="mb-4 text-neutral-700">Use this list before making your appointment:</p>
+      
+      <div class="bg-neutral-50 border border-neutral-200 rounded-lg p-6">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <label class="flex items-center">
+              <input type="checkbox" class="mr-3" disabled>
+              <span class="text-neutral-700">Do you have a valid photo ID?</span>
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" class="mr-3" disabled>
+              <span class="text-neutral-700">Is your document completely filled out (but unsigned)?</span>
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" class="mr-3" disabled>
+              <span class="text-neutral-700">Do all signers have their own ID?</span>
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" class="mr-3" disabled>
+              <span class="text-neutral-700">Do you know the type of notarization you need?</span>
+            </label>
+          </div>
+          <div class="space-y-2">
+            <label class="flex items-center">
+              <input type="checkbox" class="mr-3" disabled>
+              <span class="text-neutral-700">Do you need additional services like an apostille?</span>
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" class="mr-3" disabled>
+              <span class="text-neutral-700">Have you confirmed the payment method?</span>
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" class="mr-3" disabled>
+              <span class="text-neutral-700">Is your location accessible and safe for the notary to visit?</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="mt-8">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">Frequently Asked Questions</h2>
+      
+      <div class="space-y-4">
+        <div class="bg-white border border-neutral-200 rounded-lg p-4">
+          <h3 class="font-semibold text-neutral-900 mb-2">Q: Can a notary explain what my form means?</h3>
+          <p class="text-neutral-700 text-sm">
+            A: No. Notaries cannot give legal advice or explain forms. You must speak with a lawyer.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-4">
+          <h3 class="font-semibold text-neutral-900 mb-2">Q: Can I sign the document before the notary arrives?</h3>
+          <p class="text-neutral-700 text-sm">
+            A: No. Always wait to sign in front of the notary.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-4">
+          <h3 class="font-semibold text-neutral-900 mb-2">Q: Can I use a mobile notary for DMV, court, or school forms?</h3>
+          <p class="text-neutral-700 text-sm">
+            A: Yes, many of these forms require notarization.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-4">
+          <h3 class="font-semibold text-neutral-900 mb-2">Q: Do I need an appointment, or can they come right away?</h3>
+          <p class="text-neutral-700 text-sm">
+            A: Some mobile notaries accept last-minute requests, but calling ahead is best.
+          </p>
+        </div>
+        
+        <div class="bg-white border border-neutral-200 rounded-lg p-4">
+          <h3 class="font-semibold text-neutral-900 mb-2">Q: Is online notarization legal in New York?</h3>
+          <p class="text-neutral-700 text-sm">
+            A: Yes, under specific conditions. Some mobile notaries also offer remote services.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section id="conclusion" class="mt-8">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">Conclusion</h2>
+      <p class="mb-4 text-neutral-700">
+        Mobile notary services offer a flexible, time-saving solution for New Yorkers who need important documents notarized without the hassle of traveling. Whether you're a parent handling school forms, a patient in a hospital, or an immigrant preparing legal paperwork, knowing how the process works and what your responsibilities are can make everything go more smoothly.
+      </p>
+      <p class="mb-4 text-neutral-700">
+        By choosing a qualified, transparent, and professional mobile notary, you'll avoid common pitfalls and get your documents handled quickly and legally. When in doubt, ask questions, but remember: if you need legal advice, always speak with an attorney.
+      </p>
+      
+      <div class="bg-neutral-50 border border-neutral-200 rounded-lg p-4 mt-6">
+        <p class="text-sm text-neutral-600">
+          <em>For more details, visit the official New York State Notary Public page at <a href="https://dos.ny.gov/notary-public" class="text-primary hover:text-primary/80" target="_blank" rel="noopener">https://dos.ny.gov/notary-public</a>.</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section id="contact" class="mt-12">
+      <div class="bg-gradient-to-r from-primary to-secondary rounded-2xl p-8 text-center text-white">
+        <h2 class="text-3xl font-bold mb-4">Ready to Get Your Documents Notarized?</h2>
+        <p class="text-lg mb-6 opacity-90">
+          Professional, reliable mobile notary services with extended hours in NYC and Miami. 
+          Licensed, insured, and ready to help you with all your notarization needs.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment" 
+            class="bg-white text-primary font-semibold px-8 py-4 rounded-lg hover:bg-neutral-100 transition-colors inline-flex items-center justify-center"
+          >
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+            </svg>
+            Book Appointment Now
+          </a>
+          <a 
+            href="/quote" 
+            class="border-2 border-white text-white font-semibold px-8 py-4 rounded-lg hover:bg-white hover:text-primary transition-colors inline-flex items-center justify-center"
+          >
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+            </svg>
+            Get Free Quote
+          </a>
+        </div>
+        <div class="mt-6 text-sm opacity-75">
+          <p>📞 Call us at <strong>{siteData.business.phone}</strong> for immediate assistance</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Services -->
+    <section class="mt-8">
+      <h2 class="text-2xl font-semibold mt-10 mb-4 text-neutral-900">Related Services</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <a href="/services/mobile-notary" class="block bg-neutral-50 border border-neutral-200 rounded-lg p-4 hover:bg-neutral-100 transition-colors">
+          <h3 class="font-semibold text-neutral-900 mb-2">Mobile Notary Services</h3>
+          <p class="text-sm text-neutral-600">Professional notary services at your location</p>
+        </a>
+        <a href="/services/apostille-services" class="block bg-neutral-50 border border-neutral-200 rounded-lg p-4 hover:bg-neutral-100 transition-colors">
+          <h3 class="font-semibold text-neutral-900 mb-2">Apostille Services</h3>
+          <p class="text-sm text-neutral-600">International document authentication</p>
+        </a>
+      </div>
+    </section>
+      </div>
+    </div>
+  </main>
+</Layout>
+

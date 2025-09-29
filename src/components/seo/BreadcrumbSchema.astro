@@ -1,0 +1,36 @@
+---
+// BreadcrumbSchema.astro - BreadcrumbList schema
+import JsonLd from './JsonLd.astro';
+
+type BreadcrumbInput = { name: string; url: string } | { label: string; href: string };
+
+interface Props {
+  items: BreadcrumbInput[];
+}
+
+const normalizeItem = (item: BreadcrumbInput): { name: string; url: string } => {
+  if ('name' in item && 'url' in item) {
+    return item;
+  }
+  return {
+    name: item.label,
+    url: item.href,
+  };
+};
+
+const { items } = Astro.props;
+const normalizedItems = items.map(normalizeItem);
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": normalizedItems.map((item, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "name": item.name,
+    "item": item.url.startsWith('http') ? item.url : `https://notary911.com${item.url}`
+  }))
+};
+---
+
+<JsonLd schema={breadcrumbSchema} />

@@ -1,0 +1,419 @@
+---
+import Layout from '../components/layout/Layout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import siteData from '../data/siteData.json';
+
+const title = 'Get a Quote - Notary911';
+const description = 'Get a free quote for mobile notary services, apostille services, and certified translations. All notarizations are free - we only charge for travel time.';
+const canonical = `${siteData.business.website}/quote`;
+
+const breadcrumbItems = [
+  { name: 'Quote', url: '/quote' }
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Notary Services Quote",
+  "description": "Get a free quote for mobile notary services, apostille services, and certified translations",
+  "provider": {
+    "@type": "Organization",
+    "name": "Notary911",
+    "url": siteData.business.website
+  },
+  "offers": {
+    "@type": "Offer",
+    "description": "Professional mobile notary services with extended evening and weekend availability."
+  }
+};
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  
+  <Breadcrumbs items={breadcrumbItems} />
+  
+  <JsonLd data={serviceSchema} />
+
+  <!-- Hero Section -->
+  <section class="relative py-12 bg-gradient-to-br from-neutral-50 via-white to-neutral-100 overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute inset-0 quote-hero-pattern"></div>
+    </div>
+    
+    <div class="container mx-auto px-4 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+        
+        
+        <!-- Main Heading -->
+        <h1 class="text-4xl md:text-5xl font-bold mb-4 animate-slide-up">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Let's work together
+          </span>
+        </h1>
+        
+        <!-- Subheading -->
+        <p class="text-lg text-neutral-400 mb-6 max-w-2xl mx-auto animate-fade-in" style="animation-delay: 0.2s;">
+          Professional mobile notary services with extended evening and weekend availability at your location.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Form Section -->
+  <section class="py-12 bg-gradient-to-br from-neutral-50 to-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-2xl mx-auto">
+        <!-- Form -->
+        <div class="bg-white rounded-3xl p-8 shadow-xl border border-neutral-200">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">Get Your Quote</h2>
+            
+            <form id="quote-form" class="space-y-6">
+              <!-- Email -->
+              <div>
+                <label for="email" class="block text-sm font-semibold text-neutral-700 mb-2">
+                  Email <span class="text-accent">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  class="w-full px-4 py-3 text-base border border-neutral-300 rounded-xl focus:ring-2 focus:ring-accent focus:border-primary transition-all duration-300 bg-white focus:bg-neutral-50"
+                  placeholder="your@email.com"
+                />
+              </div>
+
+              <!-- Phone -->
+              <div>
+                <label for="phone" class="block text-sm font-semibold text-neutral-300 mb-2">
+                  Phone <span class="text-accent">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  required
+                  class="w-full px-4 py-3 text-base border border-neutral-300 rounded-xl focus:ring-2 focus:ring-accent focus:border-primary transition-all duration-300 bg-white focus:bg-neutral-50"
+                  placeholder="(555) 123-4567"
+                />
+              </div>
+
+              <!-- Services -->
+              <div>
+                <label for="services" class="block text-sm font-semibold text-neutral-300 mb-2">
+                  What services are you interested in? <span class="text-accent">*</span>
+                </label>
+                <select
+                  id="services"
+                  name="services"
+                  required
+                  class="w-full px-4 py-3 text-base border border-neutral-300 rounded-xl focus:ring-2 focus:ring-accent focus:border-primary transition-all duration-300 bg-white focus:bg-neutral-50"
+                >
+                  <option value="">Select a service</option>
+                  <option value="mobile-notary">Mobile Notary Service (Notary that travels to your location)</option>
+                  <option value="apostille">Apostille/Authentication Service</option>
+                  <option value="mobile-apostille">Mobile Notary + Apostille Service</option>
+                  <option value="certified-translation">Certified Translation</option>
+                </select>
+              </div>
+
+              <!-- Preferred Date -->
+              <div>
+                <label for="preferred-date" class="block text-sm font-semibold text-neutral-300 mb-2">
+                  Preferred Date
+                </label>
+                <input
+                  type="date"
+                  id="preferred-date"
+                  name="preferred-date"
+                  class="w-full px-4 py-3 text-base border border-neutral-300 rounded-xl focus:ring-2 focus:ring-accent focus:border-primary transition-all duration-300 bg-white focus:bg-neutral-50"
+                />
+              </div>
+
+              <!-- Zip Code -->
+              <div>
+                <label for="zip-code" class="block text-sm font-semibold text-neutral-300 mb-2">
+                  What is the zip-code for the address that you need our notary to travel to? <span class="text-accent">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="zip-code"
+                  name="zip-code"
+                  required
+                  class="w-full px-4 py-3 text-base border border-neutral-300 rounded-xl focus:ring-2 focus:ring-accent focus:border-primary transition-all duration-300 bg-white focus:bg-neutral-50"
+                  placeholder="10001"
+                />
+              </div>
+
+              <!-- Time of Day -->
+              <div>
+                <label for="time-of-day" class="block text-sm font-semibold text-neutral-300 mb-2">
+                  Time of the day <span class="text-accent">*</span>
+                </label>
+                <select
+                  id="time-of-day"
+                  name="time-of-day"
+                  required
+                  class="w-full px-4 py-3 text-base border border-neutral-300 rounded-xl focus:ring-2 focus:ring-accent focus:border-primary transition-all duration-300 bg-white focus:bg-neutral-50"
+                >
+                  <option value="">Select time</option>
+                  <option value="before-10am">Before 10am</option>
+                  <option value="10am-5pm">10am-5pm</option>
+                  <option value="5pm-7pm">5pm-7pm</option>
+                  <option value="after-7pm">After 7pm</option>
+                </select>
+              </div>
+
+              <!-- Document Title -->
+              <div>
+                <label for="document-title" class="block text-sm font-semibold text-neutral-300 mb-2">
+                  Title of document(s) that need to be notarized or apostilled: <span class="text-accent">*</span>
+                </label>
+                <textarea
+                  id="document-title"
+                  name="document-title"
+                  required
+                  rows="4"
+                  class="w-full px-4 py-3 text-base border border-neutral-300 rounded-xl focus:ring-2 focus:ring-accent focus:border-primary transition-all duration-300 bg-white focus:bg-neutral-50"
+                  placeholder="Describe the documents that need to be notarized or apostilled..."
+                ></textarea>
+              </div>
+
+
+              <!-- Honeypot -->
+              <div class="hidden">
+                <label for="website">If you are human, leave this field blank.</label>
+                <input type="text" id="website" name="website" />
+              </div>
+
+              <!-- Submit Button -->
+              <button
+                type="submit"
+                class="group w-full inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-contrast font-semibold rounded-xl hover:bg-primary/90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                onclick="window.trackEvent && window.trackEvent('quote_submit', { form_type: 'quote' })"
+              >
+                <svg class="w-5 h-5 mr-2 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                </svg>
+                Submit Quote Request
+              </button>
+              
+              <!-- Enhanced Honeypot Fields for spam protection -->
+              <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;">
+                <label for="website">Website (leave blank):</label>
+                <input type="text" id="website" name="website" autocomplete="off" tabindex="-1" />
+                
+                <label for="url">URL (leave blank):</label>
+                <input type="text" id="url" name="url" autocomplete="off" tabindex="-1" />
+                
+                <label for="company">Company (leave blank):</label>
+                <input type="text" id="company" name="company" autocomplete="off" tabindex="-1" />
+                
+                <label for="address2">Address 2 (leave blank):</label>
+                <input type="text" id="address2" name="address2" autocomplete="off" tabindex="-1" />
+              </div>
+              
+              <!-- Form timing field -->
+              <input type="hidden" id="form-start-time" name="formStartTime" />
+              
+              <!-- Turnstile token field -->
+              <input type="hidden" id="turnstile-token" name="turnstileToken" />
+              
+              <!-- Cloudflare Turnstile -->
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAB3rhPf150MUd76z" data-theme="light" data-callback="onTurnstileSuccess" data-error-callback="onTurnstileError"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Indicators -->
+  <section class="py-12 bg-gradient-to-br from-neutral-100 to-neutral-50">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-in">
+          <div class="bg-primary/10 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-primary/20 text-center">
+            <div class="text-3xl font-bold text-primary mb-2">100%</div>
+            <div class="text-base text-neutral-400 font-medium">Free Notarizations</div>
+          </div>
+          <div class="bg-secondary/10 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-secondary/20 text-center">
+            <div class="text-3xl font-bold text-secondary mb-2">Extended</div>
+            <div class="text-base text-neutral-400 font-medium">Evening & Weekend Hours</div>
+          </div>
+          <div class="bg-accent/10 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-accent/20 text-center">
+            <div class="text-3xl font-bold text-accent mb-2">Fast</div>
+            <div class="text-base text-neutral-400 font-medium">Response Time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal Disclaimer -->
+  <section class="py-12 bg-neutral-50">
+    <div class="container mx-auto px-4">
+      <div class="max-w-2xl mx-auto text-center">
+        <p class="text-sm text-neutral-600 leading-relaxed">
+          <strong>Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice.</strong> Please seek advice from an attorney for legal guidance or expert help.
+        </p>
+        <p class="text-sm text-neutral-600 mt-4">
+          The information on this website is for general informational purposes only and is not legal advice.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .quote-hero-pattern {
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(var(--color-primary-rgb), 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(var(--color-secondary-rgb), 0.3) 0%, transparent 50%);
+    }
+  </style>
+</Layout>
+
+<script>
+  // Quote form handling
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('quote-form');
+    
+    if (form) {
+      // Set form start time for timing validation
+      const formStartTime = Date.now();
+      document.getElementById('form-start-time').value = formStartTime;
+      
+      // Load Cloudflare Turnstile
+      const loadTurnstile = () => {
+        return new Promise((resolve) => {
+          if (typeof window.turnstile !== 'undefined') {
+            resolve();
+            return;
+          }
+          
+          const script = document.createElement('script');
+          script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+          script.async = true;
+          script.defer = true;
+          script.onload = () => resolve();
+          document.head.appendChild(script);
+        });
+      };
+      
+      // Turnstile callbacks
+      window.onTurnstileSuccess = function(token) {
+        console.log('Turnstile verification successful');
+        document.getElementById('turnstile-token').value = token;
+      };
+      
+      window.onTurnstileError = function(error) {
+        console.error('Turnstile verification failed:', error);
+      };
+      
+      // Load Turnstile
+      loadTurnstile().catch(error => {
+        console.warn('Turnstile failed to load:', error);
+      });
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+        
+        // Enhanced honeypot check
+        const honeypotFields = ['website', 'url', 'company', 'address2'];
+        for (const field of honeypotFields) {
+          if (data[field] && data[field].trim() !== '') {
+            console.log('Bot detected - honeypot field filled:', field);
+            return;
+          }
+        }
+        
+        // Timing validation
+        const formTime = Date.now() - (data.formStartTime || 0);
+        if (formTime < 3000) { // Less than 3 seconds
+          console.log('Form submitted too quickly - possible spam');
+          return;
+        }
+        
+        // Check Turnstile token
+        const turnstileToken = document.getElementById('turnstile-token').value;
+        if (!turnstileToken) {
+          alert('Please complete the security verification');
+          return;
+        }
+        
+        // Show loading state
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Processing...';
+        submitBtn.disabled = true;
+        
+        try {
+          // Validate required fields
+          const requiredFields = ['email', 'phone', 'services', 'zip-code', 'time-of-day', 'document-title'];
+          for (const field of requiredFields) {
+            if (!data[field]) {
+              throw new Error(`Please fill in the ${field} field`);
+            }
+          }
+          
+          // Send email using Resend API
+          const response = await fetch('/api/quote', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+          });
+          
+          const result = await response.json();
+          
+          if (result.success) {
+            // Store quote reference for thank you page
+            sessionStorage.setItem('quoteRef', result.quoteRef);
+            
+            // Track conversion event
+            if (typeof gtag !== 'undefined') {
+              gtag('event', 'quote_form_submit', {
+                'event_category': 'Lead Generation',
+                'event_label': 'Quote Form',
+                'value': 1
+              });
+            }
+            
+            // Success: redirect to Thank You page
+            window.location.href = '/thank-you';
+          } else {
+            throw new Error(result.error || 'Failed to submit quote request');
+          }
+        } catch (error) {
+          console.error('Error submitting quote:', error);
+          alert(`Sorry, there was an error submitting your quote request: ${error.message}. Please try again or contact us directly.`);
+        } finally {
+          // Reset button
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+        }
+      });
+    }
+  });
+</script>
+
+<!-- Legal Disclaimer -->
+<section class="py-8 bg-neutral-100">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-sm text-neutral-600">
+        <strong>New York | Miami</strong><br/>
+        Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+      </p>
+      <p class="text-xs text-neutral-500 mt-4">
+        The information on this website is for general informational purposes only and is not legal advice.
+      </p>
+    </div>
+  </div>
+</section>

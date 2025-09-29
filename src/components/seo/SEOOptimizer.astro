@@ -1,0 +1,244 @@
+---
+// SEOOptimizer.astro - Advanced SEO optimization component for 2025
+interface Props {
+  pageType?: 'home' | 'service' | 'location' | 'blog';
+  location?: string;
+  service?: string;
+  priority?: number;
+  changefreq?: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
+}
+
+const {
+  pageType = 'home',
+  location = '',
+  service = '',
+  priority = 0.8,
+  changefreq = 'weekly'
+} = Astro.props;
+
+// Generate enhanced meta tags based on page type
+const getEnhancedMetaTags = () => {
+  const baseUrl = 'https://notary911.com';
+  const currentUrl = Astro.url.href;
+  
+  let enhancedTags = '';
+  
+  // Page-specific optimizations
+  if (pageType === 'home') {
+    enhancedTags += `
+      <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+      <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+      <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    `;
+  } else if (pageType === 'service') {
+    enhancedTags += `
+      <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+      <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+      <link rel="canonical" href="${currentUrl}">
+    `;
+  } else if (pageType === 'location') {
+    enhancedTags += `
+      <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+      <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+      <meta name="geo.region" content="US-NY">
+      <meta name="geo.placename" content="${location}">
+      <meta name="geo.position" content="40.7128;-74.0060">
+      <meta name="ICBM" content="40.7128, -74.0060">
+    `;
+  }
+  
+  // Enhanced Open Graph tags
+  enhancedTags += `
+    <meta property="og:site_name" content="Notary911">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:updated_time" content="${new Date().toISOString()}">
+    <meta property="article:author" content="Notary911">
+    <meta property="article:publisher" content="https://notary911.com">
+  `;
+  
+  // Twitter Card enhancements
+  enhancedTags += `
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@notary911">
+    <meta name="twitter:creator" content="@notary911">
+    <meta name="twitter:domain" content="notary911.com">
+  `;
+  
+  // Mobile optimization
+  enhancedTags += `
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Notary911">
+    <meta name="application-name" content="Notary911">
+    <meta name="msapplication-TileColor" content="#60a5fa">
+    <meta name="theme-color" content="#60a5fa">
+  `;
+  
+  // Performance hints
+  enhancedTags += `
+    <meta http-equiv="x-dns-prefetch-control" content="on">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="format-detection" content="date=no">
+    <meta name="format-detection" content="address=no">
+    <meta name="format-detection" content="email=no">
+  `;
+  
+  return enhancedTags;
+};
+
+// Generate enhanced structured data
+const getEnhancedStructuredData = () => {
+  const baseUrl = 'https://notary911.com';
+  const currentUrl = Astro.url.href;
+  
+  let structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": currentUrl,
+    "name": Astro.props.title || "Notary911 - Mobile Notary Services",
+    "description": Astro.props.description || "Professional mobile notary services in NYC and Miami",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Notary911",
+      "url": baseUrl
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": []
+    },
+    "mainEntity": {
+      "@type": "Notary",
+      "name": "Notary911",
+      "url": baseUrl,
+      "telephone": "+1-646-350-2807",
+      "email": "info@notary911.com"
+    }
+  };
+  
+  // Add page-specific structured data
+  if (pageType === 'service' && service) {
+    structuredData.mainEntity = {
+      "@type": "Service",
+      "name": `${service} Services`,
+      "description": `Professional ${service} services in NYC and Miami`,
+      "provider": {
+        "@type": "Notary",
+        "name": "Notary911"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "New York City"
+        },
+        {
+          "@type": "City", 
+          "name": "Miami"
+        }
+      ]
+    };
+  }
+  
+  if (pageType === 'location' && location) {
+    structuredData.mainEntity = {
+      "@type": "Notary",
+      "name": `Notary911 - ${location}`,
+      "description": `Mobile notary services in ${location}`,
+      "areaServed": {
+        "@type": "City",
+        "name": location
+      }
+    };
+  }
+  
+  return structuredData;
+};
+
+// Generate sitemap data
+const getSitemapData = () => {
+  return {
+    url: Astro.url.href,
+    lastmod: new Date().toISOString(),
+    changefreq: changefreq,
+    priority: priority
+  };
+};
+---
+
+<!-- Enhanced Meta Tags -->
+<Fragment set:html={getEnhancedMetaTags()} />
+
+<!-- Enhanced Structured Data -->
+<script is:inline type="application/ld+json" set:html={JSON.stringify(getEnhancedStructuredData())} />
+
+<!-- Sitemap Data (for internal use) -->
+<script is:inline type="application/json" set:html={JSON.stringify(getSitemapData())} />
+
+<!-- Performance Optimization -->
+<style>
+  /* Critical CSS for SEO optimization */
+  .seo-optimized {
+    contain: layout style;
+    will-change: auto;
+  }
+  
+  /* Prevent layout shift during content loading */
+  .seo-content {
+    min-height: 1px;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+  
+  .seo-content.loaded {
+    opacity: 1;
+  }
+  
+  /* Optimize for Core Web Vitals */
+  .seo-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    loading: lazy;
+  }
+  
+  .seo-image[fetchpriority="high"] {
+    loading: eager;
+  }
+  
+  /* Mobile optimization */
+  @media (max-width: 768px) {
+    .seo-content {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+  }
+</style>
+
+<!-- SEO Performance Script -->
+<script>
+  // Optimize for Core Web Vitals
+  document.addEventListener('DOMContentLoaded', function() {
+    // LCP optimization
+    const heroImages = document.querySelectorAll('img[data-hero="true"]');
+    heroImages.forEach(img => {
+      img.setAttribute('fetchpriority', 'high');
+      img.setAttribute('loading', 'eager');
+    });
+    
+    // CLS prevention
+    const contentElements = document.querySelectorAll('.seo-content');
+    contentElements.forEach(el => {
+      el.classList.add('loaded');
+    });
+    
+    // INP optimization
+    const interactiveElements = document.querySelectorAll('button, a, input, select, textarea');
+    interactiveElements.forEach(el => {
+      el.addEventListener('click', function(e) {
+        // Use passive listeners where possible
+        e.preventDefault();
+        // Handle interaction
+      }, { passive: false });
+    });
+  });
+</script>

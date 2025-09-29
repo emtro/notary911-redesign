@@ -1,0 +1,271 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../components/layout/Layout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../components/seo/BreadcrumbSchema.astro';
+import FAQ from '../../components/interactive/FAQ.astro';
+import siteData from '../../data/siteData.json';
+
+const locations = await getCollection('locations');
+
+// Group locations by metro area
+const nycLocations = locations.filter(l => l.data.metro === 'NYC');
+const miamiLocations = locations.filter(l => l.data.metro === 'Miami-Dade');
+
+// Generate breadcrumb data
+const breadcrumbData = [
+  { name: 'Locations', url: '/locations/' }
+];
+
+// Location-specific FAQs
+const locationFAQs = [
+  {
+    question: "Do you serve all areas of New York City and Miami?",
+    answer: "Yes, we provide mobile notary, apostille, and translation services across all five NYC boroughs (Manhattan, Brooklyn, Queens, Bronx, Staten Island) and throughout Miami. We come to your location anywhere within our service areas."
+  },
+  {
+    question: "How quickly can you arrive at my location?",
+    answer: "We typically arrive 90 minutes from your call in Manhattan and Brooklyn."
+  },
+  {
+    question: "What if I'm outside your standard service area?",
+    answer: "We can often accommodate requests outside our standard areas. <a href='/contact' class='text-primary hover:text-primary/80 font-medium'>Contact us</a> to discuss your specific location and we'll provide availability information."
+  },
+  {
+    question: "Can you meet me at a specific landmark or business?",
+    answer: "Absolutely! We regularly meet clients at courthouses, hospitals, universities, business centers, and other convenient locations. Popular meeting spots include One World Trade Center, Miami County Courthouse, and major business districts."
+  }
+];
+
+// Generate comprehensive schema for the locations page
+const locationsSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Notary911 Service Locations",
+  "description": "Mobile notary, apostille, and translation services across New York City and Miami",
+  "url": "https://notary911.com/locations/",
+  "itemListElement": locations.map((location, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "item": {
+      "@type": "LocalBusiness",
+      "name": `Notary911 - ${location.data.city}`,
+      "url": `https://notary911.com/locations/${location.slug}/`,
+      "areaServed": {
+        "@type": "City",
+        "name": location.data.city,
+        "containedInPlace": {
+          "@type": "State",
+          "name": location.data.state
+        }
+      }
+    }
+  }))
+};
+---
+
+<Layout 
+  title="Service Locations | Notary911" 
+  description="Find mobile notary, apostille, and certified translation services in NYC and Miami. Professional notary services available with extended hours." 
+  canonical="https://notary911.com/locations/"
+  schema={locationsSchema}
+>
+  <Breadcrumbs items={breadcrumbData} />
+  <BreadcrumbSchema items={breadcrumbData} />
+  
+  <!-- Hero Section -->
+  <section class="py-16 bg-gradient-to-br from-primary/5 to-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl sm:text-5xl font-bold mb-6 leading-tight font-display">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Service Locations Across NYC & Miami
+          </span>
+        </h1>
+        
+        <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+          Professional mobile notary, apostille, and certified translation services with extended hours across New York City and Miami.
+        </p>
+        
+        <!-- Trust indicators -->
+        <div class="flex flex-wrap justify-center gap-6 mb-8">
+          <div class="flex items-center text-neutral-600">
+            <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Extended Hours</span>
+          </div>
+          <div class="flex items-center text-neutral-600">
+            <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Licensed & Insured</span>
+          </div>
+          <div class="flex items-center text-neutral-600">
+            <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Always on time</span>
+          </div>
+        </div>
+        
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-colors"
+          >
+            Book Service Now
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          <a 
+            href={`tel:${siteData.business.phone}`}
+            class="inline-flex items-center px-8 py-4 border border-primary text-primary hover:bg-primary hover:text-white font-semibold rounded-lg transition-colors"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+            </svg>
+            Call {siteData.business.phone}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Service Areas -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Our Service Areas
+        </h2>
+        
+        <!-- NYC Locations -->
+        <div class="mb-16">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-8 text-center">New York City</h3>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {nycLocations.map((location) => (
+              <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-6">
+                <h4 class="text-xl font-semibold text-neutral-900 mb-3">
+                  {location.data.city}
+                </h4>
+                <p class="text-neutral-600 mb-4">
+                  {location.data.neighborhoods.slice(0, 4).join(', ')} and more
+                </p>
+                <div class="space-y-2 text-sm text-neutral-500 mb-4">
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-primary rounded-full mr-2"></span>
+                    Mobile Notary Services
+                  </div>
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-secondary rounded-full mr-2"></span>
+                    Apostille Services
+                  </div>
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-accent rounded-full mr-2"></span>
+                    Translation Services
+                  </div>
+                </div>
+                <a 
+                  href={`/locations/${location.slug}/`}
+                  class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+                >
+                  View {location.data.city} Notary Services
+                  <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+                  </svg>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+        
+        <!-- Miami Locations -->
+        <div>
+          <h3 class="text-2xl font-bold text-neutral-900 mb-8 text-center">Miami</h3>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {miamiLocations.map((location) => (
+              <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-6">
+                <h4 class="text-xl font-semibold text-neutral-900 mb-3">
+                  {location.data.city}
+                </h4>
+                <p class="text-neutral-600 mb-4">
+                  {location.data.neighborhoods.slice(0, 4).join(', ')} and more
+                </p>
+                <div class="space-y-2 text-sm text-neutral-500 mb-4">
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-primary rounded-full mr-2"></span>
+                    Mobile Notary Services
+                  </div>
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-secondary rounded-full mr-2"></span>
+                    Apostille Services
+                  </div>
+                  <div class="flex items-center">
+                    <span class="w-2 h-2 bg-accent rounded-full mr-2"></span>
+                    Translation Services
+                  </div>
+                </div>
+                <a 
+                  href={`/locations/${location.slug}/`}
+                  class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+                >
+                  View {location.data.city} Notary Services
+                  <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+                  </svg>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  
+  <!-- FAQ Section -->
+  <FAQ 
+    faqs={locationFAQs}
+    title="Location Service FAQs"
+    description="Common questions about our location-based services"
+  />
+  
+  <!-- CTA Section -->
+  <section class="py-16 bg-primary text-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl font-bold mb-4">
+          Ready for Service in Your Area?
+        </h2>
+        <p class="text-xl text-primary-100 mb-8">
+          Book online now or call for immediate assistance. Available with extended hours across NYC and Miami.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-colors"
+          >
+            Book Service Now
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href={`tel:${siteData.business.phone}`}
+            class="inline-flex items-center px-8 py-4 bg-white text-primary font-semibold rounded-lg hover:bg-neutral-50 transition-colors"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+            </svg>
+            Call {siteData.business.phone}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

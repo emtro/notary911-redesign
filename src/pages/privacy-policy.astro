@@ -1,0 +1,424 @@
+---
+// privacy-policy.astro - Comprehensive privacy policy page
+export const prerender = true;
+
+import Layout from '../components/layout/Layout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+
+const title = "Privacy Policy - Notary911 | Data Protection & Privacy Rights";
+const description = "Learn how Notary911 protects your personal information. Our comprehensive privacy policy covers data collection, usage, security, and your rights regarding personal data.";
+
+const breadcrumbItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Privacy Policy', href: '/privacy-policy' }
+];
+
+// Privacy policy schema
+const privacyPolicySchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Privacy Policy",
+  "description": "Notary911 Privacy Policy - Data Protection and Privacy Rights",
+  "url": "https://notary911.com/privacy-policy",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "Notary911",
+    "url": "https://notary911.com"
+  }
+};
+---
+
+<Layout 
+  title={title}
+  description={description}
+  canonical="https://notary911.com/privacy-policy"
+  schema={privacyPolicySchema}
+>
+  <Breadcrumbs items={breadcrumbItems} />
+  
+  <!-- Privacy Policy Content -->
+  <main class="min-h-screen bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12">
+          <h1 class="text-4xl md:text-5xl font-bold mb-6 font-display">
+            <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              Privacy Policy
+            </span>
+          </h1>
+          <p class="text-xl text-neutral-600 mb-4">
+            Last reviewed: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </p>
+          <p class="text-lg text-neutral-700">
+            Your privacy is important to us. This policy explains how we collect, use, and protect your information.
+          </p>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="bg-neutral-50 rounded-xl p-8 mb-12">
+          <h2 class="text-2xl font-bold text-neutral-900 mb-6">Table of Contents</h2>
+          <nav class="space-y-2">
+            <a href="#information-collection" class="block text-primary hover:text-primary/80 font-medium">1. Information We Collect</a>
+            <a href="#information-use" class="block text-primary hover:text-primary/80 font-medium">2. How We Use Your Information</a>
+            <a href="#information-sharing" class="block text-primary hover:text-primary/80 font-medium">3. Information Sharing and Disclosure</a>
+            <a href="#data-security" class="block text-primary hover:text-primary/80 font-medium">4. Data Security</a>
+            <a href="#data-retention" class="block text-primary hover:text-primary/80 font-medium">5. Data Retention</a>
+            <a href="#your-rights" class="block text-primary hover:text-primary/80 font-medium">6. Your Rights and Choices</a>
+            <a href="#cookies" class="block text-primary hover:text-primary/80 font-medium">7. Cookies and Tracking Technologies</a>
+            <a href="#third-party" class="block text-primary hover:text-primary/80 font-medium">8. Third-Party Services</a>
+            <a href="#children-privacy" class="block text-primary hover:text-primary/80 font-medium">9. Children's Privacy</a>
+            <a href="#policy-changes" class="block text-primary hover:text-primary/80 font-medium">10. Changes to This Policy</a>
+            <a href="#contact-us" class="block text-primary hover:text-primary/80 font-medium">11. Contact Us</a>
+          </nav>
+        </div>
+
+        <!-- Section 1: Information Collection -->
+        <section id="information-collection" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">1. Information We Collect</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Personal Information</h3>
+              <p class="text-neutral-700 mb-4">
+                We collect information you provide directly to us, including:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Name, email address, phone number, and mailing address</li>
+                <li>Document information required for notarization services</li>
+                <li>Payment information (processed securely through third-party providers)</li>
+                <li>Service preferences and appointment scheduling information</li>
+                <li>Communications with our customer service team</li>
+                <li>Feedback, reviews, and survey responses</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Automatically Collected Information</h3>
+              <p class="text-neutral-700 mb-4">
+                When you visit our website, we automatically collect certain information:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>IP address and device information</li>
+                <li>Browser type and version</li>
+                <li>Operating system</li>
+                <li>Pages visited and time spent on our site</li>
+                <li>Referring website information</li>
+                <li>Cookies and similar tracking technologies</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Location Information</h3>
+              <p class="text-neutral-700">
+                We may collect location information when you use our mobile services or when you provide it for service delivery purposes.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Information Use -->
+        <section id="information-use" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">2. How We Use Your Information</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Service Provision</h3>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Provide notary and apostille services</li>
+                <li>Schedule and manage appointments</li>
+                <li>Process payments and transactions</li>
+                <li>Communicate about your services</li>
+                <li>Deliver documents and provide customer support</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Business Operations</h3>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Improve our services and website functionality</li>
+                <li>Analyze usage patterns and trends</li>
+                <li>Develop new features and services</li>
+                <li>Conduct research and analytics</li>
+                <li>Ensure compliance with legal requirements</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Marketing and Communications</h3>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Send service-related communications</li>
+                <li>Provide promotional offers (with your consent)</li>
+                <li>Send newsletters and updates</li>
+                <li>Respond to your inquiries and feedback</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Information Sharing -->
+        <section id="information-sharing" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">3. Information Sharing and Disclosure</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">We Do Not Sell Your Information</h3>
+              <p class="text-neutral-700 mb-4">
+                We do not sell, trade, or rent your personal information to third parties for marketing purposes.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">When We Share Information</h3>
+              <p class="text-neutral-700 mb-4">We may share your information in the following circumstances:</p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li><strong>Service Providers:</strong> With trusted third-party vendors who assist in our operations</li>
+                <li><strong>Legal Requirements:</strong> When required by law or to protect our rights</li>
+                <li><strong>Business Transfers:</strong> In connection with mergers, acquisitions, or asset sales</li>
+                <li><strong>Consent:</strong> When you have given explicit consent</li>
+                <li><strong>Emergency Situations:</strong> To protect health and safety</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Third-Party Service Providers</h3>
+              <p class="text-neutral-700 mb-4">
+                We work with carefully selected service providers who are bound by confidentiality agreements and may only use your information to provide services to us.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Data Security -->
+        <section id="data-security" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">4. Data Security</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Security Measures</h3>
+              <p class="text-neutral-700 mb-4">
+                We implement appropriate technical and organizational measures to protect your personal information:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>SSL encryption for data transmission</li>
+                <li>Secure servers and databases</li>
+                <li>Regular security assessments and updates</li>
+                <li>Access controls and authentication</li>
+                <li>Employee training on data protection</li>
+                <li>Incident response procedures</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Data Breach Notification</h3>
+              <p class="text-neutral-700">
+                In the event of a data breach that may affect your personal information, we will notify you and relevant authorities as required by law.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 5: Data Retention -->
+        <section id="data-retention" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">5. Data Retention</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Retention Periods</h3>
+              <p class="text-neutral-700 mb-4">
+                We retain your personal information for as long as necessary to:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Provide our services to you</li>
+                <li>Comply with legal obligations</li>
+                <li>Resolve disputes and enforce agreements</li>
+                <li>Maintain business records as required by law</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Document Retention</h3>
+              <p class="text-neutral-700">
+                Notarized documents and related records are retained in accordance with applicable notary laws and regulations, typically for a minimum of 7 years.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 6: Your Rights -->
+        <section id="your-rights" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">6. Your Rights and Choices</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Access and Portability</h3>
+              <p class="text-neutral-700 mb-4">
+                You have the right to:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Access your personal information</li>
+                <li>Request a copy of your data in a portable format</li>
+                <li>Correct inaccurate or incomplete information</li>
+                <li>Update your personal information</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Deletion and Restriction</h3>
+              <p class="text-neutral-700 mb-4">
+                You may request:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li>Deletion of your personal information (subject to legal requirements)</li>
+                <li>Restriction of processing in certain circumstances</li>
+                <li>Objection to processing for marketing purposes</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Communication Preferences</h3>
+              <p class="text-neutral-700">
+                You can opt out of marketing communications at any time by using the unsubscribe link in our emails or contacting us directly.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 7: Cookies -->
+        <section id="cookies" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">7. Cookies and Tracking Technologies</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Types of Cookies</h3>
+              <p class="text-neutral-700 mb-4">
+                We use various types of cookies and similar technologies:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-neutral-700 ml-4">
+                <li><strong>Essential Cookies:</strong> Necessary for website functionality</li>
+                <li><strong>Analytics Cookies:</strong> Help us understand website usage</li>
+                <li><strong>Marketing Cookies:</strong> Used for targeted advertising (with consent)</li>
+                <li><strong>Preference Cookies:</strong> Remember your settings and preferences</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Cookie Management</h3>
+              <p class="text-neutral-700">
+                You can control cookies through your browser settings. However, disabling certain cookies may affect website functionality.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 8: Third-Party Services -->
+        <section id="third-party" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">8. Third-Party Services</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Integrated Services</h3>
+              <p class="text-neutral-700 mb-4">
+                Our website may contain links to third-party websites and integrate with third-party services. We are not responsible for the privacy practices of these external sites.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Payment Processing</h3>
+              <p class="text-neutral-700">
+                Payment information is processed by secure third-party payment processors. We do not store complete payment card information on our servers.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 9: Children's Privacy -->
+        <section id="children-privacy" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">9. Children's Privacy</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Age Restrictions</h3>
+              <p class="text-neutral-700">
+                Our services are not directed to children under 13 years of age. We do not knowingly collect personal information from children under 13. If we become aware that we have collected personal information from a child under 13, we will take steps to delete such information.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 10: Policy Changes -->
+        <section id="policy-changes" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">10. Changes to This Policy</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">Updates and Notifications</h3>
+              <p class="text-neutral-700">
+                We may update this privacy policy from time to time. We will notify you of any material changes by posting the new policy on this page and updating the "Last updated" date. We encourage you to review this policy periodically.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 11: Contact Us -->
+        <section id="contact-us" class="mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">11. Contact Us</h2>
+          
+          <div class="bg-primary/5 rounded-xl p-8">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-4">Questions About This Policy</h3>
+            <p class="text-neutral-700 mb-6">
+              If you have any questions about this privacy policy or our data practices, please contact us:
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Email</h4>
+                <a href="mailto:privacy@notary911.com" class="text-primary hover:text-primary/80 font-medium">
+                  privacy@notary911.com
+                </a>
+              </div>
+              
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Phone</h4>
+                <a href="tel:+1-646-350-2807" class="text-primary hover:text-primary/80 font-medium">
+                  +1 (646) 350-2807
+                </a>
+              </div>
+              
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Response Time</h4>
+                <p class="text-neutral-700">
+                  We will respond to your inquiry within 30 days of receipt.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer Note -->
+        <div class="border-t border-neutral-200 pt-8 mt-12">
+          <p class="text-sm text-neutral-500 text-center">
+            This privacy policy is effective as of the date listed above and applies to all information collected by Notary911.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  /* Smooth scrolling for anchor links */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Table of contents styling */
+  nav a {
+    transition: all 0.2s ease;
+  }
+  
+  /* Section spacing */
+  section {
+    scroll-margin-top: 2rem;
+  }
+</style>

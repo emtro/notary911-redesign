@@ -1,0 +1,90 @@
+---
+import Layout from '../components/layout/Layout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import { generateCountrySEO, generateMetaTags, generateBreadcrumbSchema, generateLocalBusinessSchema } from '../utils/seo';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  countryData: CollectionEntry<'countries'>['data'];
+  breadcrumbs: Array<{ name: string; url: string }>;
+  faqs?: Array<{ q: string; a: string }>;
+}
+
+const { 
+  title, 
+  description, 
+  canonical, 
+  countryData, 
+  breadcrumbs,
+  faqs = []
+} = Astro.props;
+
+// Generate SEO data
+const seoData = generateCountrySEO(countryData, Astro.url.pathname);
+const metaTags = generateMetaTags(seoData);
+
+// Generate structured data
+const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs);
+const localBusinessSchema = generateLocalBusinessSchema();
+const faqSchema = faqs.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(faq => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a
+    }
+  }))
+} : null;
+
+// Combine all schemas
+const allSchemas = [breadcrumbSchema, localBusinessSchema];
+if (faqSchema) allSchemas.push(faqSchema);
+---
+
+<Layout 
+  title={metaTags.title}
+  description={metaTags.description}
+  canonical={canonical || metaTags.canonical}
+  ogImage={metaTags['og:image']}
+  ogType={metaTags['og:type']}
+  noindex={metaTags.robots?.includes('noindex')}
+  bodyClass="country-page"
+  pageType="service"
+>
+  <!-- Structured Data -->
+  {allSchemas.map(schema => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
+  
+  <!-- Additional meta tags -->
+  <meta property="og:title" content={metaTags['og:title']} />
+  <meta property="og:description" content={metaTags['og:description']} />
+  <meta property="og:url" content={metaTags['og:url']} />
+  <meta property="og:type" content={metaTags['og:type']} />
+  <meta property="og:image" content={metaTags['og:image']} />
+  
+  <meta name="twitter:card" content={metaTags['twitter:card']} />
+  <meta name="twitter:title" content={metaTags['twitter:title']} />
+  <meta name="twitter:description" content={metaTags['twitter:description']} />
+  <meta name="twitter:image" content={metaTags['twitter:image']} />
+  
+  <meta name="robots" content={metaTags.robots} />
+  
+  <!-- Country-specific meta -->
+  <meta name="country" content={countryData.name} />
+  <meta name="hague-member" content={countryData.hagueMember.toString()} />
+  {countryData.languages && (
+    <meta name="languages" content={countryData.languages.join(', ')} />
+  )}
+  
+  <!-- Breadcrumbs -->
+  <Breadcrumbs items={breadcrumbs} />
+  
+  <slot />
+</Layout>

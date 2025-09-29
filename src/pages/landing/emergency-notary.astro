@@ -1,0 +1,322 @@
+---
+// Emergency Notary Landing Page - Optimized for Google Ads
+import LandingLayout from '../../components/layout/LandingLayout.astro';
+import QuoteWidget from '../../components/QuoteWidget.astro';
+import siteData from '../../data/siteData.json';
+
+const title = "Emergency Notary Services NYC & Miami - Same Day Urgent Notarization";
+const description = "Emergency notary services in NYC and Miami. Same-day urgent notarization available. Licensed, insured, and ready to help. Call now for immediate service!";
+
+const phoneHref = siteData.business.phone.replace(/[^\d+]/g, '');
+
+// Landing page schema
+const landingPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Emergency Notary Services",
+  "description": "Urgent mobile notary services with same-day availability for emergency situations",
+  "serviceType": "Notary Services",
+  "url": "https://notary911.com/landing/emergency-notary/",
+  "provider": {
+    "@type": "Organization",
+    "name": siteData.business.name,
+    "url": siteData.business.website,
+    "telephone": siteData.business.phone
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "New York City",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "New York"
+      }
+    },
+    {
+      "@type": "City", 
+      "name": "Miami",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Florida"
+      }
+    }
+  ],
+  "offers": {
+    "@type": "Offer",
+    "description": "Emergency notary services with same-day availability",
+    "priceCurrency": "USD",
+    "url": "https://notary911.com/landing/emergency-notary/",
+    "availability": "https://schema.org/InStock"
+  }
+};
+---
+
+<LandingLayout 
+  title={title}
+  description={description}
+  canonical="https://notary911.com/landing/emergency-notary/"
+  ogImage="/images/emergency-notary-og.jpg"
+  ogType="website"
+  schema={landingPageSchema}
+  pageType="landing"
+>
+  <!-- Hero Section - Modern Clean Design -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left Column - Main Content -->
+          <div class="text-center lg:text-left">
+        <!-- Badge -->
+        <div class="inline-flex items-center px-4 py-2 bg-red-100 text-red-600 text-sm font-medium rounded-full mb-6">
+          🚨 EMERGENCY NOTARY - Same Day Service
+        </div>
+        
+        <h1 class="text-5xl sm:text-6xl font-bold mb-6 leading-tight text-neutral-900">
+          Emergency Notary Services
+        </h1>
+        <p class="text-xl text-neutral-600 mb-12 leading-relaxed max-w-3xl mx-auto">
+          <span class="text-red-600 font-semibold">Urgent notarization needed?</span> We're here to help. 
+          Licensed notaries available for same-day emergency service in NYC and Miami.
+        </p>
+        
+        <!-- Primary CTA - Urgent -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <a 
+            href={`tel:${phoneHref}`}
+            class="inline-flex items-center px-8 py-4 bg-white text-red-600 font-bold text-lg rounded-lg hover:bg-gray-100 transition-colors shadow-lg animate-pulse"
+          >
+            📞 CALL NOW: {siteData.business.phone}
+          </a>
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-bold text-lg rounded-lg hover:bg-accent/90 transition-colors shadow-lg"
+          >
+            📝 Book Emergency Service
+          </a>
+        </div>
+        
+        <!-- Response Time -->
+        <div class="bg-red-50 rounded-lg p-6 max-w-lg mx-auto border border-red-200">
+          <h3 class="text-xl font-bold mb-4 text-red-900">Response Times</h3>
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div>
+              <div class="font-semibold text-red-900">Manhattan</div>
+              <div class="text-red-700">45 minutes - 2 hours</div>
+            </div>
+            <div>
+              <div class="font-semibold text-red-900">Other NYC</div>
+              <div class="text-red-700">1-3 hours</div>
+            </div>
+          </div>
+          
+          <!-- Right Column - Quote Widget -->
+          <div class="flex justify-center lg:justify-end">
+            <QuoteWidget 
+              variant="red"
+              title="Emergency Quote"
+              subtitle="Urgent notary service request"
+              showPhone={true}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency Situations -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Emergency Notary Situations We Handle
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-red-50 rounded-lg p-6 border-l-4 border-red-500">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Real Estate Closings</h3>
+            <p class="text-neutral-600">Urgent closing documents that need immediate notarization to meet deadlines.</p>
+          </div>
+          
+          <div class="bg-red-50 rounded-lg p-6 border-l-4 border-red-500">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Legal Documents</h3>
+            <p class="text-neutral-600">Power of attorney, wills, affidavits needed for urgent legal matters.</p>
+          </div>
+          
+          <div class="bg-red-50 rounded-lg p-6 border-l-4 border-red-500">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Business Contracts</h3>
+            <p class="text-neutral-600">Urgent business agreements, loan documents, and financial contracts.</p>
+          </div>
+          
+          <div class="bg-red-50 rounded-lg p-6 border-l-4 border-red-500">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 2L3 7v11a1 1 0 001 1h12a1 1 0 001-1V7l-7-5zM8 15v-4h4v4H8z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Immigration Papers</h3>
+            <p class="text-neutral-600">Urgent immigration documents, visa applications, and travel documents.</p>
+          </div>
+          
+          <div class="bg-red-50 rounded-lg p-6 border-l-4 border-red-500">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Court Documents</h3>
+            <p class="text-neutral-600">Urgent court filings, legal pleadings, and judicial documents.</p>
+          </div>
+          
+          <div class="bg-red-50 rounded-lg p-6 border-l-4 border-red-500">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Medical Documents</h3>
+            <p class="text-neutral-600">Urgent medical forms, insurance documents, and healthcare paperwork.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us for Emergencies -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Why Choose Us for Emergency Notary Services
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Fast Response</h3>
+            <p class="text-neutral-600">We understand urgency and respond quickly to emergency requests.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 9.586V8z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Licensed & Insured</h3>
+            <p class="text-neutral-600">Professional notaries with proper licensing and insurance coverage.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Flexible Locations</h3>
+            <p class="text-neutral-600">We meet you anywhere - home, office, hospital, courthouse, or public location.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">24/7 Availability</h3>
+            <p class="text-neutral-600">Extended hours including evenings and weekends for true emergencies.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency Process -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Emergency Notary Process
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-red-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+              1
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Call Immediately</h3>
+            <p class="text-neutral-600">Call us right away to explain your emergency situation and document needs.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-red-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+              2
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">We Rush to You</h3>
+            <p class="text-neutral-600">Our notary will come to your location as quickly as possible.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-red-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+              3
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Documents Notarized</h3>
+            <p class="text-neutral-600">Your documents are notarized immediately and you're ready to proceed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section class="py-20 bg-red-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-4xl font-bold mb-6 text-red-900">
+          Need Emergency Notary Service?
+        </h2>
+        <p class="text-xl text-red-700 mb-12">
+          Don't wait - call us now for immediate emergency notary service in NYC and Miami.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href={`tel:${phoneHref}`}
+            class="inline-flex items-center px-8 py-4 bg-red-600 text-white font-bold text-lg rounded-lg hover:bg-red-700 transition-colors shadow-lg animate-pulse"
+          >
+            📞 CALL NOW: {siteData.business.phone}
+          </a>
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-white text-red-600 font-bold text-lg rounded-lg hover:bg-red-50 transition-colors border-2 border-red-600"
+          >
+            📝 Book Emergency Service
+          </a>
+        </div>
+        
+        <p class="text-sm mt-6 text-red-600">
+          Available Monday-Friday 9 AM-9:30 PM, Saturday-Sunday 10 AM-9 PM
+        </p>
+      </div>
+    </div>
+  </section>
+</LandingLayout>

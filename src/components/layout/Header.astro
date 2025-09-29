@@ -1,0 +1,617 @@
+---
+import siteData from '../../data/siteData.json';
+
+// Get current path for active state
+const currentPath = Astro.url.pathname;
+
+// Menu structure
+const servicesMenuItems = [
+  {
+    title: 'Mobile Notary Services',
+    href: '/services/mobile-notary/',
+    subItems: [
+      { href: '/services/mobile-notary/overview/', title: 'Overview' },
+      { href: '/services/mobile-notary/manhattan/', title: 'Manhattan' },
+      { href: '/services/mobile-notary/brooklyn/', title: 'Brooklyn' },
+      { href: '/services/mobile-notary/queens/', title: 'Queens' },
+      { href: '/services/mobile-notary/bronx/', title: 'Bronx' },
+      { href: '/services/mobile-notary/staten-island/', title: 'Staten Island' },
+      { href: '/services/mobile-notary/miami/', title: 'Miami' }
+    ]
+  },
+  {
+    title: 'Apostille Services',
+    href: '/services/apostille-services/',
+    subItems: [
+      { href: '/services/apostille-services/nyc-birth-certificate-apostille/', title: 'Birth Certificate Apostille' },
+      { href: '/services/apostille-services/nyc-marriage-certificate-apostille/', title: 'Marriage Certificate Apostille' },
+      { href: '/services/apostille-services/nyc-death-certificate-apostille/', title: 'Death Certificate Apostille' },
+      { href: '/services/apostille-services/power-of-attorney-apostille/', title: 'Power of Attorney Apostille' },
+      { href: '/services/apostille-services/school-records-apostille/', title: 'School Records Apostille' },
+      { href: '/services/apostille-services/letter-of-exemplification/', title: 'Letter of Exemplification' }
+    ]
+  },
+  {
+    title: 'Translation Services',
+    href: '/services/translation-services/'
+  }
+];
+
+const aboutMenuItems = [
+  { href: '/about/', title: 'About Us' },
+  { href: '/team/', title: 'Our Team' }
+];
+
+const resourcesMenuItems = [
+  { href: '/resources/blog/', title: 'Blog' }
+];
+
+const phoneHref = siteData.business.phone.replace(/[^\d+]/g, '');
+---
+
+<header class="sticky top-0 z-40 bg-white shadow-sm border-b border-neutral-200">
+<nav class="bg-white shadow-sm border-b border-neutral-200" id="main-nav">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <a href="/" class="flex items-center">
+          <img 
+            src="/images/logo.svg" 
+            alt="Notary911 Logo" 
+            class="h-10 w-auto"
+            width="235"
+            height="40"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex lg:items-center lg:space-x-8">
+        <!-- Services Dropdown -->
+        <div class="relative group">
+          <button 
+            class="flex items-center space-x-1 text-neutral-700 hover:text-accent transition-colors font-medium"
+            id="services-trigger"
+          >
+            <span>Services</span>
+            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          
+          <div 
+            id="services-menu" 
+            class="absolute top-full left-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-neutral-200 py-2 z-50"
+            style="display: none;"
+          >
+            {servicesMenuItems.map((item) => (
+              <div class="px-4 py-2">
+                <a 
+                  href={item.href} 
+                  class="block text-sm font-medium text-neutral-900 hover:text-accent hover:bg-white transition-colors mb-2 px-2 py-1 rounded"
+                >
+                  {item.title}
+                </a>
+                {item.subItems && (
+                  <div class="ml-4 space-y-1">
+                    {item.subItems.map((subItem) => (
+                      <a 
+                        href={subItem.href} 
+                        class="block text-xs text-neutral-600 hover:text-accent hover:bg-white px-2 py-1 rounded transition-colors"
+                      >
+                        {subItem.title}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- About Dropdown -->
+        <div class="relative group">
+          <button 
+            class="flex items-center space-x-1 text-neutral-700 hover:text-accent transition-colors font-medium"
+            id="about-trigger"
+          >
+            <span>About</span>
+            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          
+          <div 
+            id="about-menu" 
+            class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-neutral-200 py-2 z-50"
+            style="display: none;"
+          >
+            {aboutMenuItems.map((item) => (
+              <a 
+                href={item.href} 
+                class="block px-4 py-2 text-sm text-neutral-700 hover:bg-white hover:text-accent transition-colors rounded"
+              >
+                {item.title}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Resources Dropdown -->
+        <div class="relative group">
+          <button 
+            class="flex items-center space-x-1 text-neutral-700 hover:text-accent transition-colors font-medium"
+            id="resources-trigger"
+          >
+            <span>Resources</span>
+            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          
+          <div 
+            id="resources-menu" 
+            class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-neutral-200 py-2 z-50"
+            style="display: none;"
+          >
+            {resourcesMenuItems.map((item) => (
+              <a 
+                href={item.href} 
+                class="block px-4 py-2 text-sm text-neutral-700 hover:bg-white hover:text-accent transition-colors rounded"
+              >
+                {item.title}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Contact Link -->
+        <a 
+          href="/contact" 
+          class="text-neutral-700 hover:text-accent transition-colors font-medium"
+        >
+          Contact
+        </a>
+
+        <!-- CTA Button -->
+        <a 
+          href="/book-appointment"
+          class="bg-accent text-white px-6 py-3 rounded-lg font-semibold text-base hover:bg-accent/90 transition-colors"
+          aria-label="Reserve Your Notary"
+        >
+          Reserve Your Notary
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <div class="lg:hidden">
+        <button 
+          id="mobile-menu-button"
+          class="text-neutral-700 hover:text-accent transition-colors p-2"
+          aria-label="Open mobile menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div 
+    id="mobile-drawer" 
+    class="fixed inset-0 z-50 lg:hidden"
+    style="display: none;"
+  >
+    <div class="fixed inset-0 bg-black bg-opacity-50" id="mobile-drawer-backdrop"></div>
+    <div class="fixed right-0 top-0 h-full w-80 bg-white shadow-xl overflow-y-auto">
+      <div class="flex items-center justify-between p-4 border-b border-neutral-200">
+        <img 
+          src="/images/logo.svg" 
+          alt="Notary911 Logo" 
+          class="h-10 w-auto"
+          width="235"
+          height="40"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <button 
+          id="mobile-menu-close"
+          class="text-neutral-700 hover:text-accent transition-colors p-2"
+          aria-label="Close mobile menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      
+      <div class="p-4 space-y-4">
+        <!-- Mobile Services -->
+        <div>
+          <button 
+            class="w-full flex items-center justify-between text-sm font-semibold text-neutral-900 mb-2"
+            data-mobile-accordion="services"
+            aria-expanded="false"
+          >
+            <span>Services</span>
+            <svg class="w-4 h-4 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="space-y-1" data-mobile-panel="services" style="display: none;">
+            {servicesMenuItems.map((item) => (
+              <div>
+                <a 
+                  href={item.href} 
+                  class="block px-3 py-2 text-sm font-medium text-neutral-900 hover:bg-white hover:text-accent transition-colors rounded"
+                >
+                  {item.title}
+                </a>
+                {item.subItems && (
+                  <div class="ml-4 space-y-1">
+                    {item.subItems.map((subItem) => (
+                      <a 
+                        href={subItem.href} 
+                        class="block px-3 py-1 text-xs text-neutral-600 hover:text-accent hover:bg-white transition-colors rounded"
+                      >
+                        {subItem.title}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Mobile About -->
+        <div>
+          <button 
+            class="w-full flex items-center justify-between text-sm font-semibold text-neutral-900 mb-2"
+            data-mobile-accordion="about"
+            aria-expanded="false"
+          >
+            <span>About</span>
+            <svg class="w-4 h-4 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="space-y-1" data-mobile-panel="about" style="display: none;">
+            {aboutMenuItems.map((item) => (
+              <a 
+                href={item.href} 
+                class="block px-3 py-2 text-sm text-neutral-700 hover:bg-white hover:text-accent transition-colors rounded"
+              >
+                {item.title}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Mobile Resources -->
+        <div>
+          <button 
+            class="w-full flex items-center justify-between text-sm font-semibold text-neutral-900 mb-2"
+            data-mobile-accordion="resources"
+            aria-expanded="false"
+          >
+            <span>Resources</span>
+            <svg class="w-4 h-4 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="space-y-1" data-mobile-panel="resources" style="display: none;">
+            {resourcesMenuItems.map((item) => (
+              <a 
+                href={item.href} 
+                class="block px-3 py-2 text-sm text-neutral-700 hover:bg-white hover:text-accent transition-colors rounded"
+              >
+                {item.title}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Mobile Contact -->
+        <div>
+          <a 
+            href="/contact" 
+            class="block px-3 py-2 text-sm text-neutral-700 hover:bg-white hover:text-accent transition-colors rounded"
+          >
+            Contact
+          </a>
+        </div>
+
+        <!-- Mobile CTA Button -->
+        <div class="pt-4 border-t border-neutral-200">
+          <a 
+            href="/book-appointment"
+            class="block w-full text-center bg-accent text-white px-6 py-3 rounded-lg hover:bg-accent/90 transition-colors font-semibold text-base"
+            aria-label="Reserve Your Notary"
+          >
+            Reserve Your Notary
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+</header>
+
+<!-- Navigation and drawer scripts -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Setup mobile menu
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileDrawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+
+    const openMobileMenu = () => {
+      if (mobileDrawer) {
+        // Batch all style changes to prevent forced reflows
+        requestAnimationFrame(() => {
+          Object.assign(mobileDrawer.style, {
+            display: 'block'
+          });
+          document.body.style.overflow = 'hidden';
+        });
+      }
+    };
+
+    const closeMobileMenu = () => {
+      if (mobileDrawer) {
+        // Batch all style changes to prevent forced reflows
+        requestAnimationFrame(() => {
+          Object.assign(mobileDrawer.style, {
+            display: 'none'
+          });
+          document.body.style.overflow = '';
+        });
+      }
+    };
+
+    if (mobileMenuButton) {
+      mobileMenuButton.addEventListener('click', openMobileMenu);
+    }
+
+    if (mobileMenuClose) {
+      mobileMenuClose.addEventListener('click', closeMobileMenu);
+    }
+
+    if (mobileDrawerBackdrop) {
+      mobileDrawerBackdrop.addEventListener('click', closeMobileMenu);
+    }
+
+    // Setup desktop dropdowns
+    const setupDropdown = (triggerId, menuId) => {
+      const trigger = document.getElementById(triggerId);
+      const menu = document.getElementById(menuId);
+      
+      if (!trigger || !menu) {
+        console.warn(`Dropdown setup failed: trigger=${triggerId}, menu=${menuId}`);
+        return;
+      }
+
+      let isOpen = false;
+
+      const showMenu = () => {
+        // Batch all style changes to prevent forced reflows
+        requestAnimationFrame(() => {
+          Object.assign(menu.style, {
+            display: 'block'
+          });
+          menu.classList.add('show');
+          isOpen = true;
+        });
+      };
+
+      const hideMenu = () => {
+        // Batch all style changes to prevent forced reflows
+        requestAnimationFrame(() => {
+          Object.assign(menu.style, {
+            display: 'none'
+          });
+          menu.classList.remove('show');
+          isOpen = false;
+        });
+      };
+
+      const toggleMenu = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isOpen) {
+          hideMenu();
+        } else {
+            // Close other dropdowns first - batch all operations to prevent forced reflows
+            requestAnimationFrame(() => {
+              document.querySelectorAll('.services-dropdown, .about-dropdown, .resources-dropdown').forEach(dropdown => {
+                if (dropdown !== menu) {
+                  Object.assign(dropdown.style, {
+                    display: 'none'
+                  });
+                  dropdown.classList.remove('show');
+                }
+              });
+              showMenu();
+            });
+        }
+      };
+
+      trigger.addEventListener('click', toggleMenu);
+
+      // Close on outside click
+      document.addEventListener('click', (e) => {
+        if (!trigger.contains(e.target) && !menu.contains(e.target)) {
+          hideMenu();
+        }
+      });
+
+      // Close on escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) {
+          hideMenu();
+        }
+      });
+    };
+
+    // Setup all dropdowns
+    setupDropdown('services-trigger', 'services-menu');
+    setupDropdown('about-trigger', 'about-menu');
+    setupDropdown('resources-trigger', 'resources-menu');
+
+
+    // Handle window resize with debouncing to prevent excessive reflows
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        if (window.innerWidth >= 1024) {
+          closeMobileMenu();
+          // Close all dropdowns on desktop resize
+          requestAnimationFrame(() => {
+            document.querySelectorAll('#services-menu, #about-menu, #resources-menu').forEach(menu => {
+              Object.assign(menu.style, {
+                display: 'none'
+              });
+              menu.classList.remove('show');
+            });
+          });
+        }
+      }, 16); // ~60fps debounce
+    });
+
+    // Mobile accordion behavior (only open one at a time)
+    const accordionButtons = Array.from(document.querySelectorAll('[data-mobile-accordion]'));
+    const panels = (name) => document.querySelector(`[data-mobile-panel="${name}"]`);
+
+    accordionButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.getAttribute('data-mobile-accordion');
+        const panel = name ? panels(name) : null;
+        if (!panel) return;
+
+        // Close others - batch all operations to prevent forced reflows
+        requestAnimationFrame(() => {
+          accordionButtons.forEach((other) => {
+            const otherName = other.getAttribute('data-mobile-accordion');
+            const otherPanel = otherName ? panels(otherName) : null;
+            if (other !== btn && otherPanel) {
+              other.setAttribute('aria-expanded', 'false');
+              Object.assign(otherPanel.style, {
+                display: 'none'
+              });
+            }
+          });
+
+          // Toggle current
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          Object.assign(panel.style, {
+            display: isOpen ? 'none' : 'block'
+          });
+        });
+      });
+    });
+
+
+  });
+</script>
+
+<style>
+  .services-dropdown,
+  .about-dropdown,
+  .resources-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    z-index: 50;
+    display: none;
+    /* Optimize for minimal forced reflows */
+    contain: layout style;
+    will-change: transform, opacity;
+    transform: translateZ(0); /* Force hardware acceleration */
+  }
+
+  .services-dropdown {
+    min-width: 320px;
+  }
+
+  .about-dropdown,
+  .resources-dropdown {
+    min-width: 192px;
+  }
+
+  .services-dropdown.show,
+  .about-dropdown.show,
+  .resources-dropdown.show {
+    display: block !important;
+  }
+
+
+  /* Mobile drawer optimization */
+  #mobile-drawer {
+    contain: layout style;
+    will-change: transform;
+    transform: translateZ(0); /* Force hardware acceleration */
+  }
+
+  /* Mobile accordion panels optimization */
+  [data-mobile-panel] {
+    contain: layout;
+    will-change: transform, opacity;
+  }
+
+  @media (max-width: 1023px) {
+    .services-dropdown,
+    .about-dropdown,
+    .resources-dropdown {
+      display: none !important;
+    }
+  }
+
+  /* Force white backgrounds for all header elements */
+  .services-dropdown a:hover,
+  .about-dropdown a:hover,
+  .resources-dropdown a:hover,
+  #services-menu a:hover,
+  #about-menu a:hover,
+  #resources-menu a:hover {
+    background-color: #ffffff !important;
+  }
+
+  .services-dropdown a,
+  .about-dropdown a,
+  .resources-dropdown a,
+  #services-menu a,
+  #about-menu a,
+  #resources-menu a {
+    background-color: #ffffff !important;
+  }
+
+  /* Override any blue colors in header */
+  header * {
+    color: inherit !important;
+  }
+
+  header a:hover {
+    background-color: #ffffff !important;
+    color: var(--color-accent) !important;
+  }
+
+  /* Force specific colors to override any blue */
+  .services-dropdown,
+  .about-dropdown,
+  .resources-dropdown {
+    background-color: #ffffff !important;
+  }
+
+  .services-dropdown *,
+  .about-dropdown *,
+  .resources-dropdown * {
+    background-color: #ffffff !important;
+  }
+</style>

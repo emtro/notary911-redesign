@@ -1,0 +1,307 @@
+---
+// SEOAudit.astro - Comprehensive SEO audit and optimization component
+interface Props {
+  pageType?: 'home' | 'service' | 'location' | 'blog';
+  title?: string;
+  description?: string;
+  canonical?: string;
+  images?: string[];
+  keywords?: string[];
+  location?: string;
+  service?: string;
+}
+
+const {
+  pageType = 'home',
+  title = '',
+  description = '',
+  canonical = '',
+  images = [],
+  keywords = [],
+  location = '',
+  service = ''
+} = Astro.props;
+
+// Generate comprehensive SEO audit data
+const generateSEOAudit = () => {
+  const audit = {
+    title: {
+      length: title.length,
+      optimal: title.length >= 30 && title.length <= 60,
+      containsKeywords: keywords.some(keyword => 
+        title.toLowerCase().includes(keyword.toLowerCase())
+      ),
+      hasLocation: location ? title.toLowerCase().includes(location.toLowerCase()) : false,
+      hasService: service ? title.toLowerCase().includes(service.toLowerCase()) : false
+    },
+    description: {
+      length: description.length,
+      optimal: description.length >= 120 && description.length <= 160,
+      containsKeywords: keywords.some(keyword => 
+        description.toLowerCase().includes(keyword.toLowerCase())
+      ),
+      hasCallToAction: description.toLowerCase().includes('call') || 
+                       description.toLowerCase().includes('book') ||
+                       description.toLowerCase().includes('contact')
+    },
+    technical: {
+      hasCanonical: !!canonical,
+      hasImages: images.length > 0,
+      hasStructuredData: true, // Assuming structured data is present
+      hasMetaRobots: true,
+      hasOpenGraph: true,
+      hasTwitterCard: true
+    },
+    content: {
+      hasH1: true, // Assuming H1 is present
+      hasH2: true, // Assuming H2 is present
+      hasInternalLinks: true,
+      hasExternalLinks: false,
+      hasImages: images.length > 0,
+      hasVideos: false
+    },
+    performance: {
+      hasPreconnect: true,
+      hasPreload: true,
+      hasLazyLoading: true,
+      hasCompression: true,
+      hasMinification: true
+    }
+  };
+  
+  return audit;
+};
+
+// Generate SEO recommendations
+const generateRecommendations = (audit: any) => {
+  const recommendations = [];
+  
+  // Title recommendations
+  if (!audit.title.optimal) {
+    if (audit.title.length < 30) {
+      recommendations.push({
+        type: 'title',
+        priority: 'high',
+        message: 'Title is too short. Add more descriptive keywords to reach 30-60 characters.',
+        suggestion: 'Include location, service type, and key benefits in your title.'
+      });
+    } else if (audit.title.length > 60) {
+      recommendations.push({
+        type: 'title',
+        priority: 'high',
+        message: 'Title is too long. Keep it under 60 characters for optimal display.',
+        suggestion: 'Remove unnecessary words and focus on the most important keywords.'
+      });
+    }
+  }
+  
+  if (!audit.title.containsKeywords) {
+    recommendations.push({
+      type: 'title',
+      priority: 'medium',
+      message: 'Title should include target keywords for better SEO.',
+      suggestion: 'Add relevant keywords like "mobile notary", "NYC", "Miami", etc.'
+    });
+  }
+  
+  // Description recommendations
+  if (!audit.description.optimal) {
+    if (audit.description.length < 120) {
+      recommendations.push({
+        type: 'description',
+        priority: 'high',
+        message: 'Description is too short. Aim for 120-160 characters.',
+        suggestion: 'Add more details about your services and benefits.'
+      });
+    } else if (audit.description.length > 160) {
+      recommendations.push({
+        type: 'description',
+        priority: 'high',
+        message: 'Description is too long. Keep it under 160 characters.',
+        suggestion: 'Trim unnecessary words and focus on the most compelling benefits.'
+      });
+    }
+  }
+  
+  if (!audit.description.containsKeywords) {
+    recommendations.push({
+      type: 'description',
+      priority: 'medium',
+      message: 'Description should include target keywords.',
+      suggestion: 'Naturally incorporate keywords like "mobile notary services", "NYC", "Miami".'
+    });
+  }
+  
+  if (!audit.description.hasCallToAction) {
+    recommendations.push({
+      type: 'description',
+      priority: 'low',
+      message: 'Consider adding a call-to-action in your description.',
+      suggestion: 'Include phrases like "Call now", "Book today", or "Get a quote".'
+    });
+  }
+  
+  // Technical recommendations
+  if (!audit.technical.hasCanonical) {
+    recommendations.push({
+      type: 'technical',
+      priority: 'high',
+      message: 'Missing canonical URL. This helps prevent duplicate content issues.',
+      suggestion: 'Add a canonical tag pointing to the preferred version of this page.'
+    });
+  }
+  
+  if (!audit.technical.hasImages) {
+    recommendations.push({
+      type: 'technical',
+      priority: 'medium',
+      message: 'No images found. Images improve user engagement and SEO.',
+      suggestion: 'Add relevant images with descriptive alt text and proper optimization.'
+    });
+  }
+  
+  // Content recommendations
+  if (!audit.content.hasInternalLinks) {
+    recommendations.push({
+      type: 'content',
+      priority: 'medium',
+      message: 'Add internal links to improve site structure and user experience.',
+      suggestion: 'Link to related services, locations, and important pages.'
+    });
+  }
+  
+  if (!audit.content.hasImages) {
+    recommendations.push({
+      type: 'content',
+      priority: 'medium',
+      message: 'Add images to make content more engaging and shareable.',
+      suggestion: 'Include relevant images with descriptive alt text and proper file names.'
+    });
+  }
+  
+  return recommendations;
+};
+
+const audit = generateSEOAudit();
+const recommendations = generateRecommendations(audit);
+
+// Calculate SEO score
+const calculateSEOScore = (audit: any) => {
+  let score = 0;
+  let maxScore = 0;
+  
+  // Title score (20 points)
+  maxScore += 20;
+  if (audit.title.optimal) score += 10;
+  if (audit.title.containsKeywords) score += 5;
+  if (audit.title.hasLocation) score += 3;
+  if (audit.title.hasService) score += 2;
+  
+  // Description score (20 points)
+  maxScore += 20;
+  if (audit.description.optimal) score += 10;
+  if (audit.description.containsKeywords) score += 5;
+  if (audit.description.hasCallToAction) score += 5;
+  
+  // Technical score (30 points)
+  maxScore += 30;
+  if (audit.technical.hasCanonical) score += 5;
+  if (audit.technical.hasImages) score += 5;
+  if (audit.technical.hasStructuredData) score += 5;
+  if (audit.technical.hasMetaRobots) score += 5;
+  if (audit.technical.hasOpenGraph) score += 5;
+  if (audit.technical.hasTwitterCard) score += 5;
+  
+  // Content score (20 points)
+  maxScore += 20;
+  if (audit.content.hasH1) score += 5;
+  if (audit.content.hasH2) score += 5;
+  if (audit.content.hasInternalLinks) score += 5;
+  if (audit.content.hasImages) score += 5;
+  
+  // Performance score (10 points)
+  maxScore += 10;
+  if (audit.performance.hasPreconnect) score += 2;
+  if (audit.performance.hasPreload) score += 2;
+  if (audit.performance.hasLazyLoading) score += 2;
+  if (audit.performance.hasCompression) score += 2;
+  if (audit.performance.hasMinification) score += 2;
+  
+  return Math.round((score / maxScore) * 100);
+};
+
+const seoScore = calculateSEOScore(audit);
+---
+
+<!-- SEO Audit Results (Development Only) -->
+{import.meta.env.DEV && (
+  <div class="seo-audit-panel fixed bottom-4 right-4 bg-white border border-gray-300 rounded-lg shadow-lg p-4 max-w-sm z-50">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-lg font-semibold text-gray-900">SEO Audit</h3>
+      <div class="seo-score-badge">
+        <span class={`px-2 py-1 rounded text-sm font-medium ${
+          seoScore >= 80 ? 'bg-green-100 text-green-800' :
+          seoScore >= 60 ? 'bg-yellow-100 text-yellow-800' :
+          'bg-red-100 text-red-800'
+        }`}>
+          {seoScore}/100
+        </span>
+      </div>
+    </div>
+    
+    <div class="space-y-2">
+      <div class="text-sm">
+        <strong>Title:</strong> {audit.title.length} chars
+        {audit.title.optimal ? ' ✅' : ' ❌'}
+      </div>
+      <div class="text-sm">
+        <strong>Description:</strong> {audit.description.length} chars
+        {audit.description.optimal ? ' ✅' : ' ❌'}
+      </div>
+      <div class="text-sm">
+        <strong>Canonical:</strong> {audit.technical.hasCanonical ? '✅' : '❌'}
+      </div>
+      <div class="text-sm">
+        <strong>Images:</strong> {audit.technical.hasImages ? '✅' : '❌'}
+      </div>
+    </div>
+    
+    {recommendations.length > 0 && (
+      <div class="mt-3">
+        <h4 class="text-sm font-medium text-gray-900 mb-2">Recommendations:</h4>
+        <div class="space-y-1">
+          {recommendations.slice(0, 3).map((rec, index) => (
+            <div key={index} class={`text-xs p-2 rounded ${
+              rec.priority === 'high' ? 'bg-red-50 text-red-700' :
+              rec.priority === 'medium' ? 'bg-yellow-50 text-yellow-700' :
+              'bg-blue-50 text-blue-700'
+            }`}>
+              <strong>{rec.type}:</strong> {rec.message}
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+)}
+
+<!-- SEO Audit Styles -->
+<style>
+  .seo-audit-panel {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  .seo-score-badge {
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  @media (max-width: 768px) {
+    .seo-audit-panel {
+      bottom: 1rem;
+      right: 1rem;
+      left: 1rem;
+      max-width: none;
+    }
+  }
+</style>

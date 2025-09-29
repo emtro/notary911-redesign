@@ -1,0 +1,569 @@
+---
+// Layout.astro - Main layout component with comprehensive SEO and performance optimization
+import SEOHead from '../seo/SEOHead.astro';
+import AdvancedSEO from '../seo/AdvancedSEO.astro';
+import PerformanceMonitor from '../performance/PerformanceMonitor.astro';
+import CriticalCSS from '../performance/CriticalCSS.astro';
+import WebVitalsMonitor from '../performance/WebVitalsMonitor.astro';
+import INPOptimizer from '../performance/INPOptimizer.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import siteData from '../../data/siteData.json';
+import { IS_STAGING, canonicalFor } from '../../lib/env';
+import criticalCSS from '../../styles/critical.css?raw';
+import '../../styles/main.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  schema?: object;
+  bodyClass?: string;
+  pageType?: 'home' | 'service' | 'location' | 'blog';
+}
+
+const {
+  title,
+  description,
+  canonical = canonicalFor(Astro.url.pathname),
+  ogImage,
+  ogType = 'website',
+  schema,
+  bodyClass = '',
+  pageType = 'home'
+} = Astro.props;
+
+const weekdayOpeningHours = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(day => ({
+  "@type": "OpeningHoursSpecification",
+  "dayOfWeek": day,
+  "opens": "09:00",
+  "closes": "21:30"
+}));
+
+const weekendOpeningHours = ['Saturday', 'Sunday'].map(day => ({
+  "@type": "OpeningHoursSpecification",
+  "dayOfWeek": day,
+  "opens": "10:00",
+  "closes": "21:00"
+}));
+
+const openingHours = [...weekdayOpeningHours, ...weekendOpeningHours];
+
+// Generate comprehensive organization schema
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Notary",
+  "@id": "https://notary911.com/#organization",
+  "name": siteData.business.name,
+  "alternateName": "Notary 911",
+  "description": siteData.business.description,
+  "url": siteData.business.website,
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://notary911.com/images/logo.png",
+    "width": 300,
+    "height": 100
+  },
+  "image": "https://notary911.com/images/logo.png",
+  "telephone": siteData.business.phone,
+  "email": siteData.business.email,
+  "foundingDate": siteData.business.founded,
+  "numberOfEmployees": siteData.business.employees,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": siteData.business.locations.nyc.address.streetAddress,
+    "addressLocality": siteData.business.locations.nyc.address.addressLocality,
+    "addressRegion": siteData.business.locations.nyc.address.addressRegion,
+    "postalCode": siteData.business.locations.nyc.address.postalCode,
+    "addressCountry": siteData.business.locations.nyc.address.addressCountry
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": siteData.business.locations.nyc.coordinates.latitude,
+    "longitude": siteData.business.locations.nyc.coordinates.longitude
+  },
+  "openingHoursSpecification": openingHours,
+  "areaServed": siteData.business.serviceAreas.map(function(area) {
+    return {
+      "@type": "City",
+      "name": area
+    };
+  }),
+  "serviceType": "Notary Services",
+  "priceRange": "$245-$265",
+  "paymentAccepted": ["Cash", "Credit Card", "Check", "PayPal", "Venmo"],
+  "currenciesAccepted": "USD",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Notary Services",
+    "itemListElement": siteData.services.map(function(service) {
+      return {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": service.name,
+          "description": service.description
+        }
+      };
+    })
+  },
+  "sameAs": Object.values(siteData.business.socialMedia),
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://notary911.com/book-appointment",
+      "actionPlatform": [
+        "http://schema.org/DesktopWebPlatform",
+        "http://schema.org/MobileWebPlatform"
+      ]
+    },
+    "result": {
+      "@type": "Reservation",
+      "name": "Notary Service Appointment"
+    }
+  }
+};
+
+// Combine page schema with organization schema
+const combinedSchema = schema 
+  ? [organizationSchema, ...(Array.isArray(schema) ? schema : [schema])]
+  : organizationSchema;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <!-- Critical preconnects - highest priority for performance -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <SEOHead 
+      title={title}
+      description={description}
+      canonical={canonical}
+      ogImage={ogImage}
+      ogType={ogType}
+      schema={combinedSchema}
+    />
+    
+    <!-- Advanced SEO for 2025 -->
+    <AdvancedSEO 
+      canonicalUrl={canonical}
+      structuredData={[combinedSchema]}
+    />
+    
+    <!-- Resource hints for performance optimization -->
+    <!-- Preconnect to external services used on specific pages -->
+    {Astro.url.pathname === '/book-appointment' && (
+      <link rel="preconnect" href="https://notary911.youcanbook.me" crossorigin>
+    )}
+    {(Astro.url.pathname === '/contact' || Astro.url.pathname === '/quote') && (
+      <link rel="preconnect" href="https://api.emailjs.com" crossorigin>
+    )}
+    {IS_STAGING && (
+      <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    )}
+    
+    <!-- DNS prefetch for non-critical external resources -->
+    <link rel="dns-prefetch" href="https://www.google-analytics.com">
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    {IS_STAGING && (
+      <link rel="dns-prefetch" href="https://unpkg.com">
+    )}
+    <link rel="dns-prefetch" href="https://notary911.youcanbook.me">
+    <link rel="dns-prefetch" href="https://api.emailjs.com">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/images/logo.svg" as="image" type="image/svg+xml">
+    <link rel="preload" href="/images/logo-white.svg" as="image" type="image/svg+xml">
+    
+    <!-- Preload critical fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+    
+    <!-- Critical CSS for immediate rendering -->
+    <CriticalCSS page={pageType} />
+
+    <!-- Non-critical CSS loaded asynchronously -->
+    <link rel="preload" href="/styles/non-critical.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/styles/non-critical.css"></noscript>
+    
+    <!-- CSS is processed and inlined by Astro's build system -->
+    
+    <!-- Navigation script is loaded inline for better performance -->
+    
+    <!-- Web Vitals Monitoring -->
+    {IS_STAGING && <WebVitalsMonitor />}
+    
+    <!-- Optimize image loading -->
+    <style>
+      /* Lazy loading optimization */
+      img[loading="lazy"] {
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+      }
+      
+      img[loading="lazy"].loaded {
+        opacity: 1;
+      }
+      
+      /* Prevent layout shift during lazy loading */
+      .lazy-theme-image {
+        background-color: transparent;
+        min-height: 32px; /* Reserve space for header logo */
+      }
+    </style>
+    
+    
+    <!-- Using system fonts for performance (no external font loading) -->
+    
+    <!-- Alpine.js removed for better performance -->
+    
+    <!-- Avoid preloading hashed build CSS filenames to prevent cache-breaks -->
+    <!-- Performance Optimization -->
+    <style>
+      /* Critical CSS for above-the-fold content */
+      .hero-gradient {
+        background: linear-gradient(135deg, rgba(30, 58, 95, 0.05) 0%, rgba(255, 255, 255, 1) 100%);
+      }
+      
+      /* Prevent layout shift */
+      .aspect-ratio-16-9 {
+        aspect-ratio: 16 / 9;
+      }
+      
+      .aspect-ratio-1-1 {
+        aspect-ratio: 1 / 1;
+      }
+      
+      /* Layout shift prevention */
+      .prevent-layout-shift {
+        will-change: auto;
+      }
+      
+      /* Reserve space for dynamic content */
+      .reserve-space {
+        min-height: 1px;
+      }
+      
+      /* San Francisco fonts are system fonts, no need to load externally */
+      * {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      /* Prevent layout shift during font loading */
+      @font-face {
+        font-family: 'SF Pro Text';
+        font-display: swap;
+      }
+      
+      @font-face {
+        font-family: 'SF Pro Display';
+        font-display: swap;
+      }
+      
+      /* Critical layout shift prevention */
+      #main-content {
+        will-change: auto;
+      }
+
+      /* Mobile spacing tuning for Mobile Notary pages */
+      @media (max-width: 640px) {
+        body.page-mobile-notary section.py-16 { padding-top: 2rem; padding-bottom: 2rem; }
+        body.page-mobile-notary section.py-12 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        body.page-mobile-notary section.py-20 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+      }
+      
+      /* Prevent layout shift during content loading */
+      .content-loading {
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+      }
+      
+      .content-loaded {
+        opacity: 1;
+      }
+      
+      /* Reserve space for content sections */
+      section {
+        min-height: 1px;
+      }
+      
+      /* Grid containment */
+      .grid {
+      }
+      
+      /* Layout containment without artificial height */
+      #main-content {
+        position: relative;
+      }
+      
+      /* Popover optimization to prevent forced reflows */
+      .popover-menu {
+        contain: layout style;
+        will-change: transform, opacity;
+        transform: translateZ(0); /* Force hardware acceleration */
+      }
+      
+      /* Prevent layout shifts during animations */
+      .popover-trigger {
+        contain: layout;
+      }
+      
+      /* Optimize mobile menu to prevent reflows */
+      .mobile-menu {
+        contain: layout style;
+        will-change: transform;
+      }
+      
+      /* Optimize dropdown menus */
+      .mobile-dropdown-menu {
+        contain: layout;
+        will-change: transform, opacity;
+      }
+      
+      /* Skeleton loading */
+      .skeleton-section {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+        min-height: 400px;
+        border-radius: 8px;
+        margin: 1rem 0;
+      }
+      
+      @keyframes loading {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+      
+      /* Hide skeleton when content loads */
+      .content-loaded .skeleton-section {
+        display: none !important;
+      }
+    </style>
+    
+    <!-- Critical CSS Inlined for Performance -->
+    <style set:html={criticalCSS}></style>
+    
+    <!-- CSS is already inlined by Astro's build process for optimal performance -->
+    <!-- The critical CSS is inlined above, and non-critical styles are loaded via Vite's CSS processing -->
+
+  </head>
+  
+  <body class={`font-sf-text text-neutral-900 antialiased ${bodyClass}`}>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary text-white px-4 py-2 rounded-md z-50">
+      Skip to main content
+    </a>
+    
+    <!-- Header with sticky navigation -->
+    <Header />
+    
+    
+    <!-- Main content area -->
+    <main id="main-content" class="min-h-screen prevent-layout-shift main-content-container content-loading">
+      <slot />
+      
+    </main>
+    
+    <!-- Footer -->
+    <Footer />
+    
+    <!-- Critical layout shift prevention - inline for immediate execution -->
+    <script>
+      // Critical: Immediate layout shift prevention
+      document.addEventListener('DOMContentLoaded', function() {
+        const mainContent = document.getElementById('main-content');
+        if (mainContent) {
+          mainContent.classList.add('main-content-optimized');
+          setTimeout(function() {
+            mainContent.classList.remove('content-loading');
+            mainContent.classList.add('content-loaded');
+          }, 100);
+        }
+      });
+    </script>
+    
+    
+    <!-- Critical layout shift prevention - optimized for minimal TBT -->
+    <script>
+      // Critical: Immediate layout shift prevention with minimal main-thread work
+      document.addEventListener('DOMContentLoaded', function() {
+        // Use requestIdleCallback to minimize main-thread blocking
+        if (window.requestIdleCallback) {
+          requestIdleCallback(function() {
+            // Batch DOM operations efficiently using requestAnimationFrame
+            requestAnimationFrame(function() {
+              const sections = document.querySelectorAll('section');
+              const grids = document.querySelectorAll('.grid');
+              
+              // Apply changes in single batch to minimize reflows
+              let i = sections.length;
+              while (i--) sections[i].classList.add('content-section');
+              
+              i = grids.length;
+              while (i--) grids[i].classList.add('grid-optimized');
+              
+              // Handle skeletons asynchronously
+              const skeletons = document.querySelectorAll('.skeleton-section');
+              if (skeletons.length) {
+                requestAnimationFrame(function() {
+                  i = skeletons.length;
+                  while (i--) skeletons[i].classList.add('skeleton-hidden');
+                });
+              }
+            });
+          });
+        } else {
+          // Fallback with minimal blocking using requestAnimationFrame
+          requestAnimationFrame(function() {
+            const sections = document.querySelectorAll('section');
+            const grids = document.querySelectorAll('.grid');
+            
+            let i = sections.length;
+            while (i--) sections[i].classList.add('content-section');
+            
+            i = grids.length;
+            while (i--) grids[i].classList.add('grid-optimized');
+          });
+        }
+      });
+    </script>
+    
+    <!-- Non-critical JavaScript - loaded asynchronously to avoid blocking critical path -->
+    <script>
+      // Load non-critical JavaScript after page load
+      window.addEventListener('load', function() {
+        // Defer non-critical operations to avoid blocking critical path
+        if (window.requestIdleCallback) {
+          requestIdleCallback(function() {
+            // Minimal non-critical operations only
+          });
+        } else {
+          setTimeout(function() {
+            // Minimal fallback operations
+          }, 1000);
+        }
+      });
+    </script>
+    
+    <!-- Google Analytics 4 - Loaded asynchronously to avoid blocking critical path -->
+    <script>
+      // Load GA4 after page load to avoid blocking critical path
+      window.addEventListener('load', function() {
+        // Use requestIdleCallback to minimize main-thread blocking
+        if (window.requestIdleCallback) {
+          requestIdleCallback(function() {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X5TBSLYR1J';
+            document.head.appendChild(script);
+            
+            script.onload = function() {
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-X5TBSLYR1J', {send_page_view: false});
+              
+              // Define trackEvent function for custom event tracking
+              window.trackEvent = function(eventName, parameters = {}) {
+                gtag('event', eventName, parameters);
+              };
+              
+              // Track conversions on thank-you page
+              if (window.location.pathname === '/thank-you/') {
+                gtag('event', 'conversion', {
+                  'send_to': 'G-X5TBSLYR1J',
+                  'event_category': 'Lead Generation',
+                  'event_label': 'Form Submission',
+                  'value': 1,
+                  'currency': 'USD'
+                });
+                
+                // Also track as a custom event for better analytics
+                gtag('event', 'lead_generated', {
+                  'event_category': 'Conversion',
+                  'event_label': 'Thank You Page',
+                  'value': 1
+                });
+              }
+            };
+          });
+        } else {
+          setTimeout(function() {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X5TBSLYR1J';
+            document.head.appendChild(script);
+            
+            script.onload = function() {
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-X5TBSLYR1J', {send_page_view: false});
+              
+              // Define trackEvent function for custom event tracking
+              window.trackEvent = function(eventName, parameters = {}) {
+                gtag('event', eventName, parameters);
+              };
+              
+              // Track conversions on thank-you page
+              if (window.location.pathname === '/thank-you/') {
+                gtag('event', 'conversion', {
+                  'send_to': 'G-X5TBSLYR1J',
+                  'event_category': 'Lead Generation',
+                  'event_label': 'Form Submission',
+                  'value': 1,
+                  'currency': 'USD'
+                });
+                
+                // Also track as a custom event for better analytics
+                gtag('event', 'lead_generated', {
+                  'event_category': 'Conversion',
+                  'event_label': 'Thank You Page',
+                  'value': 1
+                });
+              }
+            };
+          }, 1000);
+        }
+      });
+    </script>
+    
+    <!-- Schema.org structured data for website -->
+    <script is:inline type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Notary911",
+      "url": "https://notary911.com",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://notary911.com/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Navigation Enhancement - Using built-in Header.astro script instead of external file -->
+    <!-- Removed external navigation.js loading to prevent conflicts with native popover API -->
+    
+    <!-- Performance Monitoring for 2025 -->
+    <PerformanceMonitor />
+    
+    <!-- INP Optimization -->
+    <INPOptimizer />
+  </body>
+</html>

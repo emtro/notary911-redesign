@@ -1,0 +1,106 @@
+---
+// ServiceCard.astro - Reusable service card component with comprehensive schema markup
+import siteData from '../../data/siteData.json';
+
+interface Service {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  url: string;
+  features: string[];
+  price?: string | number;
+}
+
+interface Props {
+  service: Service;
+  featured?: boolean;
+  showFeatures?: boolean;
+  ctaText?: string;
+  compact?: boolean;
+}
+
+const { 
+  service, 
+  featured = false,
+  showFeatures = true,
+  ctaText = "Learn More",
+  compact = false
+} = Astro.props;
+
+const renderedCtaText = /learn\s*more/i.test(ctaText) ? `View ${service.name}` : ctaText;
+// Generate Service schema markup
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": service.name,
+  "description": service.description,
+  "serviceType": service.name,
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://notary911.com/#organization",
+    "name": "Notary911"
+  },
+  "url": `https://notary911.com${service.url}`,
+  "areaServed": siteData.business.serviceAreas.map(area => ({
+    "@type": "City",
+    "name": area
+  })),
+  "category": "Notary Services",
+  ...(service.price ? {
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "USD",
+      "price": typeof service.price === 'number' ? service.price.toFixed(2) : String(service.price).replace(/[^0-9.]/g, ''),
+      "url": `https://notary911.com${service.url}`
+    }
+  } : {}),
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": `https://notary911.com${service.url}`,
+    "serviceName": service.name
+  }
+};
+---
+
+<article class={`relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 ${featured ? 'border-primary/40 shadow-lg ring-1 ring-primary/20' : 'border-neutral-200 hover:-translate-y-1 hover:border-primary/25 hover:shadow-md'} ${compact ? 'sm:rounded-xl' : ''}`}>
+  <!-- Schema Markup -->
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+
+  <div class={`flex items-start gap-4 ${compact ? 'p-4 sm:p-5 pb-0' : 'p-6 pb-0'}`}>
+    <div class="flex-1">
+      <h3 class={`${compact ? 'text-xl sm:text-2xl' : 'text-2xl'} font-semibold text-neutral-900 leading-tight text-center`}>{service.name}</h3>
+    </div>
+  </div>
+
+  <div class={`flex flex-1 flex-col ${compact ? 'gap-4 p-4 sm:p-5 pt-4' : 'gap-6 p-6 pt-5'}`}>
+    <p class={`text-neutral-600 ${compact ? 'text-sm leading-relaxed' : 'text-base leading-relaxed'}`}>
+      {service.description}
+    </p>
+
+    {showFeatures && service.features && service.features.length > 0 && (
+      <div class={`rounded-xl border border-neutral-100 bg-neutral-50/80 ${compact ? 'p-3 sm:p-4' : 'p-4'}`}>
+        <ul class={`space-y-2 ${compact ? 'text-sm' : 'text-base'}`} role="list">
+          {service.features.slice(0, compact ? 3 : 4).map(feature => (
+            <li class="flex items-start gap-3 text-neutral-700">
+              <svg class={`${compact ? 'mt-0.5 h-4 w-4' : 'mt-1 h-5 w-5'} text-success flex-shrink-0`} fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+              </svg>
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <div class={`${compact ? 'gap-3' : 'gap-4'} mt-auto flex` }>
+      <a 
+        href={service.url}
+        class={`inline-flex w-full items-center justify-center rounded-lg bg-accent font-semibold text-white transition-colors ${compact ? 'px-4 py-2 text-sm' : 'px-5 py-3'}`}
+        aria-label={`View details about ${service.name}`}
+      >
+        {renderedCtaText}
+      </a>
+    </div>
+  </div>
+</article>

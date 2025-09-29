@@ -1,0 +1,62 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  sizes?: string; // e.g., "(max-width: 768px) 100vw, 800px"
+  class?: string;
+  priority?: boolean; // if true, eager load
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  sizes = '(max-width: 768px) 100vw, 800px',
+  class: className = '',
+  priority = false
+} = Astro.props as Props;
+
+// Generate a basic srcset set for AVIF and WebP with fallback
+const widths = [400, 640, 800, 1024, 1280];
+
+const buildUrl = (base: string, w: number, fmt?: string) => {
+  // If using a CDN in future, adapt here; for now assume processed static files
+  // Append width and format hints as query for future handlers; browsers will ignore if not supported
+  const url = new URL(base, 'https://notary911.com');
+  url.searchParams.set('w', String(w));
+  if (fmt) url.searchParams.set('fmt', fmt);
+  return url.pathname + url.search;
+};
+
+const avifSrcSet = widths.map(w => `${buildUrl(src, w, 'avif')} ${w}w`).join(', ');
+const webpSrcSet = widths.map(w => `${buildUrl(src, w, 'webp')} ${w}w`).join(', ');
+const defaultSrcSet = widths.map(w => `${buildUrl(src, w)} ${w}w`).join(', ');
+---
+
+<picture>
+  <source type="image/avif" srcset={avifSrcSet} sizes={sizes} />
+  <source type="image/webp" srcset={webpSrcSet} sizes={sizes} />
+  <img
+    src={buildUrl(src, width)}
+    srcset={defaultSrcSet}
+    sizes={sizes}
+    width={width}
+    height={height}
+    alt={alt}
+    class={className}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding="async"
+    onload="this.classList.add('loaded')"
+  />
+</picture>
+
+<style>
+  img { display: block; width: 100%; height: auto; }
+  img.loaded { opacity: 1; transition: opacity .25s ease; }
+  img:not(.loaded) { opacity: 0; }
+</style>
+
+

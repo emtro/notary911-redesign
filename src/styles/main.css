@@ -1,0 +1,1321 @@
+/* Main CSS - Consolidated from global.css, baseline.css, non-critical.css, mobile.css, and contrast-fixes.css */
+
+/* Import Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* UNIFIED COLOR SYSTEM - Single Source of Truth */
+:root {
+  color-scheme: light;
+  
+  /* Base Colors */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  
+  /* Brand Colors */
+  --color-primary: #1e40af;        /* Blue - Primary brand color */
+  --color-primary-light: #3b82f6;  /* Lighter blue */
+  --color-primary-dark: #1e3a8a;   /* Darker blue */
+  --color-secondary: #d4a574;      /* Gold/Beige - Secondary brand color */
+  --color-accent: #cc5c41;         /* Red/Orange - Accent color */
+  --color-accent-red: #e74c3c;     /* Red - Error/Alert color */
+  
+  /* Semantic Colors */
+  --color-success: #10b981;        /* Green */
+  --color-warning: #f59e0b;        /* Yellow */
+  --color-error: #ef4444;          /* Red */
+  --color-info: #3b82f6;           /* Blue */
+  
+  /* Background Colors */
+  --color-bg: var(--color-white);
+  --color-surface: var(--color-gray-50);
+  --color-surface-alt: var(--color-gray-100);
+  --color-surface-hover: var(--color-gray-200);
+  
+  /* Text Colors */
+  --color-text: var(--color-gray-800);
+  --color-text-muted: var(--color-gray-600);
+  --color-text-light: var(--color-gray-500);
+  --color-heading: #25395c;
+  
+  /* Link Colors */
+  --color-link: var(--color-primary);
+  --color-link-hover: var(--color-primary-dark);
+  
+  /* Border Colors */
+  --color-border: var(--color-gray-200);
+  --color-border-strong: var(--color-gray-300);
+  
+  /* Shadow Colors */
+  --color-shadow: rgba(0, 0, 0, 0.1);
+  --color-shadow-light: rgba(0, 0, 0, 0.05);
+  
+  /* RGB Values for Opacity */
+  --color-primary-rgb: 30, 64, 175;
+  --color-secondary-rgb: 212, 165, 116;
+  --color-accent-rgb: 204, 92, 65;
+  --color-white-rgb: 255, 255, 255;
+  --color-black-rgb: 0, 0, 0;
+  
+  /* Legacy Support (will be removed) */
+  --color-inverse: var(--color-white);
+  --color-primary-contrast: var(--color-white);
+  --color-input-bg: var(--color-white);
+  --color-input-border: var(--color-border);
+  --color-input-placeholder: var(--color-text-light);
+  --color-card-contrast: var(--color-white);
+}
+
+
+/* Button styles moved to critical.css and non-critical.css for better performance */
+
+/* Hero section - maintain background tone */
+.hero {
+  background: linear-gradient(135deg, rgba(var(--color-primary-rgb), 0.25) 0%, var(--color-bg) 100%);
+  color: var(--color-text);
+}
+
+.hero h1,
+.hero h2,
+.hero h3 {
+  color: var(--color-heading);
+}
+
+.hero p {
+  color: var(--color-text-muted);
+}
+
+/* Typography optimization for San Francisco fonts */
+h1, h2, h3, h4, h5, h6, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl {
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  color: var(--color-heading);
+}
+
+/* H1 Title Color Override - Ensure all H1 elements use the specific color */
+h1, .h1, h1.text-neutral-900, h1.text-gray-900, h1.text-slate-900, h1.font-display,
+h1 span, h1 .bg-gradient-to-r, h1 .bg-clip-text, h1 .text-transparent {
+  color: #25395c !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: initial !important;
+  text-fill-color: initial !important;
+}
+
+p, span, div, .text-sm, .text-base, .text-lg {
+  font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  color: var(--color-text);
+}
+
+/* Enhance font rendering on all platforms */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: var(--color-link);
+  transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--color-link-hover);
+}
+
+header,
+nav,
+footer {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+section,
+.content-section {
+  background-color: transparent;
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.bg-primary {
+  background-color: var(--color-primary);
+  color: var(--color-inverse);
+}
+
+.text-secondary {
+  color: var(--color-secondary);
+}
+
+.bg-secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-inverse);
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+.bg-accent {
+  background-color: var(--color-accent);
+  color: var(--color-white) !important;
+}
+
+.bg-accent * {
+  color: var(--color-white) !important;
+}
+
+.bg-white,
+.bg-neutral-50,
+.bg-neutral-100,
+.bg-neutral-200,
+.bg-gray-50,
+.bg-gray-100,
+.bg-gray-200 {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text);
+}
+
+.bg-white\/80 {
+  background-color: rgba(var(--color-surface-rgb), 0.8) !important;
+}
+
+.bg-primary\/5 {
+  background-color: rgba(var(--color-primary-rgb), 0.05) !important;
+}
+
+.bg-primary\/10 {
+  background-color: rgba(var(--color-primary-rgb), 0.1) !important;
+}
+
+.bg-primary\/20 {
+  background-color: rgba(var(--color-primary-rgb), 0.2) !important;
+}
+
+.bg-secondary\/10 {
+  background-color: rgba(var(--color-secondary-rgb), 0.1) !important;
+}
+
+.bg-accent\/10 {
+  background-color: rgba(var(--color-accent-rgb), 0.1) !important;
+}
+
+.hover\:bg-primary\/90:hover {
+  background-color: rgba(var(--color-primary-rgb), 0.9) !important;
+}
+
+.border-primary\/20 {
+  border-color: rgba(var(--color-primary-rgb), 0.2) !important;
+}
+
+.border-primary\/30 {
+  border-color: rgba(var(--color-primary-rgb), 0.3) !important;
+}
+
+.border-primary\/40 {
+  border-color: rgba(var(--color-primary-rgb), 0.4) !important;
+}
+
+.border-secondary\/20 {
+  border-color: rgba(var(--color-secondary-rgb), 0.2) !important;
+}
+
+.border-accent\/20 {
+  border-color: rgba(var(--color-accent-rgb), 0.2) !important;
+}
+
+.text-white {
+  color: var(--color-white) !important;
+}
+
+.text-neutral-600,
+.text-neutral-500,
+.text-neutral-400,
+.text-gray-600,
+.text-gray-500,
+.text-gray-400 {
+  color: var(--color-text-muted) !important;
+}
+
+.text-neutral-900,
+.text-neutral-800,
+.text-neutral-700,
+.text-gray-900,
+.text-gray-800,
+.text-gray-700,
+.text-black {
+  color: var(--color-heading) !important;
+}
+
+.from-white {
+  --tw-gradient-from: rgb(var(--color-surface-rgb) / 1) var(--tw-gradient-from-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgb(var(--color-surface-rgb) / 0));
+}
+
+.via-white {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--color-surface-alt-rgb) / 1) var(--tw-gradient-via-position), var(--tw-gradient-to, rgb(var(--color-surface-rgb) / 0));
+}
+
+.to-white {
+  --tw-gradient-to: rgb(var(--color-surface-alt-rgb) / 1) var(--tw-gradient-to-position);
+}
+
+.focus\:bg-white:focus {
+  background-color: var(--color-surface) !important;
+}
+
+.bg-neutral-800,
+.bg-neutral-900,
+.bg-gray-900 {
+  background-color: var(--color-card-contrast) !important;
+}
+
+.text-neutral-900,
+.text-neutral-800,
+.text-neutral-700,
+.text-gray-900,
+.text-gray-800,
+.text-gray-700 {
+  color: var(--color-heading) !important;
+}
+
+.text-neutral-600,
+.text-neutral-500,
+.text-neutral-400,
+.text-gray-600,
+.text-gray-500,
+.text-gray-400,
+.text-muted {
+  color: var(--color-text-muted) !important;
+}
+
+.text-primary-contrast {
+  color: var(--color-primary-contrast) !important;
+}
+
+.border,
+.border-neutral-100,
+.border-neutral-200,
+.border-neutral-300,
+.border-gray-100,
+.border-gray-200,
+.border-gray-300 {
+  border-color: var(--color-border) !important;
+}
+
+.border-primary {
+  border-color: var(--color-primary) !important;
+}
+
+.shadow-sm,
+.shadow,
+.shadow-md,
+.shadow-lg,
+.shadow-xl,
+.shadow-2xl {
+  box-shadow: 0 18px 35px -20px var(--color-shadow);
+}
+
+.card,
+.card-surface,
+.service-card-surface,
+.content-card {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn,
+.cta-button,
+input[type="submit"] {
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast) !important;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-outline,
+.btn-outline-white,
+.btn-outline-primary {
+  background-color: transparent;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.btn-outline:hover,
+.btn-outline-white:hover,
+.btn-outline-primary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.btn:hover,
+.cta-button:hover,
+input[type="submit"]:hover {
+  background-color: var(--color-link-hover);
+  color: var(--color-inverse);
+  transform: translateY(-1px);
+}
+
+.btn:disabled,
+.cta-button:disabled,
+input[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+input,
+select,
+textarea {
+  background-color: var(--color-input-bg);
+  border: 1px solid var(--color-input-border);
+  color: var(--color-text);
+  border-radius: 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-input-placeholder);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25);
+}
+
+table {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+th,
+td {
+  border-color: var(--color-border);
+}
+
+hr {
+  border-color: var(--color-border);
+}
+
+code,
+pre {
+  background-color: var(--color-surface-alt);
+  color: var(--color-secondary);
+}
+
+/* Custom primary colors */
+.text-primary {
+  color: var(--color-primary);
+}
+
+.bg-primary {
+  background-color: var(--color-primary);
+}
+
+.text-secondary {
+  color: var(--color-secondary);
+}
+
+.bg-secondary {
+  background-color: var(--color-secondary);
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+.bg-accent {
+  background-color: var(--color-accent);
+}
+
+/* Layout shift prevention utilities */
+.prevent-layout-shift {
+  will-change: auto;
+}
+
+.reserve-space {
+  min-height: 1px;
+}
+
+/* Main content area optimization */
+#main-content {
+  contain: layout style;
+  will-change: auto;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Content loading states */
+.content-loading {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.content-loaded {
+  opacity: 1;
+}
+
+/* Performance optimizations */
+img {
+  height: auto;
+  max-width: 100%;
+}
+
+/* Prevent layout shift during Alpine.js initialization */
+[x-cloak] {
+  display: none;
+}
+
+/* Optimize for reduced forced reflows */
+* {
+  will-change: auto;
+}
+
+/* Prevent forced reflows on common elements */
+button, input, select, textarea {
+  contain: layout;
+}
+
+/* Optimize transitions to avoid layout calculations */
+.transition-optimized {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  will-change: opacity, transform;
+}
+
+/* Prevent forced reflows on dynamic content */
+.dynamic-content {
+  contain: layout style;
+  will-change: auto;
+}
+
+
+/* Grid optimization classes */
+.grid-optimized {
+  contain: layout;
+}
+
+/* Skeleton loading for content sections */
+.skeleton-section {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Hide skeleton when content loads */
+.content-loaded .skeleton-section {
+  display: none;
+}
+
+/* Enhanced animations */
+@keyframes fadeIn {
+  0% { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes slideUp {
+  0% { 
+    transform: translateY(30px); 
+    opacity: 0; 
+  }
+  100% { 
+    transform: translateY(0); 
+    opacity: 1; 
+  }
+}
+
+@keyframes scaleIn {
+  0% { 
+    transform: scale(0.9); 
+    opacity: 0; 
+  }
+  50% { 
+    transform: scale(1.02); 
+    opacity: 0.8; 
+  }
+  100% { 
+    transform: scale(1); 
+    opacity: 1; 
+  }
+}
+
+/* Animation utility classes */
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.8s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s ease-out;
+}
+
+/* Services section specific enhancements */
+.services-grid > div {
+  transition: all 0.3s ease;
+}
+
+.services-grid > div:hover {
+  transform: translateY(-2px);
+}
+
+/* Enhanced gradient text effect */
+.bg-clip-text {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Backdrop blur support */
+.backdrop-blur-sm {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Enhanced desktop navigation styling - complements critical.css */
+.desktop-nav {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: auto;
+}
+
+.desktop-nav .nav-item {
+  position: relative;
+}
+
+.desktop-nav .nav-item.active {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.desktop-nav .nav-item:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Popover Menu Styles - Dropdown Menus */
+.popover-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-primary, #ffffff);
+  border: 1px solid var(--border-primary, #e2e8f0);
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  padding: 1rem;
+  min-width: 20rem;
+  max-width: 24rem;
+  z-index: 50;
+  margin-top: 0.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+}
+
+.popover-menu[popover]:popover-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Menu Item Container */
+.menu-item-container {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease;
+  margin-bottom: 0.5rem;
+}
+
+.menu-item-container:last-child {
+  margin-bottom: 0;
+}
+
+.menu-item-container:hover {
+  background-color: var(--bg-secondary, #f8fafc);
+}
+
+/* Menu Item Title */
+.menu-item-title {
+  display: block;
+  color: var(--text-primary, #0f172a);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  margin-bottom: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.menu-item-title:hover {
+  color: var(--color-accent);
+}
+
+/* Menu Item Description */
+.menu-item-description {
+  display: block;
+  color: var(--text-secondary, #374151);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+/* Regular Menu Items (for simple dropdowns) */
+.menu-item {
+  display: block;
+  color: var(--text-primary, #0f172a);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+  margin-bottom: 0.25rem;
+}
+
+.menu-item:hover {
+  color: var(--color-accent);
+  background-color: var(--bg-secondary, #f8fafc);
+}
+
+.menu-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Submenu Styles */
+.submenu {
+  margin-top: 0.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--border-primary, #e2e8f0);
+}
+
+.submenu-item {
+  display: block;
+  color: var(--text-secondary, #374151);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+  margin-bottom: 0.25rem;
+}
+
+.submenu-item:hover {
+  color: var(--color-accent);
+  background-color: var(--bg-tertiary, #f1f5f9);
+}
+
+.submenu-item:last-child {
+  margin-bottom: 0;
+}
+
+
+/* Mobile drawer - keep hidden off-canvas until opened */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: block;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.drawer[aria-hidden="false"] {
+  pointer-events: auto;
+}
+
+.drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.drawer[aria-hidden="false"] .drawer__backdrop {
+  opacity: 1;
+}
+
+.drawer__panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(24rem, 88vw);
+  max-width: 24rem;
+  height: 100%;
+  background: var(--bg-primary, #ffffff);
+  color: var(--text-primary, #0f172a);
+  box-shadow: -24px 0 48px rgba(15, 23, 42, 0.16);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+
+.drawer[aria-hidden="false"] .drawer__panel {
+  transform: translateX(0);
+}
+
+.drawer__panel .drawer__section + .drawer__section {
+  border-top: 1px solid rgba(226, 232, 240, 0.75);
+}
+
+/* Mobile drawer navigation styling */
+.drawer__panel .mobile-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 1.5rem;
+  gap: 0.5rem;
+}
+
+.drawer__panel .mobile-nav .nav-item {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin: 0;
+  text-align: left;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.drawer__panel .mobile-nav .nav-item:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  transform: none;
+}
+
+.drawer__panel .mobile-nav .nav-item.active {
+  background: var(--color-accent);
+  color: white;
+}
+
+.drawer__panel .mobile-nav .nav-item:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Mobile drawer button styling */
+.drawer__panel .mobile-nav .btn {
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.75rem 1rem;
+  justify-content: center;
+  display: flex;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer__backdrop,
+  .drawer__panel {
+    transition: none !important;
+  }
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* Ensure mobile menu is hidden on desktop */
+@media (min-width: 768px) {
+  .mobile-menu {
+    display: none !important;
+  }
+}
+
+/* Ensure desktop menu is hidden on mobile */
+@media (max-width: 767px) {
+  .desktop-menu {
+    display: none !important;
+  }
+}
+
+/* Mobile-specific styles */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  
+  h2 {
+    font-size: 1.75rem;
+    line-height: 1.3;
+  }
+  
+  h3 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+  
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .btn {
+    min-height: 44px;
+    padding: 0.75rem 1.5rem;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .hero {
+    padding: 2rem 0;
+    text-align: center;
+  }
+  
+  .hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .hero p {
+    font-size: 1.125rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .service-card {
+    margin-bottom: 1rem;
+  }
+  
+  .testimonial-card {
+    margin-bottom: 1rem;
+  }
+  
+  .footer {
+    padding: 2rem 0;
+    text-align: center;
+  }
+  
+  .footer .grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  /* Reduce animations on mobile for better performance */
+  * {
+    animation-duration: 0.2s;
+    transition-duration: 0.2s;
+  }
+}
+
+/* Very small screens (phones in portrait) */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.75rem;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+  
+  .container {
+    padding: 0 0.75rem;
+  }
+  
+  .btn-group .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .hero p {
+    font-size: 1rem;
+  }
+  
+  .btn-group {
+    flex-direction: column;
+  }
+  
+  .btn-group .btn {
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+  }
+  
+  .btn-group .btn:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Landscape phone adjustments */
+@media (max-width: 768px) and (orientation: landscape) {
+  .hero {
+    padding: 1rem 0;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .hero p {
+    font-size: 1rem;
+  }
+  
+  section {
+    padding: 1rem 0;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print,
+  #theme-toggle,
+  .btn,
+  .cta-button,
+  .navigation,
+  .footer,
+  .social-links,
+  .mobile-menu,
+  .desktop-menu {
+    display: none;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+    color: #000;
+    background: #fff;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: #000;
+    page-break-after: avoid;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+  }
+  
+  h1 { font-size: 18pt; }
+  h2 { font-size: 16pt; }
+  h3 { font-size: 14pt; }
+  h4, h5, h6 { font-size: 12pt; }
+  
+  p {
+    margin-bottom: 0.5em;
+    orphans: 3;
+    widows: 3;
+  }
+  
+  .container {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .grid {
+    display: block;
+  }
+  
+  .grid > * {
+    display: block;
+    margin-bottom: 1em;
+  }
+  
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+  
+  a[href]:after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+    color: #666;
+  }
+  
+  .page-break {
+    page-break-before: always;
+  }
+  
+  .no-page-break {
+    page-break-inside: avoid;
+  }
+  
+  @page {
+    margin: 1in;
+  }
+  
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  th, td {
+    border: 1px solid #000;
+    padding: 0.25em;
+    text-align: left;
+  }
+  
+  th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+  }
+  
+  img {
+    max-width: 100%;
+    height: auto;
+    page-break-inside: avoid;
+  }
+  
+  input, textarea, select {
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+  }
+  
+  
+  .print-only {
+    display: block;
+  }
+  
+  .no-print {
+    display: none;
+  }
+  
+  .contact-info {
+    border-top: 2px solid #000;
+    margin-top: 2em;
+    padding-top: 1em;
+  }
+  
+  .contact-info h3 {
+    margin-bottom: 0.5em;
+  }
+  
+  .contact-info p {
+    margin-bottom: 0.25em;
+  }
+}
+
+/* Enhanced contrast for accessibility compliance */
+
+/* Accent color handled by main .bg-accent rule above */
+
+.text-accent:not(.bg-accent) {
+  color: #dc2626; /* Darker red for better contrast */
+}
+
+/* Ensure white text on accent backgrounds has sufficient contrast */
+.bg-accent .text-white,
+.bg-accent.text-white,
+.bg-accent * {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); /* Subtle shadow for better readability */
+}
+
+
+/* Button focus styles - consolidated */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.25);
+}
+
+/* Improve contrast for form elements */
+input:not(.bg-accent), textarea:not(.bg-accent), select:not(.bg-accent) {
+  color: #0f172a; /* Dark text for better contrast */
+}
+
+input::placeholder, textarea::placeholder {
+  color: #6b7280; /* Sufficient contrast for placeholders */
+}
+
+/* Footer menu contrast improvements */
+footer a,
+footer .text-neutral-300,
+footer .text-neutral-400,
+footer .hover\\:text-secondary {
+  color: #ffffff; /* White text for better contrast on colored background */
+}
+
+footer a:hover,
+footer .hover\\:text-secondary:hover {
+  color: #d4a574; /* Secondary color for hover state */
+}
+
+/* Ensure footer headings are white */
+footer h3,
+footer .text-lg {
+  color: #ffffff;
+}
+
+/* Force all footer text to be white */
+footer,
+footer * {
+  color: var(--color-white) !important;
+}
+
+/* Override specific text color classes in footer */
+footer .text-slate-200,
+footer .text-slate-100,
+footer .text-neutral-200,
+footer .text-neutral-100 {
+  color: var(--color-white) !important;
+}
+
+/* Force header menu items to have white backgrounds */
+header .nav-item,
+header .menu-item,
+header .dropdown,
+header .services-dropdown,
+header .about-dropdown,
+header .resources-dropdown {
+  background-color: #ffffff !important;
+}
+
+header .nav-item:hover,
+header .menu-item:hover {
+  background-color: #ffffff !important;
+  color: var(--color-accent) !important;
+}
+
+/* Override Tailwind classes in header */
+header .hover\:bg-neutral-50:hover,
+header .bg-neutral-50,
+header a:hover:not(.bg-accent) {
+  background-color: #ffffff !important;
+}
+
+/* Override all background classes in header */
+header .bg-neutral-50,
+header .bg-neutral-100,
+header .bg-neutral-200,
+header .bg-gray-50,
+header .bg-gray-100,
+header .bg-gray-200 {
+  background-color: #ffffff !important;
+}
+
+header a.bg-accent {
+  background-color: var(--color-accent) !important;
+  color: #ffffff !important;
+}
+
+header a.bg-accent:hover {
+  background-color: rgba(var(--color-accent-rgb), 0.9) !important;
+  color: #ffffff !important;
+}
+
+/* Accent color handled by main .bg-accent rule above */
+
+/* Override FAQ styling to remove blue colors */
+.faq-toggle:hover {
+  background-color: #ffffff !important;
+}
+
+.faq-toggle:focus {
+  outline: none !important;
+  ring: none !important;
+  box-shadow: none !important;
+}
+
+/* Override any focus ring colors */
+.focus\:ring-slate-500:focus {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Override any slate colors that might be blue */
+.ring-slate-500,
+.ring-slate-600,
+.ring-slate-700 {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.bg-accent * {
+  color: #ffffff;
+}
+
+/* Button contrast fixes - simplified */
+.bg-primary .btn-white,
+.bg-accent .btn-white {
+  background-color: #ffffff;
+  color: var(--color-primary);
+  border: 1px solid #ffffff;
+}
+
+.bg-primary .btn-white:hover,
+.bg-accent .btn-white:hover {
+  background-color: #f8fafc;
+  color: var(--color-primary);
+}
+.text-red-500,
+.text-red-600 {
+  color: var(--color-error) !important;
+}
+
+.bg-red-600 {
+  background-color: var(--color-error) !important;
+  color: var(--color-inverse) !important;
+}
+
+.hover\:bg-red-700:hover {
+  background-color: color-mix(in srgb, var(--color-error) 85%, black) !important;
+}
+
+.text-success,
+.text-green-500 {
+  color: var(--color-success) !important;
+}
+
+.bg-green-500,
+.bg-success {
+  background-color: var(--color-success) !important;
+  color: var(--color-inverse) !important;
+}

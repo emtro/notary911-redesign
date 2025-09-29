@@ -1,0 +1,227 @@
+---
+// 5 Documents You Didn't Know Needed Notarization - Blog Post
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../../components/seo/BreadcrumbSchema.astro';
+
+// Page metadata for SEO
+const pageTitle = "5 Documents You Didn't Know Needed Notarization | Notary911";
+const pageDescription = "Discover 5 surprising documents that require notarization. Learn about unexpected notarization requirements for common documents you might not have known needed certification.";
+const canonicalURL = "https://notary911.com/resources/blog/5-documents-you-didnt-know-needed-notarization";
+const publishDate = "2025-08-25";
+const featuredImage = "https://notary911.com/wp-content/uploads/2025/01/notarizations.webp";
+
+// Breadcrumb data
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Resources", url: "/resources" },
+  { name: "Blog", url: "/resources/blog" },
+  { name: "5 Documents You Didn't Know Needed Notarization", url: "/resources/blog/5-documents-you-didnt-know-needed-notarization" }
+];
+
+// Schema.org markup for the blog post
+const blogPostSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": pageTitle,
+  "description": pageDescription,
+  "image": featuredImage,
+  "author": {
+    "@type": "Organization",
+    "name": "Notary911"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Notary911",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://notary911.com/images/logo.svg"
+    }
+  },
+  "datePublished": publishDate,
+  "dateModified": publishDate,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": canonicalURL
+  }
+};
+---
+
+<Layout 
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonicalURL}
+  ogImage={featuredImage}
+  ogType="article"
+  schema={blogPostSchema}
+>
+  <!-- Hero Section -->
+  <section class="relative py-16 bg-gradient-to-br from-primary/5 via-white to-secondary/5">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <Breadcrumbs items={breadcrumbs} />
+        <BreadcrumbSchema items={breadcrumbs} />
+        
+        <div class="text-center mb-8">
+          <span class="inline-block px-4 py-2 bg-primary/10 text-primary text-sm font-semibold rounded-full mb-4">
+            Notarization Guide
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight font-display">
+            <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              5 Documents You Didn't Know Needed Notarization
+            </span>
+          </h1>
+          <p class="text-xl text-neutral-700 mb-6 leading-relaxed">
+            Discover 5 surprising documents that require notarization. Learn about unexpected notarization requirements for common documents you might not have known needed certification.
+          </p>
+          <div class="flex items-center justify-center text-sm text-neutral-500">
+            <span>{new Date(publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+            <span class="mx-2">•</span>
+            <span>6-10 min read</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Image -->
+  <section class="py-8 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <img 
+          src={featuredImage} 
+          alt="Documents that require notarization that you might not know about"
+          class="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-xl shadow-lg"
+          width="800"
+          height="400"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Content -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <article class="prose prose-lg max-w-none">
+          
+          <h2>Surprising Documents That Require Notarization</h2>
+          <p>When you think of notarization, you probably think of wills, power of attorney documents, and real estate transactions. However, there are many other documents that require notarization that might surprise you. Here are 5 documents you didn't know needed notarization.</p>
+
+          <h2>1. Affidavits of Residence</h2>
+          <p>An affidavit of residence is a sworn statement that confirms where you live. This document is often required for:</p>
+          <ul>
+            <li>School enrollment for children</li>
+            <li>Voter registration</li>
+            <li>Driver's license applications</li>
+            <li>Certain government benefits</li>
+          </ul>
+          <p>These affidavits must be notarized to be legally valid and accepted by government agencies and institutions.</p>
+
+          <h2>2. Self-Proving Wills</h2>
+          <p>While you might know that wills can be notarized, you might not know that a "self-proving will" requires notarization. A self-proving will includes an affidavit that eliminates the need for witnesses to testify in court about the will's validity after the testator's death.</p>
+          <p>This notarized affidavit can save time and money during probate proceedings by avoiding the need to locate and call witnesses to court.</p>
+
+          <h2>3. Medical Records Release Forms</h2>
+          <p>When you need to obtain medical records for legal purposes, insurance claims, or other official matters, the release form often requires notarization. This is especially true for:</p>
+          <ul>
+            <li>Legal proceedings</li>
+            <li>Insurance disability claims</li>
+            <li>Workers' compensation cases</li>
+            <li>Social Security disability applications</li>
+          </ul>
+          <p>The notarization ensures that the person signing the release is who they claim to be and that they understand the implications of releasing their medical information.</p>
+
+          <h2>4. Travel Consent Letters for Minors</h2>
+          <p>When a child travels with someone other than both parents (such as grandparents, aunts, uncles, or family friends), a travel consent letter is often required. This letter must be notarized to be accepted by:</p>
+          <ul>
+            <li>Airlines</li>
+            <li>Customs officials</li>
+            <li>Border patrol agents</li>
+            <li>Hotel staff in some cases</li>
+          </ul>
+          <p>The notarized consent letter provides proof that the parents have given permission for the child to travel with the accompanying adult.</p>
+
+          <h2>5. Sworn Statements for Insurance Claims</h2>
+          <p>When filing insurance claims, especially for property damage or personal injury, you may be required to provide a sworn statement (affidavit) about the incident. These statements must be notarized and are commonly required for:</p>
+          <ul>
+            <li>Auto insurance claims</li>
+            <li>Homeowners insurance claims</li>
+            <li>Disability insurance claims</li>
+            <li>Life insurance claims</li>
+          </ul>
+          <p>The notarization adds legal weight to your statement and helps prevent fraud in insurance claims.</p>
+
+          <h2>Why These Documents Require Notarization</h2>
+          <p>Notarization serves several important purposes for these documents:</p>
+
+          <h3>Identity Verification</h3>
+          <p>The notary verifies the identity of the person signing the document using government-issued photo identification.</p>
+
+          <h3>Voluntary Signing</h3>
+          <p>The notary ensures that the person is signing the document voluntarily and understands what they are signing.</p>
+
+          <h3>Legal Validity</h3>
+          <p>Notarization makes the document legally valid and admissible in court proceedings.</p>
+
+          <h3>Fraud Prevention</h3>
+          <p>The notary's seal and signature help prevent fraud and forgery.</p>
+
+          <h2>How to Get These Documents Notarized</h2>
+          <p>To get any of these documents notarized, follow these steps:</p>
+
+          <h3>1. Prepare the Document</h3>
+          <p>Ensure the document is complete and ready for signing. Do not sign it before meeting with the notary.</p>
+
+          <h3>2. Bring Valid Identification</h3>
+          <p>Bring a government-issued photo ID such as a driver's license or passport.</p>
+
+          <h3>3. Find a Notary</h3>
+          <p>Locate a notary public in your area. Many banks, law offices, and shipping stores offer notary services.</p>
+
+          <h3>4. Sign in Front of the Notary</h3>
+          <p>Sign the document in the presence of the notary, who will then notarize it.</p>
+
+          <h2>Mobile Notary Services</h2>
+          <p>For convenience, especially when dealing with multiple documents or when you can't travel to a notary, consider using mobile notary services. These services come to your location and can notarize documents at:</p>
+          <ul>
+            <li>Your home</li>
+            <li>Your office</li>
+            <li>Hospitals or medical facilities</li>
+            <li>Any other convenient location</li>
+          </ul>
+
+          <h2>Conclusion</h2>
+          <p>These 5 documents represent just a few examples of the many documents that require notarization. Understanding which documents need notarization can save you time and prevent delays in important processes. When in doubt, consult with a notary public or legal professional to determine if your document requires notarization.</p>
+
+          <p>Remember, notarization is not just a formality—it's a legal requirement that ensures the authenticity and validity of important documents. Always use a qualified notary public for any document that requires notarization.</p>
+
+        </article>
+
+        <!-- CTA Section -->
+        <div class="mt-16 bg-gradient-to-r from-primary/5 to-secondary/5 rounded-xl p-8 text-center">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-4">
+            Need Document Notarization?
+          </h3>
+          <p class="text-neutral-700 mb-6">
+            Our mobile notary services can help with any document that requires notarization, including these surprising examples.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a 
+              href="/book-appointment"
+              class="inline-flex items-center px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+            >
+              Book Notary Service
+            </a>
+            <a 
+              href="/contact"
+              class="inline-flex items-center px-8 py-4 border-2 border-primary text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors"
+            >
+              Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

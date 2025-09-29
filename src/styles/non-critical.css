@@ -1,0 +1,48 @@
+/* Non-critical CSS - loaded after above-the-fold content */
+
+/* Secondary button styles - not critical for LCP */
+.btn-white {
+  background-color: var(--color-surface-alt);
+  color: var(--color-heading);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-white:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-heading);
+}
+
+.btn-outline-white {
+  background-color: transparent;
+  border: 1px solid var(--color-heading);
+  color: var(--color-heading);
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-white:hover {
+  background-color: var(--color-heading);
+  color: var(--color-inverse);
+}
+
+/* Button focus styles */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+}
+
+/* Context-specific button overrides */
+.bg-primary .btn-white,
+.bg-accent .btn-white {
+  background-color: var(--color-heading);
+  color: var(--color-inverse);
+  border: 1px solid var(--color-heading);
+}
+
+.bg-primary .btn-white:hover,
+.bg-accent .btn-white:hover {
+  background-color: var(--color-link-hover);
+  color: var(--color-inverse);
+}

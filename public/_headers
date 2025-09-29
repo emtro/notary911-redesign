@@ -1,0 +1,43 @@
+# Security headers for all pages
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  
+# Cache headers for static assets
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+  
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache headers for HTML pages (shorter cache for content updates)
+/*.html
+  Cache-Control: public, max-age=3600, s-maxage=86400
+
+# Cache headers for CSS and JS files
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache headers for JSON files
+/*.json
+  Cache-Control: public, max-age=86400
+
+# Cache headers for XML files (sitemaps, etc.)
+/*.xml
+  Cache-Control: public, max-age=86400
+
+# Cache headers for web manifest
+/site.webmanifest
+  Cache-Control: public, max-age=86400
+
+# Cache headers for external Cloudflare resources (handled via Cloudflare Page Rules)
+# These rules will be applied via Cloudflare dashboard or Page Rules

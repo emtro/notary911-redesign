@@ -1,0 +1,413 @@
+---
+// /services/mobile-notary/index.astro - Mobile notary service overview page
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../../components/seo/BreadcrumbSchema.astro';
+import LocalBusinessSchema from '../../../components/seo/LocalBusinessSchema.astro';
+import ServiceCard from '../../../components/content/ServiceCard.astro';
+import TestimonialCard from '../../../components/content/TestimonialCard.astro';
+import FAQ from '../../../components/interactive/FAQ.astro';
+import siteData from '../../../data/siteData.json';
+
+// Page SEO content
+const title = "Mobile Notary Services NYC & Miami - On-Demand Document Notarization";
+const description = "Professional mobile notary services with extended evening and weekend availability across NYC and Miami. Licensed notaries come to you. Book online or call for immediate service.";
+
+// Breadcrumb navigation
+const breadcrumbs = [
+  { name: "Services", url: "/services/" },
+  { name: "Mobile Notary", url: "/services/mobile-notary/" }
+];
+
+// Mobile notary service data
+const mobileNotaryService = siteData.services.find(s => s.id === 'mobile-notary');
+const locations = mobileNotaryService?.locations ?? [];
+
+// Service-specific FAQs
+const mobileNotaryFAQs = [
+  {
+    question: "How quickly can a mobile notary come to me?",
+    answer: "We typically arrive 90 minutes from your call in <a href='/services/mobile-notary/manhattan/' class='text-primary hover:text-primary/80 font-medium'>Manhattan</a> and <a href='/services/mobile-notary/brooklyn/' class='text-primary hover:text-primary/80 font-medium'>Brooklyn</a>. Emergency same-day service is available during our operating hours."
+  },
+  {
+    question: "What documents can a mobile notary help with?",
+    answer: "Our mobile notaries can handle all types of documents including real estate closings, wills, power of attorney, affidavits, loan documents, business contracts, and personal legal documents. We're experienced with complex multi-page documents."
+  },
+  {
+    question: "Do I need to provide identification?",
+    answer: "Yes, valid government-issued photo ID is required for all notarizations. We accept driver's licenses, passports, state ID cards, and military IDs. The ID must be current and not expired."
+  },
+  {
+    question: "How do I book mobile notary services?",
+    answer: "You can book our mobile notary services by calling us, filling out our online form, or using our booking system. We'll confirm your appointment and provide all necessary details."
+  },
+  {
+    question: "Can you notarize documents in languages other than English?",
+    answer: "Yes, our notaries can notarize documents in various languages. However, signers must be able to communicate with the notary in English or we can arrange for <a href='/services/translation-services/' class='text-primary hover:text-primary/80 font-medium'>certified translation services</a>."
+  }
+];
+
+// Generate Service schema for mobile notary
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Mobile Notary Services",
+  "description": "Professional mobile notary services with extended evening and weekend availability in New York City and Miami",
+  "serviceType": "Notary Services",
+  "url": "https://notary911.com/services/mobile-notary/",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://notary911.com/#organization"
+  },
+  "areaServed": locations.map(location => ({
+    "@type": "City", 
+    "name": location.name
+  })),
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://notary911.com/book-appointment",
+    "serviceName": "Online Booking"
+  },
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock",
+    "priceCurrency": "USD",
+    "url": "https://notary911.com/services/mobile-notary/"
+  },
+  "hoursAvailable": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "21:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday", "Sunday"],
+      "opens": "10:00",
+      "closes": "21:00"
+    }
+  ]
+};
+---
+
+<Layout 
+  title={title}
+  description={description}
+  canonical="https://notary911.com/services/mobile-notary/"
+  schema={serviceSchema}
+  pageType="service"
+  bodyClass="page-mobile-notary"
+>
+  <!-- Breadcrumbs -->
+  <Breadcrumbs items={breadcrumbs} />
+  <BreadcrumbSchema items={breadcrumbs} />
+  <LocalBusinessSchema 
+    businessType="Notary"
+    name="Notary911 - Mobile Notary Services"
+    description="Professional mobile notary services with extended evening and weekend availability across NYC and Miami"
+    url="https://notary911.com/services/mobile-notary/"
+    services={[
+      {
+        name: 'Mobile Notary Service',
+        description: 'On-demand mobile notarization with licensed professionals across NYC and Miami',
+        url: 'https://notary911.com/services/mobile-notary/'
+      }
+    ]}
+  />
+  
+  <!-- Hero Section -->
+  <section class="py-16 bg-gradient-to-br from-primary/5 to-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl sm:text-5xl font-bold mb-6">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Professional Mobile Notary Services
+          </span>
+        </h1>
+        <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+          Licensed notaries come to your location with extended evening and weekend availability across <a href="/locations/new-york-city/" class="text-primary hover:text-primary/80 font-medium">NYC</a> and <a href="/locations/miami/" class="text-primary hover:text-primary/80 font-medium">Miami</a>. 
+          Fast, reliable, and professional document notarization at your convenience.
+        </p>
+        
+        <!-- Trust indicators -->
+        <div class="flex flex-wrap justify-center gap-6 mb-8">
+          <div class="flex items-center text-neutral-600">
+            <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Extended Hours</span>
+          </div>
+          <div class="flex items-center text-neutral-600">
+            <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Licensed & Insured</span>
+          </div>
+          <div class="flex items-center text-neutral-600">
+            <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Always on time</span>
+          </div>
+        </div>
+        
+        
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-colors"
+          >
+            Reserve Your Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          <a 
+            href="/quote"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-colors"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+            </svg>
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Service Features -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Why Choose Our Mobile Notary Service?
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Extended Availability</h3>
+            <p class="text-neutral-600">
+              Available evenings and weekends with extended hours. 
+            </p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Your Location</h3>
+            <p class="text-neutral-600">
+              We come to your home, office, hospital, or any convenient location. No need to travel or wait in lines.
+            </p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Licensed Professionals</h3>
+            <p class="text-neutral-600">
+              All notaries are licensed, and insured. Experienced with all document types and legal requirements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- #1 Mobile Notary Service Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-8">
+          #1 Mobile Notary Service in New York City and Miami
+        </h2>
+        
+        <div class="prose prose-lg max-w-none text-center">
+          <p class="text-lg text-neutral-700 mb-6 leading-relaxed">
+            Since 2015, we have provided notarization services for various documents, including powers of attorney, 
+            affidavits, real estate documents, estate planning documents, apostilles, immigration documents, 
+            financial agreements, contracts, and more.
+          </p>
+          
+          <p class="text-lg text-neutral-700 mb-6 leading-relaxed">
+            As a mobile notary service, we don't require you to visit a physical office. We can meet you anywhere 
+            in Manhattan, Brooklyn, Staten Island, the Bronx and Miami, FL. Whether you need a notary for a single 
+            document or many documents, we're committed to meeting and exceeding your mobile notary and apostille needs.
+          </p>
+          
+          <p class="text-lg text-neutral-700 mb-6 leading-relaxed">
+            We can come to your home, office, law firm, hospital, rehabilitation facility, or any other place of 
+            business or residence.
+          </p>
+          
+          <p class="text-lg text-neutral-700 leading-relaxed">
+            We provide notarization and apostille services for birth and marriage certificates, powers of attorney, 
+            school diplomas, contracts, and more.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Service Areas -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Mobile Notary Service Areas
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {locations.map(location => (
+            <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-6">
+              <h3 class="text-xl font-semibold text-neutral-900 mb-3">
+                Mobile Notary in {location.name}
+              </h3>
+              <p class="text-neutral-600 mb-4">
+                {location.description}
+              </p>
+              <a 
+                href={`/services/mobile-notary/${location.slug}/`}
+                class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+              >
+                View {location.name} Mobile Notary Services
+                <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+                </svg>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Related Services Section -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-6">
+          Complete Document Solutions
+        </h2>
+        <p class="text-lg text-neutral-600 mb-8">
+          Need additional services? We also provide comprehensive document authentication and translation solutions.
+        </p>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-lg p-6 shadow-sm border">
+            <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Apostille Services</h3>
+            <p class="text-neutral-600 mb-4">
+              International document authentication for use abroad. Perfect for birth certificates, marriage certificates, and business documents.
+            </p>
+            <a 
+              href="/services/apostille-services/"
+              class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+            >
+              Learn About Apostille Services
+              <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+              </svg>
+            </a>
+          </div>
+          
+          <div class="bg-white rounded-lg p-6 shadow-sm border">
+            <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Translation Services</h3>
+            <p class="text-neutral-600 mb-4">
+              Certified translation services for foreign language documents. Required for international document authentication.
+            </p>
+            <a 
+              href="/services/translation-services/"
+              class="inline-flex items-center text-primary hover:text-primary/80 font-medium"
+            >
+              Explore Translation Services
+              <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- FAQ Section -->
+  <FAQ 
+    faqs={mobileNotaryFAQs}
+    title="Mobile Notary FAQs"
+    description="Common questions about our mobile notary services"
+  />
+  
+  <!-- CTA Section -->
+  <section class="py-16 bg-primary text-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl font-bold mb-4">
+          Ready for Mobile Notary Service?
+        </h2>
+        <p class="text-xl text-primary-100 mb-8">
+          Book online now or call for immediate assistance. Available with extended evening and weekend hours across NYC and Miami.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-colors"
+          >
+            Book Mobile Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href={`tel:${siteData.business.phone}`}
+            class="inline-flex items-center px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+            </svg>
+            Call {siteData.business.phone}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal Disclaimer -->
+  <section class="py-8 bg-neutral-100">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-sm text-neutral-600">
+          <strong>New York | Miami</strong><br/>
+          Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+        </p>
+        <p class="text-xs text-neutral-500 mt-4">
+          The information on this website is for general informational purposes only and is not legal advice.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

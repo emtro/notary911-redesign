@@ -1,0 +1,531 @@
+---
+// Notarization Process Guide Page
+export const prerender = true;
+import Layout from '../../components/layout/Layout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../components/seo/BreadcrumbSchema.astro';
+import FAQ from '../../components/interactive/FAQ.astro';
+import LocalBusinessSchema from '../../components/seo/LocalBusinessSchema.astro';
+import siteData from '../../data/siteData.json';
+
+const title = "Notarization Process Guide - 5 Steps to Proper Notarization | Notary911";
+const description = "Learn the proper 5-step notarization process from licensed notaries. Complete guide covering personal appearance, document verification, identity confirmation, journaling, and certificate completion.";
+
+const breadcrumbItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Resources', href: '/resources/' },
+  { label: 'Notarization Process Guide', href: '/resources/notarization-process-guide/' }
+];
+
+const phoneHref = siteData.business.phone.replace(/[^\d+]/g, '');
+
+const notarizationGuideSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Notarize a Document in 5 Steps",
+  "description": "Complete guide to the proper notarization process following National Notary Association standards",
+  "image": "https://notary911.com/images/notarization-process-guide.jpg",
+  "totalTime": "PT15M",
+  "estimatedCost": {
+    "@type": "MonetaryAmount",
+    "currency": "USD",
+    "value": "10-50"
+  },
+  "supply": [
+    {
+      "@type": "HowToSupply",
+      "name": "Valid Government-Issued Photo ID"
+    },
+    {
+      "@type": "HowToSupply", 
+      "name": "Document to be Notarized"
+    },
+    {
+      "@type": "HowToSupply",
+      "name": "Notary Journal"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Require Personal Appearance",
+      "text": "The signer must personally appear before the notary during the notarization process.",
+      "url": "https://notary911.com/resources/notarization-process-guide/#step-1"
+    },
+    {
+      "@type": "HowToStep", 
+      "name": "Check the Document",
+      "text": "Review the document for certificate wording, blank spaces, and proper formatting.",
+      "url": "https://notary911.com/resources/notarization-process-guide/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Carefully Identify the Signer", 
+      "text": "Verify the signer's identity using personal knowledge, ID documents, or credible witnesses.",
+      "url": "https://notary911.com/resources/notarization-process-guide/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Record Your Journal Entry",
+      "text": "Maintain a detailed record of all notarizations in your notary journal.",
+      "url": "https://notary911.com/resources/notarization-process-guide/#step-4"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Complete the Notarial Certificate",
+      "text": "Attach and complete the appropriate notarial certificate with all required information.",
+      "url": "https://notary911.com/resources/notarization-process-guide/#step-5"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": siteData.business.name,
+    "url": siteData.business.website
+  },
+  "publisher": {
+    "@type": "Organization", 
+    "name": siteData.business.name,
+    "url": siteData.business.website
+  }
+};
+
+const faqData = [
+  {
+    question: "Why is personal appearance required for notarization?",
+    answer: "Personal appearance is required to protect against fraud and liability. It allows the notary to properly identify the signer, verify their understanding of the document, and ensure they are acting of their own free will. This requirement protects the signer, the notary, and anyone relying on the notarization."
+  },
+  {
+    question: "What should I look for when checking a document?",
+    answer: "Check for certificate wording that indicates the type of notarization needed, ensure all required elements are present, look for blank spaces that could be filled in later, verify the date matches the notarization date, and confirm the name on the ID matches the document. Never read the document content for legal advice."
+  },
+  {
+    question: "What forms of identification are acceptable for notarization?",
+    answer: "Acceptable forms of ID typically include driver's licenses, passports, state-issued ID cards, and other government-issued photo identification. The ID must be current and unexpired. Some states also allow credible identifying witnesses who can vouch for the signer's identity."
+  },
+  {
+    question: "What information should be included in a notary journal entry?",
+    answer: "A complete journal entry should include the date and time, type of notarization, document description, signer's name and address, identification method used, signer's signature, and any fees charged. This record helps protect both the notary and the signer if questions arise later."
+  },
+  {
+    question: "What types of notarial certificates are there?",
+    answer: "Common types include acknowledgments (confirming the signer's identity and that they signed voluntarily), jurats (administering an oath or affirmation), copy certifications (certifying copies of documents), and signature witnessing (witnessing the actual signing). The document or requesting party will specify which type is needed."
+  },
+  {
+    question: "Can I notarize a document with blank spaces?",
+    answer: "This depends on state law. Some states mandate that documents have no blank spaces, while others strongly recommend against it. Blank spaces can be filled in later for fraudulent purposes. When in doubt, ask the signer to fill in all blanks with 'N/A' or draw a line through them before notarizing."
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical="https://notary911.com/resources/notarization-process-guide/"
+  ogImage="/images/notarization-process-guide.jpg"
+  ogType="article"
+  schema={notarizationGuideSchema}
+  pageType="guide"
+>
+  <Breadcrumbs items={breadcrumbItems} />
+  <BreadcrumbSchema items={breadcrumbItems} />
+  
+  <!-- Schema Components -->
+  <LocalBusinessSchema businessType="Notary" />
+
+  <!-- Hero Section -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center px-4 py-2 bg-primary/10 text-primary text-sm font-medium rounded-full mb-6">
+          📋 COMPREHENSIVE GUIDE
+        </div>
+        <h1 class="text-5xl sm:text-6xl font-bold mb-6 leading-tight font-display text-neutral-900">
+          Notarization Process Guide
+        </h1>
+        <p class="text-xl text-neutral-600 mb-10 leading-relaxed max-w-3xl mx-auto">
+          Master the proper 5-step notarization process with our comprehensive guide. 
+          Learn essential practices that protect both notaries and signers while ensuring 
+          legal compliance and fraud prevention.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introduction -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="prose prose-lg max-w-none">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">Understanding Proper Notarization</h2>
+          <p class="text-lg text-neutral-700 mb-6 leading-relaxed">
+            Notarization is a critical legal process that helps prevent fraud and ensures document authenticity. 
+            While many states provide basic notary education, few offer practical guidance on proper notarization procedures. 
+            This comprehensive guide walks you through the essential 5-step process that every notary should follow.
+          </p>
+          <p class="text-lg text-neutral-700 mb-8 leading-relaxed">
+            Following these steps protects not only your clients but also yourself from potential liability issues. 
+            Each step serves a specific purpose in maintaining the integrity of the notarization process.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Steps Process -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          The 5 Essential Steps of Notarization
+        </h2>
+
+        <div class="space-y-12">
+          <!-- Step 1 -->
+          <div id="step-1" class="bg-white rounded-2xl p-8 shadow-lg border border-neutral-100">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0">
+                <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold">
+                  1
+                </div>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold text-neutral-900 mb-4">Require Personal Appearance</h3>
+                <p class="text-lg text-neutral-700 mb-4 leading-relaxed">
+                  Almost every state requires the signer to personally appear before you during the notarization. 
+                  This is crucial because it helps protect your signer, your employer, anyone relying on the notarization, 
+                  and you against potential fraud and liability.
+                </p>
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                  <h4 class="font-semibold text-blue-900 mb-2">Why Personal Appearance Matters:</h4>
+                  <ul class="text-blue-800 space-y-1 text-sm">
+                    <li>• Prevents identity fraud and impersonation</li>
+                    <li>• Allows you to verify the signer's mental capacity</li>
+                    <li>• Enables you to confirm the signer is acting voluntarily</li>
+                    <li>• Provides opportunity to complete other essential steps</li>
+                  </ul>
+                </div>
+                <div class="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                  <p class="text-sm text-yellow-800">
+                    <strong>Note:</strong> Many states now permit remote online notarization using audio and video 
+                    conferencing technology, but traditional in-person notarization still requires physical presence.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div id="step-2" class="bg-white rounded-2xl p-8 shadow-lg border border-neutral-100">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0">
+                <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold">
+                  2
+                </div>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold text-neutral-900 mb-4">Check the Document</h3>
+                <p class="text-lg text-neutral-700 mb-4 leading-relaxed">
+                  Always carefully examine the document you are notarizing for several important reasons that ensure 
+                  proper notarization and legal compliance.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 class="font-semibold text-neutral-900 mb-3">What to Look For:</h4>
+                    <ul class="space-y-2 text-neutral-700">
+                      <li class="flex items-start gap-2">
+                        <span class="text-primary font-bold">•</span>
+                        <span>Certificate wording indicating the type of notarization needed</span>
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <span class="text-primary font-bold">•</span>
+                        <span>Complete certificate elements conforming to state requirements</span>
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <span class="text-primary font-bold">•</span>
+                        <span>Blank spaces that could be filled in later (potential fraud risk)</span>
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <span class="text-primary font-bold">•</span>
+                        <span>Date field for the notarization date</span>
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <span class="text-primary font-bold">•</span>
+                        <span>Name on ID matching the document name</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-red-900 mb-2">Important Reminder:</h4>
+                    <p class="text-red-800 text-sm">
+                      <strong>Never give legal advice.</strong> Many signers will ask for advice or assistance 
+                      regarding their document. Unless you are an attorney, always decline as this would be 
+                      the unauthorized practice of law and could result in liability.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div id="step-3" class="bg-white rounded-2xl p-8 shadow-lg border border-neutral-100">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0">
+                <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold">
+                  3
+                </div>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold text-neutral-900 mb-4">Carefully Identify the Signer</h3>
+                <p class="text-lg text-neutral-700 mb-4 leading-relaxed">
+                  Properly verifying your signer's identity is the essential duty of every notary. This step 
+                  is crucial for preventing fraud and ensuring the integrity of the notarization process.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-6">
+                  <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-green-900 mb-2">1. Personal Knowledge</h4>
+                    <p class="text-green-800 text-sm">You personally know the signer well enough to identify them</p>
+                  </div>
+                  <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-900 mb-2">2. Identity Documents</h4>
+                    <p class="text-blue-800 text-sm">Driver's licenses, passports, and other government-issued IDs</p>
+                  </div>
+                  <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-purple-900 mb-2">3. Credible Witnesses</h4>
+                    <p class="text-purple-800 text-sm">Witnesses who know the signer and can vouch for their identity</p>
+                  </div>
+                </div>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-r-lg mb-4">
+                  <h4 class="font-semibold text-yellow-900 mb-2">State-Specific Requirements:</h4>
+                  <ul class="text-yellow-800 space-y-1 text-sm">
+                    <li>• <strong>California:</strong> Does not allow personal knowledge; must use ID or witnesses</li>
+                    <li>• <strong>Florida:</strong> Prohibits notarizing if signer appears mentally incapable</li>
+                    <li>• <strong>Texas:</strong> Authorizes refusal if signer appears under coercion</li>
+                  </ul>
+                </div>
+
+                <div class="bg-neutral-50 border border-neutral-200 rounded-lg p-4">
+                  <h4 class="font-semibold text-neutral-900 mb-2">Additional Verification Steps:</h4>
+                  <ul class="text-neutral-700 space-y-1 text-sm">
+                    <li>• Ensure the signer is acting of their own free will</li>
+                    <li>• Verify the signer understands what's happening</li>
+                    <li>• Use small talk and basic questions to assess awareness</li>
+                    <li>• Make a layperson's judgment about the signer's mental capacity</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div id="step-4" class="bg-white rounded-2xl p-8 shadow-lg border border-neutral-100">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0">
+                <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold">
+                  4
+                </div>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold text-neutral-900 mb-4">Record Your Journal Entry</h3>
+                <p class="text-lg text-neutral-700 mb-4 leading-relaxed">
+                  Most states either require or recommend notaries maintain a record of all notarizations. 
+                  A comprehensive journal entry provides crucial details if a document or notarization is ever questioned.
+                </p>
+                
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
+                  <h4 class="font-semibold text-blue-900 mb-3">Essential Journal Entry Elements:</h4>
+                  <div class="grid md:grid-cols-2 gap-4">
+                    <ul class="space-y-2 text-blue-800 text-sm">
+                      <li>• Date and time of notarization</li>
+                      <li>• Type of notarial act performed</li>
+                      <li>• Description of the document</li>
+                      <li>• Signer's full name and address</li>
+                    </ul>
+                    <ul class="space-y-2 text-blue-800 text-sm">
+                      <li>• Method of identification used</li>
+                      <li>• Signer's signature</li>
+                      <li>• Fees charged (if any)</li>
+                      <li>• Any special circumstances</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                  <h4 class="font-semibold text-green-900 mb-2">Pro Tip:</h4>
+                  <p class="text-green-800 text-sm">
+                    Complete your journal entry <strong>before</strong> the notarization to ensure you collect 
+                    all necessary information, including the signer's signature. This prevents forgetting 
+                    important details later.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div id="step-5" class="bg-white rounded-2xl p-8 shadow-lg border border-neutral-100">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0">
+                <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold">
+                  5
+                </div>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold text-neutral-900 mb-4">Complete the Notarial Certificate</h3>
+                <p class="text-lg text-neutral-700 mb-4 leading-relaxed">
+                  If the document doesn't contain certificate wording, ask your signer what type of notarization 
+                  is required and attach a separate notary certificate. This final step completes the notarization process.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                  <div>
+                    <h4 class="font-semibold text-neutral-900 mb-3">Common Certificate Types:</h4>
+                    <ul class="space-y-2 text-neutral-700 text-sm">
+                      <li class="flex items-start gap-2">
+                        <span class="text-primary font-bold">•</span>
+                        <span><strong>Acknowledgment:</strong> Confirms signer's identity and voluntary signing</span>
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <span class="text-primary font-bold">•</span>
+                        <span><strong>Jurat:</strong> Administering an oath or affirmation</span>
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <span class="text-primary font-bold">•</span>
+                        <span><strong>Copy Certification:</strong> Certifying copies of documents</span>
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <span class="text-primary font-bold">•</span>
+                        <span><strong>Signature Witnessing:</strong> Witnessing the actual signing</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-amber-900 mb-2">Important Guidelines:</h4>
+                    <ul class="text-amber-800 space-y-1 text-sm">
+                      <li>• Never decide the type of notarization for the signer</li>
+                      <li>• Describe different types but let the signer choose</li>
+                      <li>• If uncertain, have the signer contact the issuing agency</li>
+                      <li>• Ensure all certificate details are accurate</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                  <h4 class="font-semibold text-red-900 mb-2">Critical Certificate Elements:</h4>
+                  <ul class="text-red-800 space-y-1 text-sm">
+                    <li>• Venue (State and County where notarization occurred)</li>
+                    <li>• Date of notarization</li>
+                    <li>• Signer's name as it appears on their ID</li>
+                    <li>• Type of identification used</li>
+                    <li>• Your signature and seal/stamp</li>
+                    <li>• Commission expiration date</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Practices -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Additional Best Practices
+        </h2>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
+            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Stay Current with Laws</h3>
+            <p class="text-neutral-600">Notary laws change frequently. Stay informed about updates in your state to ensure compliance.</p>
+          </div>
+
+          <div class="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
+            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Maintain Professional Standards</h3>
+            <p class="text-neutral-600">Always conduct yourself professionally and ethically. Your reputation depends on it.</p>
+          </div>
+
+          <div class="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
+            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Keep Detailed Records</h3>
+            <p class="text-neutral-600">Maintain thorough records of all notarizations. This protects both you and your clients.</p>
+          </div>
+
+          <div class="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
+            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Know When to Refuse</h3>
+            <p class="text-neutral-600">Understand your right to refuse notarization when appropriate. Trust your instincts.</p>
+          </div>
+
+          <div class="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
+            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 9.586V8z"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Invest in Quality Supplies</h3>
+            <p class="text-neutral-600">Use high-quality notary supplies including journals, seals, and certificates for professional results.</p>
+          </div>
+
+          <div class="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
+            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Continuous Education</h3>
+            <p class="text-neutral-600">Take advantage of continuing education opportunities to stay current with best practices and legal changes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <FAQ faqs={faqData} title="Frequently Asked Questions" description="Get answers to common questions about the notarization process and best practices." />
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-gradient-to-r from-primary to-secondary text-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-4xl font-bold mb-6">
+          Need Professional Notary Services?
+        </h2>
+        <p class="text-xl text-white/90 mb-12">
+          Our licensed notaries follow these exact procedures to ensure your documents are properly notarized 
+          with the highest standards of professionalism and legal compliance.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href={`tel:${phoneHref}`}
+            class="inline-flex items-center justify-center px-8 py-4 bg-white text-primary font-bold text-lg rounded-lg hover:bg-neutral-100 transition-colors shadow-lg"
+          >
+            📞 Call {siteData.business.phone}
+          </a>
+          <a
+            href="/book-appointment"
+            class="inline-flex items-center justify-center px-8 py-4 bg-primary/20 text-white font-bold text-lg rounded-lg hover:bg-primary/30 transition-colors shadow-lg border border-white/20"
+          >
+            📝 Book Appointment
+          </a>
+        </div>
+
+        <p class="text-white/80 text-sm mt-6">
+          Available for mobile notary services in NYC and Miami with same-day availability.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

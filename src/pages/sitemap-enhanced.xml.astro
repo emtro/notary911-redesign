@@ -1,0 +1,194 @@
+---
+// Enhanced sitemap with images, videos, and news
+import { getCollection } from 'astro:content';
+import siteData from '../data/siteData.json';
+
+// Get all blog posts
+const blogPosts = await getCollection('blog');
+
+// Generate sitemap data
+const generateSitemap = () => {
+  const baseUrl = 'https://notary911.com';
+  const currentDate = new Date().toISOString();
+  
+  // Static pages
+  const staticPages = [
+    {
+      url: `${baseUrl}/`,
+      lastmod: currentDate,
+      changefreq: 'daily',
+      priority: 1.0,
+      images: [
+        {
+          loc: `${baseUrl}/images/logo.svg`,
+          title: 'Notary911 Logo',
+          caption: 'Professional mobile notary services logo'
+        }
+      ]
+    },
+    {
+      url: `${baseUrl}/services/`,
+      lastmod: currentDate,
+      changefreq: 'weekly',
+      priority: 0.9,
+      images: [
+        {
+          loc: `${baseUrl}/images/services-hero.webp`,
+          title: 'Notary Services',
+          caption: 'Professional notary services in NYC and Miami'
+        }
+      ]
+    },
+    {
+      url: `${baseUrl}/locations/`,
+      lastmod: currentDate,
+      changefreq: 'weekly',
+      priority: 0.9,
+      images: [
+        {
+          loc: `${baseUrl}/images/locations-hero.webp`,
+          title: 'Service Locations',
+          caption: 'Mobile notary services across NYC and Miami'
+        }
+      ]
+    },
+    {
+      url: `${baseUrl}/contact/`,
+      lastmod: currentDate,
+      changefreq: 'monthly',
+      priority: 0.8
+    },
+    {
+      url: `${baseUrl}/quote/`,
+      lastmod: currentDate,
+      changefreq: 'monthly',
+      priority: 0.8
+    },
+    {
+      url: `${baseUrl}/book-appointment/`,
+      lastmod: currentDate,
+      changefreq: 'monthly',
+      priority: 0.9
+    }
+  ];
+  
+  // Service pages
+  const servicePages = siteData.services.map(service => ({
+    url: `${baseUrl}${service.url}`,
+    lastmod: currentDate,
+    changefreq: 'weekly',
+    priority: 0.8,
+    images: [
+      {
+        loc: `${baseUrl}/images/${service.id}-hero.webp`,
+        title: `${service.name}`,
+        caption: `${service.description}`
+      }
+    ]
+  }));
+  
+  // Location-specific service pages
+  const locationServicePages = siteData.business.serviceAreas.map(area => {
+    const areaSlug = area.toLowerCase().replace(/\s+/g, '-');
+    return {
+      url: `${baseUrl}/services/mobile-notary/${areaSlug}/`,
+      lastmod: currentDate,
+      changefreq: 'weekly',
+      priority: 0.8,
+      images: [
+        {
+          loc: `${baseUrl}/images/${areaSlug}-hero.webp`,
+          title: `Mobile Notary Services in ${area}`,
+          caption: `Professional mobile notary services in ${area}`
+        }
+      ]
+    };
+  });
+  
+  // Location pages
+  const locationPages = siteData.business.serviceAreas.map(area => {
+    const areaSlug = area.toLowerCase().replace(/\s+/g, '-');
+    return {
+      url: `${baseUrl}/locations/${areaSlug}/`,
+      lastmod: currentDate,
+      changefreq: 'weekly',
+      priority: 0.8,
+      images: [
+        {
+          loc: `${baseUrl}/images/${areaSlug}-location.webp`,
+          title: `Notary Services in ${area}`,
+          caption: `Mobile notary services throughout ${area}`
+        }
+      ]
+    };
+  });
+  
+  // Blog pages
+  const blogPages = blogPosts.map(post => ({
+    url: `${baseUrl}/resources/blog/${post.slug}/`,
+    lastmod: post.data.pubDate || currentDate,
+    changefreq: 'monthly',
+    priority: 0.6,
+    images: post.data.featuredImage ? [
+      {
+        loc: `${baseUrl}${post.data.featuredImage}`,
+        title: post.data.title,
+        caption: post.data.description
+      }
+    ] : []
+  }));
+  
+  // Team pages
+  const teamPages = siteData.team?.map(member => {
+    const memberSlug = member.name.toLowerCase().replace(/\s+/g, '-');
+    return {
+      url: `${baseUrl}/team/${memberSlug}/`,
+      lastmod: currentDate,
+      changefreq: 'monthly',
+      priority: 0.5,
+      images: member.image ? [
+        {
+          loc: `${baseUrl}${member.image}`,
+          title: member.name,
+          caption: `${member.title} at Notary911`
+        }
+      ] : []
+    };
+  }) || [];
+  
+  return [
+    ...staticPages,
+    ...servicePages,
+    ...locationServicePages,
+    ...locationPages,
+    ...blogPages,
+    ...teamPages
+  ];
+};
+
+const sitemapData = generateSitemap();
+---
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {sitemapData.map(page => (
+    <url>
+      <loc>{page.url}</loc>
+      <lastmod>{page.lastmod}</lastmod>
+      <changefreq>{page.changefreq}</changefreq>
+      <priority>{page.priority}</priority>
+      {page.images && page.images.length > 0 && (
+        page.images.map(image => (
+          <image:image>
+            <image:loc>{image.loc}</image:loc>
+            <image:title>{image.title}</image:title>
+            <image:caption>{image.caption}</image:caption>
+          </image:image>
+        ))
+      )}
+    </url>
+  ))}
+</urlset>

@@ -1,0 +1,440 @@
+---
+// index.astro - Homepage with comprehensive SEO optimization and modern design
+export const prerender = true;
+import Layout from '../components/layout/Layout.astro';
+import Hero from '../components/content/Hero.astro';
+import ServiceCard from '../components/content/ServiceCard.astro';
+import TestimonialCard from '../components/content/TestimonialCard.astro';
+import FAQ from '../components/interactive/FAQ.astro';
+import LocalBusinessSchema from '../components/seo/LocalBusinessSchema.astro';
+
+import siteData from '../data/siteData.json';
+
+const serviceCtaTexts = {
+  'mobile-notary': 'View Mobile Notary Services',
+  'apostille-services': 'Learn About Apostille Services',
+  'translation-services': 'Explore Translation Services'
+};
+
+const phoneHref = siteData.business.phone.replace(/[^\d+]/g, '');
+
+// Homepage SEO content
+const title = "Mobile Notary Services NYC & Miami - Extended Hours Professional Notarization";
+const description = "Professional mobile notary services with extended evening and weekend availability in NYC and Miami. Licensed, insured, and trusted. Book online or call for immediate service. Free quotes.";
+
+// Generate comprehensive homepage schema
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Notary911",
+  "url": "https://notary911.com",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://notary911.com/search?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+};
+
+
+// Hero content
+const heroContent = {
+  title: "Mobile Notary and Apostille Services in NYC & Miami",
+  subtitle: "Professional notarization at your location. Licensed, insured, and available evenings and weekends. Get started with a free quote today.",
+  ctaPrimary: {
+    text: "Book Your Notary Now",
+    href: "/book-appointment"
+  },
+  ctaSecondary: {
+    text: "Get Free Quote",
+    href: "#cta"
+  }
+};
+
+const locationContent = {
+  Manhattan: {
+    description: 'Professional notary services in the heart of NYC. Serving Financial District, Midtown, Upper East Side, and all Manhattan neighborhoods with same-day availability.',
+    imageSlug: 'manhattan',
+    alt: 'Manhattan skyline illustration'
+  },
+  Brooklyn: {
+    description: 'Convenient mobile notary services across Brooklyn. From Williamsburg to Park Slope, we bring professional notarization to your doorstep with 90-minute response times.',
+    imageSlug: 'brooklyn',
+    alt: 'Brooklyn skyline illustration'
+  },
+  Queens: {
+    description: 'Reliable notary services throughout Queens. Serving Astoria, Flushing, Long Island City, and all Queens neighborhoods with flexible scheduling and extended hours.',
+    imageSlug: 'queens',
+    alt: 'Queens skyline illustration'
+  },
+  Bronx: {
+    description: 'Trusted mobile notary services in the Bronx. From Fordham to Pelham Bay, we provide professional notarization with convenient scheduling and evening availability.',
+    imageSlug: 'bronx',
+    alt: 'Bronx skyline illustration'
+  },
+  'Staten Island': {
+    description: 'Comprehensive notary services across Staten Island. Serving St. George, New Dorp, and all Staten Island communities with reliable, same-day mobile notary solutions.',
+    imageSlug: 'staten-island',
+    alt: 'Staten Island skyline illustration'
+  },
+  Miami: {
+    description: 'Expert notary services in Miami. From Brickell to Coconut Grove, we provide professional mobile notarization with 90-minute response times and bilingual support.',
+    imageSlug: 'miami',
+    alt: 'Miami skyline illustration'
+  }
+};
+---
+
+<Layout 
+  title={title}
+  description={description}
+  canonical="https://notary911.com/"
+  ogImage="/images/homepage-og.jpg"
+  ogType="website"
+  schema={[websiteSchema]}
+  pageType="home"
+>
+  <!-- Skeleton Loading for Hero (dev/staging only) -->
+  {!import.meta.env.PROD && (<div class="skeleton-section skeleton-hero"></div>)}
+  
+  <!-- Schema Components -->
+  <LocalBusinessSchema businessType="Notary" />
+  
+  <!-- Hero Section -->
+  <Hero 
+    title={heroContent.title}
+    subtitle={heroContent.subtitle}
+    ctaPrimary={heroContent.ctaPrimary}
+    ctaSecondary={heroContent.ctaSecondary}
+    showQuickQuote={false}
+  />
+  
+  <!-- Services Overview Section -->
+  <section class="py-12 sm:py-16 bg-white content-section relative overflow-hidden" id="services">
+    
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Section Header with enhanced animations -->
+      <div class="text-center mb-8 sm:mb-12 animate-fade-in">
+        <div class="inline-block mb-4 sm:mb-6">
+          
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 mb-4 sm:mb-6 font-display animate-slide-up">
+          Our Services
+        </h2>
+        <p class="text-lg sm:text-xl text-neutral-600 max-w-4xl mx-auto leading-relaxed animate-fade-in" style="animation-delay: 0.2s;">
+          From <a href="/services/mobile-notary/" class="text-primary hover:text-primary/80 font-medium">mobile notarization</a> to <a href="/services/apostille-services/" class="text-primary hover:text-primary/80 font-medium">apostille services</a>, we provide comprehensive document authentication solutions for individuals and businesses across <a href="/locations/new-york-city/" class="text-primary hover:text-primary/80 font-medium">NYC</a> and <a href="/locations/miami/" class="text-primary hover:text-primary/80 font-medium">Miami</a>.
+        </p>
+      </div>
+      
+      <!-- Skeleton Loading for Services (dev/staging only) -->
+      {!import.meta.env.PROD && (<div class="skeleton-section skeleton-services"></div>)}
+      
+      <!-- Services Grid - Responsive Design -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 max-w-6xl mx-auto services-grid">
+        {siteData.services.map((service, index) => (
+          <ServiceCard 
+            service={service}
+            featured={index === 0}
+            ctaText={serviceCtaTexts[service.id] || 'Learn More'}
+            compact={true}
+          />
+        ))}
+      </div>
+      
+      
+    </div>
+  </section>
+  
+  <!-- Location Section -->
+  <section class="py-12 bg-neutral-50 content-section" id="locations">
+    <!-- Subtle background texture -->
+    <div class="absolute inset-0 opacity-[0.03]">
+      <div class="w-full h-full bg-neutral-100"></div>
+    </div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold text-neutral-900 mb-4 font-display">
+          Serving Your Neighborhood
+        </h2>
+        <p class="text-lg text-neutral-600">
+          Professional <a href="/services/mobile-notary/" class="text-primary hover:text-primary/80 font-medium">mobile notary services</a> across <a href="/locations/new-york-city/" class="text-primary hover:text-primary/80 font-medium">New York City</a> and <a href="/locations/miami/" class="text-primary hover:text-primary/80 font-medium">Miami</a>
+        </p>
+      </div>
+      
+      <!-- Skeleton Loading for Locations (dev/staging only) -->
+      {!import.meta.env.PROD && (<div class="skeleton-section skeleton-locations"></div>)}
+      
+      <!-- Location Cards Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto locations-grid">
+        {siteData.business.serviceAreas.map(area => {
+          const content = locationContent[area] ?? {
+            description: `Fast, reliable notary services in ${area}. Available with extended evening and weekend hours for your convenience.`,
+            imageSlug: null,
+            alt: `${area} skyline illustration`
+          };
+
+          const imageSlug = content.imageSlug;
+          const imageBasePath = imageSlug ? `/images/${imageSlug}-hero` : null;
+          const imageSrcSet = imageBasePath
+            ? `${imageBasePath}-640.webp 640w, ${imageBasePath}-1024.webp 1024w, ${imageBasePath}-1600.webp 1600w`
+            : '';
+          const imageSizes = '(max-width: 1024px) 100vw, 420px';
+
+          return (
+            <div 
+              class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-6 text-center relative overflow-hidden"
+            >
+              {imageBasePath && (
+                <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+                  <picture class="block h-full w-full">
+                    <source srcset={imageSrcSet} sizes={imageSizes} type="image/webp" />
+                    <img 
+                      src={`${imageBasePath}-1024.webp`}
+                      alt={content.alt}
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-full object-cover opacity-40"
+                    />
+                  </picture>
+                  <div class="absolute inset-0 bg-white/75 rounded-lg"></div>
+                </div>
+              )}
+
+              {/* Content */}
+              <div class="relative z-10">
+                <div class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+                  </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-neutral-900 mb-2">{area}</h3>
+                <p class="text-neutral-600 text-sm mb-4">
+                  {content.description}
+                </p>
+                <a 
+                  href={`/services/mobile-notary/${area.toLowerCase().replace(/\s+/g, '-')}/`}
+                  class="text-primary hover:text-primary/80 font-medium text-sm"
+                >
+                  View mobile notary services in {area} →
+                </a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      
+      <!-- View All Locations Link -->
+      <div class="text-center mt-8">
+        <a 
+          href="/locations/"
+          class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+        >
+          View All Service Locations
+          <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+          </svg>
+        </a>
+      </div>
+            
+    </div>
+  </section>
+  
+  <!-- Trust/Credibility Section -->
+  <section class="py-12 bg-neutral-50" id="why-choose-us">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold text-neutral-900 mb-4 font-display">
+          Why Choose Notary911?
+        </h2>
+        <p class="text-lg text-neutral-600 max-w-2xl mx-auto">
+          Trusted by thousands of clients since {siteData.business.founded}. Professional, reliable notary services with unmatched convenience.
+        </p>
+      </div>
+      
+      <!-- Compact Stats & Features Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <!-- Stat 1 -->
+        <div class="text-center bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-neutral-900 mb-2">{siteData.business.documentsNotarized}</h3>
+          <p class="text-sm text-neutral-600 font-medium">Documents Notarized</p>
+        </div>
+        
+        <!-- Stat 2 -->
+        <div class="text-center bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 bg-success/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-success" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-neutral-900 mb-2">15+</h3>
+          <p class="text-sm text-neutral-600 font-medium">Years Experience</p>
+        </div>
+        
+        <!-- Stat 3 -->
+        <div class="text-center bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-secondary" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-neutral-900 mb-2">Extended</h3>
+          <p class="text-sm text-neutral-600 font-medium">Evening & Weekend Hours</p>
+        </div>
+        
+        <!-- Stat 4 -->
+        <div class="text-center bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-neutral-900 mb-2">100%</h3>
+          <p class="text-sm text-neutral-600 font-medium">Satisfaction Rate</p>
+        </div>
+      </div>
+      
+      <!-- Key Features - Compact Row -->
+      <div class="grid md:grid-cols-3 gap-6 mt-8 max-w-5xl mx-auto">
+        <div class="text-center bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300">
+          <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-neutral-900 mb-2">Licensed & Insured</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            Fully licensed notaries with comprehensive liability insurance and bonding.
+          </p>
+        </div>
+        
+        <div class="text-center bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300">
+          <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-neutral-900 mb-2">Modern Technology</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            Digital scheduling, electronic payments, and real-time document tracking.
+          </p>
+        </div>
+        
+        <div class="text-center bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300">
+          <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-neutral-900 mb-2">Expert Team</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            Experienced professionals with specialized knowledge in various document types.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Testimonials Section -->
+  <section class="py-12 bg-neutral-50 relative" id="testimonials">
+    <!-- Subtle background texture - prevent layout shift -->
+    <div class="absolute inset-0 opacity-[0.03] pointer-events-none">
+      <div class="w-full h-full bg-neutral-100"></div>
+    </div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold text-neutral-900 mb-4">
+          What Our Clients Say
+        </h2>
+        <p class="text-lg text-neutral-600">
+          Trusted by thousands of satisfied customers across NYC and Miami
+        </p>
+      </div>
+      
+      <!-- Testimonials Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        {siteData.testimonials.map((testimonial, index) => (
+          <TestimonialCard 
+            testimonial={testimonial}
+            variant={index === 0 ? 'featured' : 'default'}
+          />
+        ))}
+      </div>
+      
+    </div>
+  </section>
+  
+  <!-- FAQ Section -->
+  <div>
+    <FAQ 
+      title="Frequently Asked Questions"
+      description="Get answers to common questions about our mobile notary services"
+      maxItems={6}
+      noSchema={true}
+    />
+  </div>
+  
+  <style>
+    /* Subtle background for Services without extra DOM nodes */
+    section#services::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(40rem 40rem at 15% 20%, rgba(59,130,246,0.05), transparent 60%),
+        radial-gradient(30rem 30rem at 85% 25%, rgba(168,85,247,0.06), transparent 60%),
+        radial-gradient(24rem 24rem at 25% 85%, rgba(16,185,129,0.06), transparent 60%),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0 1px, transparent 1px 10px);
+    }
+
+    /* Staggered appearance for service cards without extra wrappers */
+    @keyframes grid-scale-in {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .services-grid > article {
+      animation: grid-scale-in 420ms ease both;
+    }
+    /* Nth-child delays (up to 12 items) */
+    .services-grid > article:nth-child(1)  { animation-delay: 0ms; }
+    .services-grid > article:nth-child(2)  { animation-delay: 80ms; }
+    .services-grid > article:nth-child(3)  { animation-delay: 160ms; }
+    .services-grid > article:nth-child(4)  { animation-delay: 240ms; }
+    .services-grid > article:nth-child(5)  { animation-delay: 320ms; }
+    .services-grid > article:nth-child(6)  { animation-delay: 400ms; }
+    .services-grid > article:nth-child(7)  { animation-delay: 480ms; }
+    .services-grid > article:nth-child(8)  { animation-delay: 560ms; }
+    .services-grid > article:nth-child(9)  { animation-delay: 640ms; }
+    .services-grid > article:nth-child(10) { animation-delay: 720ms; }
+    .services-grid > article:nth-child(11) { animation-delay: 800ms; }
+    .services-grid > article:nth-child(12) { animation-delay: 880ms; }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .services-grid > article { animation: none; }
+    }
+  </style>
+
+  <!-- Legal Disclaimer -->
+  <section class="py-8 bg-neutral-100">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-sm text-neutral-600">
+          <strong>New York | Miami</strong><br/>
+          Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+        </p>
+        <p class="text-xs text-neutral-500 mt-4">
+          The information on this website is for general informational purposes only and is not legal advice.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,276 @@
+---
+// translation-services.astro - Translation Services pillar page
+export const prerender = true;
+import Layout from '../../components/layout/Layout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import ResponsiveImage from '../../components/optimized/ResponsiveImage.astro';
+import BreadcrumbSchema from '../../components/seo/BreadcrumbSchema.astro';
+import LocalBusinessSchema from '../../components/seo/LocalBusinessSchema.astro';
+import siteData from '../../data/siteData.json';
+
+// Page SEO content
+const title = "Translation Services - Certified & Notarized | Notary911";
+const description = "Professional translation services in over 30 languages. ATA-certified translators. Certified and notarized translations accepted by USCIS, courts, banks, and universities.";
+const canonical = "https://notary911.com/services/translation-services/";
+
+// Translation process timeline
+const translationProcess = [
+  {
+    title: "Client Inquiry",
+    description: "The client first inquired about our translation services and requested a price quote."
+  },
+  {
+    title: "Document Analysis",
+    description: "We meticulously analyze the source document upon receiving a client's quote request. We promptly send the quote and a confirmation email to the client, clearly outlining the project's turnaround time."
+  },
+  {
+    title: "Source File Preparation and Resource Allocation", 
+    description: "The project coordinator takes charge of this step and extracts relevant portions from the source text that necessitate translation. Subsequently, the translation task is assigned to the most experienced translator proficient in the specific type of translation requested by the client."
+  },
+  {
+   title: "Translation",
+    description: "This step starts the translation. The translators perform accurate translations according to the client's specifications."
+  },
+  {
+   title: "Proofreading and Quality Check",
+    description: "After the translation task is completed, the translated files are delivered to the proofreading experts and quality supervisors. These professionals edit and proofread the entire text, ensuring it meets strict standards."
+  }
+];
+
+// Accepted by organizations
+const acceptedBy = [
+  "USCIS",
+  "US court Secretaries and Department of State Professional Boards", 
+  "Banks",
+  "U.S. colleges",
+  "Evaluation services and other government, academic, and private institutions"
+];
+
+// Generate comprehensive schema markup
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Translation Services",
+  "description": "Professional translation services in over 30 languages. ATA-certified translators. Certified and notarized translations accepted by USCIS, courts, banks, and universities.",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://notary911.com/#organization"
+  },
+  "url": "https://notary911.com/services/translation-services/",
+  "areaServed": ["New York City", "Miami", "Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"],
+  "serviceType": "Translation Services",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "url": "https://notary911.com/services/translation-services/",
+    "availability": "https://schema.org/InStock"
+  },
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://notary911.com/services/translation-services/",
+    "serviceName": "Translation Services"
+  }
+};
+
+const breadcrumbItems = [
+  { name: "Home", url: "/" },
+  { name: "Services", url: "/services/" },
+  { name: "Translation Services", url: "/services/translation-services/" }
+];
+---
+
+<Layout 
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogImage="/images/translation-services-og.jpg"
+  ogType="website"
+  schema={serviceSchema}
+>
+  <!-- Breadcrumbs -->
+  <Breadcrumbs items={breadcrumbItems} />
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <LocalBusinessSchema businessType="Notary" />
+  
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-primary/5 to-secondary/5 py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Professional Translation Services
+          </span>
+        </h1>
+        <p class="text-xl text-neutral-600 mb-8">
+          Certified and notarized translations in over 30 languages. Trusted by USCIS, courts, banks, and universities worldwide.
+        </p>
+        
+        <!-- Key Stats -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">100+</div>
+            <div class="text-sm text-neutral-600">Languages</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">2-3</div>
+            <div class="text-sm text-neutral-600">Days Turnaround</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">100%</div>
+            <div class="text-sm text-neutral-600">Acceptance Rate</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            Reserve Your Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href="/quote"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+            </svg>
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trusted By Section -->
+  <section class="py-8 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-6">
+          <h3 class="text-lg font-semibold text-neutral-700 mb-4">
+            Trusted by Leading Organizations
+          </h3>
+          <div class="flex flex-wrap justify-center items-center gap-6 text-sm text-neutral-600">
+            {acceptedBy.map((organization, index) => (
+              <span class="flex items-center">
+                <svg class="w-4 h-4 text-primary mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+                {organization}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- Features Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Why Choose Our Translation Services?
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">ATA Certified Translators</h3>
+            <p class="text-neutral-600">
+              All our translators are certified by the American Translators Association, ensuring the highest quality standards and professional expertise.
+            </p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">100+ Languages</h3>
+            <p class="text-neutral-600">
+              We support over 100 languages and dialects, covering virtually any translation need you may have, from common to rare languages.
+            </p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Notarized & Certified</h3>
+            <p class="text-neutral-600">
+              Every translation includes notarization, providing additional authentication for official proceedings and government requirements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+ <!-- Translation Process Timeline -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          
+          <h2 class="text-4xl font-bold text-neutral-900 mb-6">
+            Our Translation Process
+          </h2>
+          <p class="text-xl text-neutral-600 max-w-3xl mx-auto">
+            From initial inquiry to final delivery, we ensure a smooth and transparent translation process every step of the way.
+          </p>
+        </div>
+        
+        <div class="relative">
+          <!-- Timeline Line -->
+          <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-secondary to-accent hidden lg:block"></div>
+          
+          <div class="space-y-12">
+            {translationProcess.map((step, index) => (
+              <div class="relative flex items-start lg:items-center">
+                <!-- Timeline Dot -->
+                <div class="flex-shrink-0 w-16 h-16 bg-white rounded-full border-4 border-primary flex items-center justify-center text-primary font-bold text-lg shadow-lg z-10">
+                  {index + 1}
+                </div>
+                
+                <!-- Content Card -->
+                <div class="ml-8 lg:ml-12 flex-1">
+                  <div class="bg-gradient-to-br from-white to-neutral-50 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-neutral-100 hover:border-primary/20">
+                    <div class="flex items-start justify-between mb-4">
+                      <h3 class="text-2xl font-bold text-neutral-900">
+                        {step.title}
+                      </h3>
+                      <div class="hidden lg:block">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
+                          <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="text-neutral-700 leading-relaxed text-lg">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+    
+</Layout>

@@ -1,0 +1,295 @@
+---
+interface Props {
+  countryName?: string;
+  hagueMember?: boolean;
+}
+
+const { countryName = "your country", hagueMember = true } = Astro.props;
+---
+
+<section id="contact-form" class="py-16 bg-gray-50">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center text-gray-900 mb-12">
+      <h2 class="text-3xl font-bold mb-4">
+        Get Your Documents {hagueMember ? 'Apostilled' : 'Legalized'} for {countryName}
+      </h2>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Our experts will handle the entire process from notarization to final authentication. 
+        Fast, reliable, and stress-free.
+      </p>
+    </div>
+    
+    <div class="bg-white rounded-lg p-8 shadow-xl">
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Contact Form -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-6">
+            Get Started Today
+          </h3>
+          
+          <form class="space-y-4" id="country-contact-form">
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
+                Full Name *
+              </label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder="Your full name"
+              />
+            </div>
+            
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
+                Email Address *
+              </label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder="your.email@example.com"
+              />
+            </div>
+            
+            <div>
+              <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">
+                Phone Number
+              </label>
+              <input 
+                type="tel" 
+                id="phone" 
+                name="phone"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder="(555) 123-4567"
+              />
+            </div>
+            
+            <div>
+              <label for="document-type" class="block text-sm font-medium text-gray-700 mb-1">
+                Document Type
+              </label>
+              <select 
+                id="document-type" 
+                name="document-type"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option value="">Select document type</option>
+                <option value="birth-certificate">Birth Certificate</option>
+                <option value="fbi-background-check">FBI Background Check</option>
+                <option value="university-transcript">University Transcript</option>
+                <option value="marriage-certificate">Marriage Certificate</option>
+                <option value="divorce-decree">Divorce Decree</option>
+                <option value="business-documents">Business Documents</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            
+            <div>
+              <label for="message" class="block text-sm font-medium text-gray-700 mb-1">
+                Additional Details
+              </label>
+              <textarea 
+                id="message" 
+                name="message" 
+                rows="3"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder="Tell us about your specific needs..."
+              ></textarea>
+            </div>
+            
+            <input type="hidden" name="country" value={countryName} />
+            <input type="hidden" name="service-type" value={hagueMember ? 'apostille' : 'legalization'} />
+            
+            <button 
+              type="submit"
+              class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200"
+            >
+              Get Free Quote
+            </button>
+          </form>
+        </div>
+        
+        <!-- Benefits & Info -->
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-xl font-semibold text-gray-900 mb-4">
+              Why Choose Notary911?
+            </h3>
+            
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                  <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-medium text-gray-900">Fast Turnaround</h4>
+                  <p class="text-sm text-gray-600">1-2 business days in New York City</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                  <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-medium text-gray-900">Expert Guidance</h4>
+                  <p class="text-sm text-gray-600">We handle the entire process for you</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                  <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-medium text-gray-900">Certified Translations</h4>
+                  <p class="text-sm text-gray-600">Professional translation services available</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                  <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-medium text-gray-900">100% Guarantee</h4>
+                  <p class="text-sm text-gray-600">If we accept the document, an apostille will be issued.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-gray-50 rounded-lg p-4">
+            <h4 class="font-medium text-gray-900 mb-2">Need Help?</h4>
+            <p class="text-sm text-gray-600 mb-3">
+              Our experts are available to answer any questions about document authentication for {countryName}.
+            </p>
+            <div class="flex items-center text-sm text-gray-600">
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+              </svg>
+              <span>+1 (646) 350-2807</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('country-contact-form');
+    if (form) {
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const buttonEl = submitBtn instanceof HTMLButtonElement ? submitBtn : null;
+        const originalLabel = submitBtn?.innerHTML ?? '';
+
+        try {
+          if (buttonEl) {
+            buttonEl.disabled = true;
+            buttonEl.innerHTML = 'Sending...';
+          }
+
+          // Get form data
+          const formData = new FormData(form);
+          
+          // Parse name into firstName and lastName
+          const fullName = formData.get('name')?.toString().trim() ?? '';
+          const [firstName = '', ...rest] = fullName.split(' ');
+          const lastName = (rest.join(' ') || '(none)').trim();
+
+          // Prepare contact data for API
+          const contactData = {
+            firstName,
+            lastName,
+            email: formData.get('email')?.toString() ?? '',
+            phone: formData.get('phone')?.toString() ?? '',
+            serviceType: formData.get('service-type')?.toString() ?? 'apostille',
+            zipcode: 'NYC', // Default for country pages
+            requestedDate: '',
+            documentType: formData.get('document-type')?.toString() ?? '',
+            message: `Country: ${formData.get('country')?.toString() ?? ''}\nDocument Type: ${formData.get('document-type')?.toString() ?? ''}\nAdditional Details: ${formData.get('message')?.toString() ?? ''}`,
+            smsOptin: ''
+          };
+
+          // Validate required fields
+          const requiredFields = ['firstName', 'email', 'phone'] as const;
+          for (const field of requiredFields) {
+            if (!contactData[field]) {
+              const readableField = field.replace(/([A-Z])/g, ' $1').toLowerCase();
+              throw new Error(`Please fill in the ${readableField.trim()} field`);
+            }
+          }
+
+          // Send to API
+          const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(contactData)
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            // Show success message briefly
+            if (buttonEl) {
+              buttonEl.innerHTML = '✓ Quote Request Sent!';
+              buttonEl.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+              buttonEl.classList.add('bg-green-600');
+            }
+            
+            // Track conversion event
+            if (typeof gtag !== 'undefined') {
+              gtag('event', 'country_cta_submit', {
+                'event_category': 'Lead Generation',
+                'event_label': 'Country CTA Form',
+                'value': 1
+              });
+            }
+            
+            // Redirect to thank-you page after short delay
+            setTimeout(() => {
+              window.location.href = '/thank-you';
+            }, 1500);
+          } else {
+            throw new Error(result.error || 'Failed to send quote request');
+          }
+        } catch (error) {
+          console.error('Form submission error:', error);
+          
+          if (buttonEl) {
+            buttonEl.disabled = false;
+            buttonEl.innerHTML = '✗ Try Again';
+            buttonEl.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            buttonEl.classList.add('bg-red-600');
+            
+            setTimeout(() => {
+              buttonEl.innerHTML = originalLabel;
+              buttonEl.classList.remove('bg-red-600');
+              buttonEl.classList.add('bg-blue-600', 'hover:bg-blue-700');
+            }, 3000);
+          }
+          
+          alert(`Error: ${error instanceof Error ? error.message : 'Failed to send quote request. Please try again or contact us directly.'}`);
+        }
+      });
+    }
+  });
+</script>

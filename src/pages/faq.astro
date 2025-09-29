@@ -1,0 +1,403 @@
+---
+// FAQ Page - Frequently Asked Questions
+import Layout from '../components/layout/Layout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import FAQ from '../components/interactive/FAQ.astro';
+import { canonicalFor } from '../lib/env';
+
+const title = 'Frequently Asked Questions - Notary911 Mobile Notary Services';
+const description = 'Get answers to common questions about mobile notary services, apostilles, online notarization, and more. Find out how Notary911 can help with your document needs in NYC and Miami.';
+
+const breadcrumbs = [
+  { name: 'FAQ', url: '/faq' }
+];
+
+// Comprehensive FAQ data organized by category
+const generalFAQs = [
+  {
+    question: "What does a notary public do?",
+    answer: "A notary public is an official appointed by the state to serve as an impartial witness in performing various official acts related to the signing of important documents. We verify your identity, witness the signing, and apply our official seal to help prevent fraud and ensure document authenticity."
+  },
+  {
+    question: "Where can I find a notary near me?",
+    answer: "Notary911 offers mobile notary services across all NYC boroughs (Manhattan, Brooklyn, Queens, Bronx, Staten Island) and Miami neighborhoods. We can meet you at home, the office, hospitals, nursing homes, or other convenient locations. Our mobile service eliminates the need to travel to a notary office."
+  },
+  {
+    question: "What identification do I need for notarization?",
+    answer: "You need a valid government-issued photo ID such as a driver's license, passport, state ID, or military ID. The ID must be current and not expired. We cannot accept photocopies or digital images of IDs - the original physical document is required."
+  },
+  {
+    question: "How quickly can you respond to a notary request?",
+    answer: "We typically arrive 90 minutes from your call in Manhattan and Brooklyn. We offer same-day and emergency notarization services when available."
+  },
+  {
+    question: "Do you offer same-day or emergency notarizations?",
+    answer: "Yes. We handle urgent, last-minute appointments including evenings and weekends when available. Our extended hours (9 AM - 9:30 PM weekdays, 10 AM - 9 PM weekends) make it easier to accommodate your schedule. Emergency requests are prioritized based on urgency and location."
+  },
+  {
+    question: "Can you meet me at my home or office?",
+    answer: "Absolutely. Our mobile notaries travel to homes, offices, hospitals, nursing homes, rehabilitation centers, correctional facilities, and other locations across NYC and Miami. We bring all necessary equipment and supplies to complete your notarization on-site."
+  },
+  {
+    question: "Do I need witnesses?",
+    answer: "Some documents require witnesses in addition to notarization. We can provide witness services if needed (for an additioanl fee), or you can bring your own witnesses. Please mention this requirement when booking so we can ensure proper compliance with state requirements."
+  },
+  {
+    question: "Are you licensed and insured?",
+    answer: "Yes, we are fully licensed notaries in New York and Florida, and carry comprehensive liability insurance. All our notaries undergo background checks and continuing education. We maintain the highest standards of professionalism and compliance with state regulations."
+  }
+];
+const bookingPaymentFAQs = [
+  {
+    question: "How do I book mobile notary services?",
+    answer: "You can book our mobile notary services filling out our online booking form, or using our booking system. We'll confirm your appointment and provide all necessary details including arrival time, required documents, and payment information."
+  },
+  {
+    question: "What payment methods do you accept?",
+    answer: "We accept major credit cards (Visa, MasterCard, American Express), PayPal, and cash. Payment is typically due at the time of booking. We provide receipts for all transactions."
+  },
+  {
+    question: "Will I get a receipt?",
+    answer: "Yes. We provide digital receipts for every appointment. Digital receipts are emailed immediately after service."
+  },
+  {
+    question: "What are your service fees?",
+    answer: "Our fees vary based on location, urgency, and service type. Apostille services have separate pricing. We provide transparent, upfront pricing with no hidden fees."
+  },
+];
+const apostilleFAQs = [
+  {
+    question: "What is an apostille?",
+    answer: "An apostille is an international certificate that authenticates the origin of a public document for use in countries that are party to the Hague Convention. It's essentially a 'super notarization' that makes your U.S. document legally valid in over 120 countries worldwide."
+  },
+  {
+    question: "Do you handle apostille services?",
+    answer: "Yes. We manage the complete apostille process from initial notarization through state certification and apostille authentication. Our services include document notariztion, state-level authentication, federal apostille processing, and optionaltranslation and international shipping to your destination country."
+  },
+  {
+    question: "How long does an apostille take?",
+    answer: "Processing times vary by state and service level. Standard processing in New York City typically takes 1-2 business days, while expedited services can be completed same day. Federal apostilles through the U.S. Department of State take 4-5 weeks - depending on the type of document. We provide current timelines when you book and offer rush services for urgent needs."
+  },
+  {
+    question: "Do you provide apostille services for federal documents?",
+    answer: "Yes, we handle both state and federal apostilles. Federal documents (like FBI background checks, IRS documents, etc.) are processed through the U.S. Department of State, while state documents (birth certificates, marriage certificates, etc.) go through the appropriate Secretary of State office. We guide you through the entire process."
+  },
+  {
+    question: "What documents can be apostilled?",
+    answer: "Most public documents can be apostilled, including birth certificates, marriage certificates, death certificates, divorce decrees, academic transcripts, diplomas, FBI background checks, power of attorney documents, and business formation documents. We can help determine if your document qualifies for apostille authentication."
+  },
+  {
+    question: "Do I need to be present for apostille services?",
+    answer: "For the initial notarization, yes - you must be present to sign the document. However, once notarized, we can handle the rest of the apostille process on your behalf, including state and federal authentication. We'll keep you updated throughout the process and deliver the completed apostille to you."
+  }
+];
+
+const onlineNotarizationFAQs = [
+  {
+    question: "Can I notarize documents online in New York?",
+    answer: "Yes. New York allows electronic notarization (e-notarization) and remote online notarization (RON). The notary must be physically located in New York during the session, and we use secure video conferencing technology to conduct the notarization remotely while maintaining full legal compliance."
+  },
+  {
+    question: "How does online notarization work?",
+    answer: "You join a secure video call with our licensed notary, present your ID for verification, and sign the document electronically using a digital signature. The entire session is recorded and logged according to state requirements. You'll receive a digitally notarized document that's legally equivalent to a traditional notarization."
+  },
+  {
+    question: "What technology do I need for online notarization?",
+    answer: "You need a computer, tablet, or smartphone with a camera, microphone, and internet connection. We'll send you a secure link to join the video session. The process is user-friendly and we provide technical support if needed. Most modern devices work perfectly with our platform."
+  },
+  {
+    question: "Is online notarization legally valid?",
+    answer: "Yes, when performed by a licensed notary in compliance with state regulations, online notarization is fully legally valid. The electronically notarized document has the same legal effect as a traditional paper notarization. We ensure full compliance with New York's e-notarization requirements."
+  },
+  {
+    question: "What documents can be notarized online?",
+    answer: "Most documents can be notarized online, including powers of attorney, affidavits, contracts, loan documents, and various legal forms. Some documents with specific requirements (like real estate closings) may need traditional notarization. We can advise you on the best approach for your specific document."
+  }
+];
+const translationFAQs = [
+  {
+    question: "What languages do you offer for translation services?",
+    answer: "We provide certified translations in over 40 languages including Spanish, French, German, Chinese (Mandarin and Cantonese), Arabic, Russian, Portuguese, Italian, Japanese, Korean, and many others. All translations include notarization and are accepted by courts, government agencies, and international organizations."
+  },
+  {
+    question: "How long do translations take?",
+    answer: "Translation time depends on document length and complexity. Simple documents (1-2 pages) typically take 1-2 business days, while longer documents may take 5-7 business days. We provide accurate time estimates when you submit your documents."
+  },
+  {
+    question: "Are your translations certified?",
+    answer: "Yes, all our translations are certified and notarized. We provide a certificate of accuracy with each translation, and our translators are native speakers with professional credentials. Our translations are accepted by courts, embassies, universities, and government agencies worldwide."
+  }
+];
+
+// Combine all FAQs for the main FAQ component
+const allFAQs = [
+  ...generalFAQs,
+  ...apostilleFAQs,
+  ...onlineNotarizationFAQs,
+  ...bookingPaymentFAQs,
+  ...translationFAQs
+];
+
+// Create consolidated FAQPage schema for the entire page
+const consolidatedFAQSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": allFAQs.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+
+---
+
+<Layout 
+  title={title}
+  description={description}
+  canonical={canonicalFor('/faq')}
+  schema={[consolidatedFAQSchema]}
+>
+  <main class="min-h-screen bg-white">
+    <!-- Breadcrumbs -->
+    <Breadcrumbs items={breadcrumbs} />
+
+    <!-- Hero Section -->
+    <section class="relative py-16 bg-gradient-to-br from-primary/5 via-white to-secondary/5">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight font-display">
+            <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              Frequently Asked Questions
+            </span>
+          </h1>
+          
+          <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+            Find answers to common questions about our mobile notary services, apostilles, 
+            online notarization, and more.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Categories -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+          <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-8 mb-16">
+            <a href="#general-faq" class="text-center block focus:outline-none focus:ring-2 focus:ring-accent/50 rounded-xl">
+              <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold text-neutral-900 mb-2">General Notary</h3>
+              <p class="text-sm text-neutral-600">Basic notary services and requirements</p>
+            </a>
+
+            <a href="#apostille-faq" class="text-center block focus:outline-none focus:ring-2 focus:ring-accent/50 rounded-xl">
+              <div class="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold text-neutral-900 mb-2">Apostille Services</h3>
+              <p class="text-sm text-neutral-600">International document authentication</p>
+            </a>
+
+            <a href="#online-notarization-faq" class="text-center block focus:outline-none focus:ring-2 focus:ring-accent/50 rounded-xl">
+              <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.666.804 4.332A1 1 0 0113 20H7a1 1 0 01-.707-1.707L7.22 15H5a2 2 0 01-2-2V5zm5.771 7H5V5h10v7H8.771z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold text-neutral-900 mb-2">Online Notarization</h3>
+              <p class="text-sm text-neutral-600">Remote notary services</p>
+            </a>
+
+            <a href="#booking-payment-faq" class="text-center block focus:outline-none focus:ring-2 focus:ring-accent/50 rounded-xl">
+              <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold text-neutral-900 mb-2">Booking & Payment</h3>
+              <p class="text-sm text-neutral-600">How to book and pay for services</p>
+            </a>
+
+            <a href="#translation-faq" class="text-center block focus:outline-none focus:ring-2 focus:ring-accent/50 rounded-xl">
+              <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M7 2a1 1 0 011 1v1h3a1 1 0 110 2H9.578a18.87 18.87 0 01-1.724 4.78c.29.354.596.696.914 1.026a1 1 0 11-1.44 1.389c-.188-.196-.373-.396-.554-.6a19.098 19.098 0 01-3.107 3.567 1 1 0 01-1.334-1.49 17.087 17.087 0 003.13-3.733 18.992 18.992 0 01-1.487-2.494 1 1 0 111.79-.89c.234.47.489.928.764 1.372.417-.934.752-1.913.997-2.927H3a1 1 0 110-2h3V3a1 1 0 011-1zm6 6a1 1 0 01.894.553l2.991 5.982a.869.869 0 01.02.037l.99 1.98a1 1 0 11-1.79.895L15.383 16h-4.764l-.724 1.447a1 1 0 11-1.788-.894l.99-1.98.019-.038 2.99-5.982A1 1 0 0113 8zm-1.382 6h2.764L13 11.236 11.618 14z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold text-neutral-900 mb-2">Translation Services</h3>
+              <p class="text-sm text-neutral-600">Certified document translation</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anchored FAQ Sections -->
+    <FAQ 
+      sectionId="general-faq"
+      faqs={generalFAQs}
+      title="General Notary FAQs"
+      description="Basic notary services, ID requirements, availability, and on-site visits."
+      showAll={true}
+      noSchema={true}
+    />
+
+    <FAQ 
+      sectionId="apostille-faq"
+      faqs={apostilleFAQs}
+      title="Apostille Services FAQs"
+      description="International document authentication, timelines, and document types."
+      showAll={true}
+      noSchema={true}
+    />
+
+    <FAQ 
+      sectionId="online-notarization-faq"
+      faqs={onlineNotarizationFAQs}
+      title="Online Notarization FAQs"
+      description="How remote notarization works, legality, and tech requirements."
+      showAll={true}
+      noSchema={true}
+    />
+
+    <FAQ 
+      sectionId="booking-payment-faq"
+      faqs={bookingPaymentFAQs}
+      title="Booking & Payment FAQs"
+      description="How to book, pricing, receipts, and discounts."
+      showAll={true}
+      noSchema={true}
+    />
+
+    <FAQ 
+      sectionId="translation-faq"
+      faqs={translationFAQs}
+      title="Translation Services FAQs"
+      description="Certified translations, timelines, and accepted languages."
+      showAll={true}
+      noSchema={true}
+    />
+
+    <!-- Additional Help Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">
+            Still Have Questions?
+          </h2>
+          
+          <p class="text-lg text-neutral-700 mb-8 leading-relaxed">
+            Our team is here to help with any questions about our notary services, 
+            apostilles, or document requirements.
+          </p>
+          
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-2xl p-8">
+              <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-neutral-900 mb-4">Contact Us</h3>
+              <p class="text-neutral-700 mb-6">
+                Get in touch with our team for personalized assistance with your notary needs.
+              </p>
+              <a 
+                href="/contact" 
+                class="inline-flex items-center justify-center px-6 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+              >
+                Contact Us
+              </a>
+            </div>
+            
+            <div class="bg-gradient-to-br from-secondary/5 to-accent/5 rounded-2xl p-8">
+              <div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h6a1 1 0 100-2H6zm6 4a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-neutral-900 mb-4">Book Appointment</h3>
+              <p class="text-neutral-700 mb-6">
+                Schedule your notary service online or call us for immediate assistance.
+              </p>
+              <a 
+                href="/book-appointment" 
+                class="inline-flex items-center justify-center px-6 py-3 bg-secondary text-white font-semibold rounded-xl hover:bg-secondary/90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+              >
+                Book Notary Service
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Areas -->
+    <section class="py-16 bg-gradient-to-br from-neutral-50 to-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">
+            Service Areas
+          </h2>
+          
+          <p class="text-lg text-neutral-700 mb-8 leading-relaxed">
+            We provide mobile notary services throughout New York City and Miami.
+          </p>
+          
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-2xl p-8 shadow-lg">
+              <h3 class="text-2xl font-bold text-neutral-900 mb-4">New York City</h3>
+              <ul class="text-neutral-700 space-y-2 text-left">
+                <li>• Manhattan</li>
+                <li>• Brooklyn</li>
+                <li>• Queens</li>
+                <li>• Bronx</li>
+                <li>• Staten Island</li>
+                <li>• Nassau County</li>
+                <li>• Westchester County</li>
+              </ul>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 shadow-lg">
+              <h3 class="text-2xl font-bold text-neutral-900 mb-4">Miami, Florida</h3>
+              <ul class="text-neutral-700 space-y-2 text-left">
+                <li>• Miami</li>
+                <li>• Miami Beach</li>
+                <li>• Coral Gables</li>
+                <li>• Aventura</li>
+                <li>• Doral</li>
+                <li>• Homestead</li>
+                <li>• And surrounding areas</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legal Disclaimer -->
+    <section class="py-8 bg-neutral-100">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <p class="text-sm text-neutral-600">
+            <strong>New York | Miami</strong><br/>
+            Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+          </p>
+          <p class="text-xs text-neutral-500 mt-4">
+            The information on this website is for general informational purposes only and is not legal advice.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

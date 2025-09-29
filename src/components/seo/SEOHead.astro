@@ -1,0 +1,131 @@
+---
+// SEOHead.astro - Comprehensive SEO head component with schema markup
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  schema?: object;
+  keywords?: string;
+  author?: string;
+}
+
+const {
+  title,
+  description,
+  canonical = Astro.url.href,
+  ogImage = '/images/og-default.jpg',
+  ogType = 'website',
+  schema,
+  author = 'Notary911'
+} = Astro.props;
+
+const siteTitle = "Notary911 - Professional Mobile Notary Services";
+const fullTitle = title && title.includes('Notary911') ? title : `${title || 'Page'} | ${siteTitle}`;
+const fullImageUrl = ogImage && ogImage.startsWith('http') ? ogImage : `https://notary911.com${ogImage || '/images/og-default-new.svg'}`;
+
+// Ensure description is within optimal length (150-160 characters)
+const metaDescription = description && description.length > 160 
+  ? description.substring(0, 157) + '...' 
+  : description || 'Professional mobile notary services with extended hours in New York City and Miami.';
+---
+
+<!-- Primary Meta Tags -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{fullTitle}</title>
+<meta name="title" content={fullTitle} />
+<meta name="description" content={metaDescription} />
+<meta name="author" content={author} />
+<meta name="robots" content="index, follow" />
+
+<!-- Canonical URL -->
+<link rel="canonical" href={canonical} />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={ogType} />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={metaDescription} />
+<meta property="og:image" content={fullImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Notary911 - Professional Mobile Notary Services" />
+<meta property="og:site_name" content="Notary911" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:updated_time" content={new Date().toISOString()} />
+
+<!-- Additional Open Graph for Business -->
+<meta property="og:business:contact_data:street_address" content="123 Main Street, New York, NY 10001" />
+<meta property="og:business:contact_data:locality" content="New York" />
+<meta property="og:business:contact_data:region" content="NY" />
+<meta property="og:business:contact_data:postal_code" content="10001" />
+<meta property="og:business:contact_data:country_name" content="United States" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonical} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={metaDescription} />
+<meta name="twitter:image" content={fullImageUrl} />
+<meta name="twitter:image:alt" content="Notary911 - Professional Mobile Notary Services" />
+<meta name="twitter:creator" content="@notary911" />
+<meta name="twitter:site" content="@notary911" />
+<meta name="twitter:domain" content="notary911.com" />
+
+<!-- WhatsApp / Telegram Rich Links -->
+<meta property="og:image:type" content="image/svg+xml" />
+<meta property="og:image:secure_url" content={fullImageUrl} />
+
+<!-- Additional Rich Link Support -->
+<meta name="application-name" content="Notary911" />
+<meta name="apple-mobile-web-app-title" content="Notary911" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+<!-- Rich Link Preview for Messaging Apps -->
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/svg+xml" />
+<meta property="og:image:secure_url" content={fullImageUrl} />
+
+<!-- LinkedIn Rich Links -->
+<meta property="og:image:url" content={fullImageUrl} />
+<meta property="og:image:type" content="image/svg+xml" />
+
+<!-- Additional Meta Tags -->
+<meta name="theme-color" content="#60a5fa" />
+<meta name="msapplication-TileColor" content="#60a5fa" />
+<meta name="format-detection" content="telephone=yes" />
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" href="/images/favicon.png" />
+<link rel="apple-touch-icon" href="/images/favicon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<!-- DNS Prefetch for Performance -->
+<link rel="dns-prefetch" href="//www.google-analytics.com" />
+
+<!-- LCP Optimization - Preload critical logo -->
+<link rel="preload" href="/images/logo.svg" as="image" type="image/svg+xml" fetchpriority="high" />
+
+<!-- Schema Markup -->
+{schema && (
+  Array.isArray(schema) ? (
+    schema.map((s, index) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))
+  ) : (
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  )
+)}
+
+<!-- Using system San Francisco fonts - no font preloading needed -->
+
+<!-- Security Headers -->
+<meta http-equiv="X-Content-Type-Options" content="nosniff" />
+<meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+
+<!-- Minimal, modern head — legacy/unused SEO meta removed -->

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popover Menu Test</title>
+    <style>
+        .popover-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            width: 20rem;
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.95) translateY(0.5rem);
+            transition: all 0.2s ease;
+            display: none !important;
+        }
+        
+        .popover-menu.js-visible {
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: scale(1) translateY(0) !important;
+        }
+        
+        .popover-trigger {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease;
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            cursor: pointer;
+        }
+        
+        .popover-trigger:hover {
+            background: #e5e7eb;
+        }
+        
+        .relative {
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .test-section {
+            margin: 2rem 0;
+            padding: 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Popover Menu Visibility Test</h1>
+        
+        <div class="test-section">
+            <h2>Test 1: Default State (Should be hidden)</h2>
+            <div class="relative">
+                <button class="popover-trigger" onclick="togglePopover('test1')">
+                    Services
+                    <span style="margin-left: 0.5rem;">▼</span>
+                </button>
+                <div id="test1" class="popover-menu" style="display: none;">
+                    <div style="padding: 1rem;">
+                        <p>This menu should be hidden by default</p>
+                        <ul>
+                            <li>Mobile Notary Services</li>
+                            <li>Apostille Services</li>
+                            <li>Translation Services</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Test 2: Multiple Menus (All should be hidden by default)</h2>
+            <div style="display: flex; gap: 1rem;">
+                <div class="relative">
+                    <button class="popover-trigger" onclick="togglePopover('test2a')">
+                        Services
+                        <span style="margin-left: 0.5rem;">▼</span>
+                    </button>
+                    <div id="test2a" class="popover-menu" style="display: none;">
+                        <div style="padding: 1rem;">Services Menu</div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <button class="popover-trigger" onclick="togglePopover('test2b')">
+                        Locations
+                        <span style="margin-left: 0.5rem;">▼</span>
+                    </button>
+                    <div id="test2b" class="popover-menu" style="display: none;">
+                        <div style="padding: 1rem;">Locations Menu</div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <button class="popover-trigger" onclick="togglePopover('test2c')">
+                        About
+                        <span style="margin-left: 0.5rem;">▼</span>
+                    </button>
+                    <div id="test2c" class="popover-menu" style="display: none;">
+                        <div style="padding: 1rem;">About Menu</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Test 3: JavaScript Toggle</h2>
+            <p>Click the buttons above to test if the menus toggle correctly.</p>
+            <p><strong>Expected behavior:</strong> All menus should be hidden by default, and only one should be visible when clicked.</p>
+        </div>
+    </div>
+
+    <script>
+        function togglePopover(popoverId) {
+            const popover = document.getElementById(popoverId);
+            const isOpen = popover.classList.contains('js-visible');
+            
+            // Close all other popovers
+            document.querySelectorAll('.popover-menu').forEach(p => {
+                p.classList.remove('js-visible');
+                p.style.display = 'none';
+            });
+            
+            // Toggle current popover
+            if (!isOpen) {
+                popover.classList.add('js-visible');
+                popover.style.display = 'block';
+            } else {
+                popover.classList.remove('js-visible');
+                popover.style.display = 'none';
+            }
+        }
+        
+        // Ensure all popover menus are hidden on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.popover-menu').forEach(menu => {
+                menu.style.display = 'none';
+                menu.classList.remove('js-visible');
+            });
+        });
+    </script>
+</body>
+</html>

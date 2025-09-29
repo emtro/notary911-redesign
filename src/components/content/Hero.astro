@@ -1,0 +1,253 @@
+---
+// Hero.astro - Homepage hero section with comprehensive SEO optimization and schema markup
+import siteData from '../../data/siteData.json';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  ctaPrimary: {
+    text: string;
+    href: string;
+  };
+  trustIndicators?: string[];
+  serviceAreas?: string[];
+}
+
+const { 
+  title, 
+  subtitle, 
+  ctaPrimary, 
+  trustIndicators = ['Licensed & Insured Since 2015', 'Professional & Discreet', 'Always On Time'],
+  serviceAreas = siteData.business.serviceAreas
+} = Astro.props;
+
+// Schema.org LocalBusiness markup for hero section
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "Notary",
+  "@id": "https://notary911.com/#organization",
+  "name": siteData.business.name,
+  "image": "https://notary911.com/images/logo.png",
+  "url": siteData.business.website,
+  "telephone": siteData.business.phone,
+  "email": siteData.business.email,
+  "address": Object.values(siteData.business.locations).map(location => ({
+    "@type": "PostalAddress",
+    "streetAddress": location.address.streetAddress,
+    "addressLocality": location.address.addressLocality,
+    "addressRegion": location.address.addressRegion,
+    "postalCode": location.address.postalCode,
+    "addressCountry": location.address.addressCountry
+  })),
+  "geo": Object.values(siteData.business.locations).map(location => ({
+    "@type": "GeoCoordinates",
+    "latitude": location.coordinates.latitude,
+    "longitude": location.coordinates.longitude
+  })),
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "21:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday", "Sunday"],
+      "opens": "10:00",
+      "closes": "21:00"
+    }
+  ],
+  "priceRange": "$$$",
+  "areaServed": serviceAreas.map(area => ({
+    "@type": "City",
+    "name": area
+  })),
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Notary Services",
+    "itemListElement": siteData.services.map(service => ({
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": service.name,
+        "description": service.description,
+        "provider": {
+          "@type": "Organization",
+          "@id": "https://notary911.com/#organization"
+        }
+      }
+    }))
+  },
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://notary911.com/book-appointment",
+      "actionPlatform": [
+        "http://schema.org/DesktopWebPlatform",
+        "http://schema.org/MobileWebPlatform"
+      ]
+    },
+    "result": {
+      "@type": "Reservation",
+      "name": "Notary Service Appointment"
+    }
+  }
+};
+
+// Service schema for hero services mention
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Mobile Notary Services",
+  "description": "Professional mobile notary and apostille services in NYC and Miami",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://notary911.com/#organization"
+  },
+  "areaServed": serviceAreas,
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://notary911.com/book-appointment",
+    "serviceName": "Online Booking"
+  }
+};
+---
+
+<section class="relative py-8 sm:py-12 lg:py-16 hero-section prevent-layout-shift overflow-hidden">
+  <!-- Animated background elements -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -right-40 w-80 h-80 hero-orb hero-orb--primary rounded-full animate-pulse"></div>
+    <div class="absolute -bottom-40 -left-40 w-96 h-96 hero-orb hero-orb--secondary rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+  </div>
+  
+  <!-- Schema Markup -->
+  <script is:inline type="application/ld+json" set:html={JSON.stringify([businessSchema, serviceSchema])} />
+  
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-4xl mx-auto">
+      <!-- Content Column -->
+      <div class="text-center">
+        
+        <!-- Main Heading - SEO Optimized H1 -->
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 leading-tight font-display animate-fade-in-up">
+          {title}
+        </h1>
+        
+        <!-- Subtitle -->
+        <p class="text-base sm:text-lg text-neutral-700 mb-6 leading-relaxed max-w-2xl mx-auto animate-fade-in-up" style="animation-delay: 0.2s;">
+          {subtitle}
+        </p>
+        
+        <!-- Trust Points -->
+        <ul class="flex flex-wrap gap-3 mb-8 justify-center" role="list">
+          {trustIndicators.map((indicator, index) => (
+            <li class="flex items-center gap-2 text-neutral-600 animate-fade-in-up hover:scale-105 transition-transform duration-300" style={`animation-delay: ${0.4 + (index * 0.1)}s;`}>
+              <svg class="w-5 h-5 text-success animate-bounce" style={`animation-delay: ${0.6 + (index * 0.1)}s; animation-duration: 2s;`} fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+              </svg>
+              <span class="text-sm font-medium">{indicator}</span>
+            </li>
+          ))}
+        </ul>
+        
+        <!-- Call-to-Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 sm:gap-3 justify-center mb-6">
+          <a 
+            href="/book-appointment"
+            class="group inline-flex items-center justify-center px-6 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 min-w-[200px] lg:min-w-[180px] hover:scale-105 animate-fade-in-up"
+            style="animation-delay: 0.8s;"
+            aria-label="Reserve Your Notary"
+          >
+            Reserve Your Notary
+            <svg class="ml-2 w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          <a 
+            href="/services/mobile-notary/"
+            class="group inline-flex items-center justify-center px-6 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 min-w-[200px] lg:min-w-[180px] hover:scale-105 animate-fade-in-up"
+            style="animation-delay: 1s;"
+            aria-label="Mobile Notary Services"
+          >
+            Mobile Notary Services
+            <svg class="ml-2 w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          <a 
+            href="/services/apostille-services/"
+            class="group inline-flex items-center justify-center px-6 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 min-w-[200px] lg:min-w-[180px] hover:scale-105 animate-fade-in-up"
+            style="animation-delay: 1.2s;"
+            aria-label="Apostille Services"
+          >
+            Apostille Services
+            <svg class="ml-2 w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+        </div>
+        
+        <!-- Service Areas -->
+        <div class="animate-fade-in-up" style="animation-delay: 1.4s;">
+          <p class="text-sm text-neutral-600 mb-3 font-medium">Proudly serving:</p>
+          <div class="flex flex-wrap gap-2 justify-center">
+            {serviceAreas.map((area, index) => {
+              const areaSlug = area.toLowerCase().replace(/\s+/g, '-');
+              const locationUrl = areaSlug === 'miami' ? '/locations/miami/' : `/locations/${areaSlug}/`;
+              return (
+                <a
+                  href={locationUrl}
+                  class="px-3 py-1 text-primary text-sm rounded-full font-medium transition-all duration-300 hover:bg-neutral-50 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:ring-offset-2 focus:ring-offset-white animate-fade-in-up"
+                  style={`animation-delay: ${1.6 + (index * 0.1)}s;`}
+                  aria-label={`View notary services in ${area}`}
+                >
+                  {area}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Keep hero content layered above decorative background elements */
+  .hero-section {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+  }
+  .hero-orb {
+    backdrop-filter: blur(40px);
+  }
+
+  .hero-orb--primary {
+    background: rgba(var(--color-primary-rgb), 0.18);
+  }
+
+  .hero-orb--secondary {
+    background: rgba(var(--color-secondary-rgb), 0.16);
+  }
+
+  /* Animation keyframes */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+    opacity: 0;
+  }
+</style>

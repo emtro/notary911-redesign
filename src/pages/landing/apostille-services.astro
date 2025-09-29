@@ -1,0 +1,353 @@
+---
+// Apostille Services Landing Page - Optimized for Google Ads
+import LandingLayout from '../../components/layout/LandingLayout.astro';
+import QuoteWidget from '../../components/QuoteWidget.astro';
+import siteData from '../../data/siteData.json';
+
+const title = "Apostille Services NYC & Miami - Fast Document Authentication";
+const description = "Professional apostille services in NYC and Miami. Same-day expedited service available in New York City. Get your documents authenticated for international use. Book now!";
+
+const phoneHref = siteData.business.phone.replace(/[^\d+]/g, '');
+
+// Landing page schema
+const landingPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Apostille Services",
+  "description": "Professional apostille and document authentication services for international use",
+  "serviceType": "Document Authentication",
+  "url": "https://notary911.com/landing/apostille-services/",
+  "provider": {
+    "@type": "Organization",
+    "name": siteData.business.name,
+    "url": siteData.business.website,
+    "telephone": siteData.business.phone
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "New York City",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "New York"
+      }
+    },
+    {
+      "@type": "City", 
+      "name": "Miami",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Florida"
+      }
+    }
+  ],
+  "offers": {
+    "@type": "Offer",
+    "description": "Apostille services with same-day expedited option",
+    "priceCurrency": "USD",
+    "url": "https://notary911.com/landing/apostille-services/",
+    "availability": "https://schema.org/InStock"
+  }
+};
+---
+
+<LandingLayout 
+  title={title}
+  description={description}
+  canonical="https://notary911.com/landing/apostille-services/"
+  ogImage="/images/apostille-services-og.jpg"
+  ogType="website"
+  schema={landingPageSchema}
+  pageType="landing"
+>
+  <!-- Hero Section - Modern Clean Design -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left Column - Main Content -->
+          <div class="text-center lg:text-left">
+        <!-- Badge -->
+        <div class="inline-flex items-center px-4 py-2 bg-secondary/10 text-secondary text-sm font-medium rounded-full mb-6">
+          ✓ Licensed & Certified
+        </div>
+        
+        <h1 class="text-5xl sm:text-6xl font-bold mb-6 leading-tight text-neutral-900">
+          Apostille Services NYC & Miami
+        </h1>
+        <p class="text-xl text-neutral-600 mb-8 leading-relaxed max-w-3xl mx-auto">
+          Get your documents authenticated for international use. 
+          <span class="text-neutral-900 font-semibold">Same-day expedited service available. Book now!</span>
+        </p>
+        
+        <!-- Pricing Highlight -->
+        <div class="bg-secondary/10 rounded-lg p-6 mb-8 max-w-md mx-auto border border-secondary/20">
+          <div class="text-3xl font-bold mb-2 text-secondary">$310.50</div>
+          <div class="text-lg text-neutral-700">First Document</div>
+          <div class="text-sm text-neutral-600">1 Business Day Turnaround</div>
+        </div>
+        
+        <!-- Primary CTA -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <a 
+            href="/quote"
+            class="inline-flex items-center px-8 py-4 bg-secondary text-white font-bold text-lg rounded-lg hover:bg-secondary/90 transition-colors shadow-lg"
+          >
+            📞 Get Apostille Quote Now
+          </a>
+          <a 
+            href={`tel:${phoneHref}`}
+            class="inline-flex items-center px-8 py-4 bg-white text-secondary font-bold text-lg rounded-lg hover:bg-gray-100 transition-colors shadow-lg"
+          >
+            Call {siteData.business.phone}
+          </a>
+        </div>
+        
+        <!-- Trust Indicators -->
+        <div class="flex flex-wrap justify-center gap-6 text-sm">
+          <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            Licensed & Certified
+          </div>
+          <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+            </svg>
+            Same Day Available
+          </div>
+          <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+            </svg>
+            NYC & Miami
+          </div>
+          </div>
+          
+          <!-- Right Column - Quote Widget -->
+          <div class="flex justify-center lg:justify-end">
+            <QuoteWidget 
+              variant="secondary"
+              title="Get Apostille Quote"
+              subtitle="Quick pricing for document authentication"
+              showPhone={true}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Documents Can Be Apostilled -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Documents We Can Apostille
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-neutral-50 rounded-lg p-6">
+            <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Birth Certificates</h3>
+            <p class="text-neutral-600">NYC and NY State birth certificates for international use.</p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-lg p-6">
+            <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Marriage Certificates</h3>
+            <p class="text-neutral-600">Marriage certificates from NYC and NY State.</p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-lg p-6">
+            <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Power of Attorney</h3>
+            <p class="text-neutral-600">Notarized power of attorney documents for international use.</p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-lg p-6">
+            <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">School Records</h3>
+            <p class="text-neutral-600">Transcripts, diplomas, and educational documents.</p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-lg p-6">
+            <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Business Documents</h3>
+            <p class="text-neutral-600">Articles of incorporation, certificates of good standing.</p>
+          </div>
+          
+          <div class="bg-neutral-50 rounded-lg p-6">
+            <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Court Documents</h3>
+            <p class="text-neutral-600">Divorce decrees, adoption papers, legal judgments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Steps -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Simple 3-Step Process
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+              1
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Notarize Document</h3>
+            <p class="text-neutral-600">We notarize your document if it isn't already notarized. Required first step for most apostilles.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+              2
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">County Authentication</h3>
+            <p class="text-neutral-600">Document is authenticated by the County Clerk before Department of State submission.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+              3
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Apostille Issued</h3>
+            <p class="text-neutral-600">New York State Department of State issues the final apostille certificate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl font-bold text-neutral-900 mb-12">
+          Transparent Pricing
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-neutral-50 rounded-lg p-8">
+            <h3 class="text-2xl font-bold text-neutral-900 mb-4">Standard Service</h3>
+            <div class="text-4xl font-bold text-primary mb-2">$310.50</div>
+            <div class="text-lg text-neutral-600 mb-6">First Document</div>
+            <ul class="text-left space-y-2 mb-8">
+              <li class="flex items-center">
+                <svg class="w-5 h-5 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+                1 Business Day Turnaround
+              </li>
+              <li class="flex items-center">
+                <svg class="w-5 h-5 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+                All Required Fees Included
+              </li>
+              <li class="flex items-center">
+                <svg class="w-5 h-5 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+                Professional Service
+              </li>
+            </ul>
+          </div>
+          
+          <div class="bg-primary text-white rounded-lg p-8">
+            <h3 class="text-2xl font-bold mb-4">Same-Day Expedited</h3>
+            <div class="text-4xl font-bold mb-2">$495.50</div>
+            <div class="text-lg mb-6">First Document</div>
+            <ul class="text-left space-y-2 mb-8">
+              <li class="flex items-center">
+                <svg class="w-5 h-5 text-yellow-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+                Same Day Service
+              </li>
+              <li class="flex items-center">
+                <svg class="w-5 h-5 text-yellow-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+                Must Submit by Noon
+              </li>
+              <li class="flex items-center">
+                <svg class="w-5 h-5 text-yellow-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                </svg>
+                Priority Processing
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <p class="text-sm text-neutral-600 mt-6">
+          Additional documents: $103.50 each
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section class="py-20 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-4xl font-bold mb-6 text-neutral-900">
+          Ready to Get Your Documents Apostilled?
+        </h2>
+        <p class="text-xl text-neutral-600 mb-12">
+          Get your documents authenticated for international use. Same-day service available.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-secondary text-white font-bold text-lg rounded-lg hover:bg-secondary/90 transition-colors shadow-lg"
+          >
+            📞 Get Apostille Quote Now
+          </a>
+          <a 
+            href={`tel:${phoneHref}`}
+            class="inline-flex items-center px-8 py-4 bg-white text-secondary font-bold text-lg rounded-lg hover:bg-neutral-50 transition-colors border-2 border-secondary"
+          >
+            Call {siteData.business.phone}
+          </a>
+        </div>
+        
+        <p class="text-sm mt-6 text-neutral-500">
+          Available Monday-Friday 9 AM-9:30 PM, Saturday-Sunday 10 AM-9 PM
+        </p>
+      </div>
+    </div>
+  </section>
+</LandingLayout>

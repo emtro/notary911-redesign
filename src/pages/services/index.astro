@@ -1,0 +1,367 @@
+---
+// /services/index.astro - Core services overview page replacing breadcrumb target
+import Layout from '../../components/layout/Layout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../components/seo/BreadcrumbSchema.astro';
+import ServiceCard from '../../components/content/ServiceCard.astro';
+import FAQ from '../../components/interactive/FAQ.astro';
+import siteData from '../../data/siteData.json';
+
+const title = 'Notary & Document Services | Notary911';
+const description = 'Explore mobile notary, apostille, and certified translation services from Notary911. Same-day availability across NYC and Miami with licensed professionals.';
+
+const breadcrumbs = [
+  { name: 'Services', url: '/services/' }
+];
+
+const services = siteData.services ?? [];
+const { business } = siteData;
+
+const heroHighlights = [
+  { label: 'Trusted since', value: business.founded },
+  { label: 'Documents notarized', value: business.documentsNotarized },
+  { label: 'Service areas covered', value: `${business.serviceAreas.length} service areas` }
+];
+
+const servicesSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  'name': 'Notary911 Professional Services',
+  'description': 'Comprehensive notary, apostille, and translation services available in New York City and Miami.',
+  'url': 'https://notary911.com/services/',
+  'itemListElement': services.map((service, index) => ({
+    '@type': 'ListItem',
+    'position': index + 1,
+    'item': {
+      '@type': 'Service',
+      'name': service.name,
+      'description': service.description,
+      'serviceType': service.name,
+      'url': `https://notary911.com${service.url}`,
+      ...(service.price ? {
+        'offers': {
+          '@type': 'Offer',
+          'priceCurrency': 'USD',
+          'price': typeof service.price === 'number' ? service.price.toFixed(2) : String(service.price).replace(/[^0-9.]/g, ''),
+          'url': `https://notary911.com${service.url}`
+        }
+      } : {})
+    }
+  }))
+};
+
+const serviceFAQs = [
+  {
+    question: 'Which services can I book with Notary911?',
+    answer: 'We provide mobile notary visits, apostille and document legalization, and certified translation services. Each service is available across New York City and Miami with flexible scheduling options.'
+  },
+  {
+    question: 'How do I decide which service I need?',
+    answer: 'If you only need a document notarized, choose mobile notary. Documents for international use usually require an apostille. When your paperwork is in another language, our certified translation team can translate and notarize it. Our team can guide you if you are unsure.'
+  },
+  {
+    question: 'Do you offer same-day or rush service?',
+    answer: 'Yes. Mobile notary appointments are often available within a couple of hours, and apostille processing includes expedited options when documents are ready before noon. Translation projects include rush pricing for urgent requests.'
+  },
+  {
+    question: 'Can I get multiple services in one visit?',
+    answer: 'Absolutely. Many clients combine mobile notary appointments with apostille submission or certified translations. Let us know what you need when booking so we can schedule the right specialists.'
+  },
+  {
+    question: 'How do I book a service or request a quote?',
+    answer: 'You can schedule online through our booking link, request a tailored quote, or call us directly at the number listed below. A dedicated coordinator will confirm details, pricing, and document requirements.'
+  }
+];
+---
+
+<Layout 
+  title={title}
+  description={description}
+  canonical="https://notary911.com/services/"
+  ogImage="/images/services-og.jpg"
+  ogType="website"
+  schema={servicesSchema}
+  pageType="service"
+>
+  <Breadcrumbs items={breadcrumbs} />
+  <BreadcrumbSchema items={breadcrumbs} />
+
+  <!-- Hero Section -->
+  <section class="py-16 bg-gradient-to-br from-primary/5 to-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl sm:text-5xl font-bold mb-6">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Professional Notary & Document Services
+          </span>
+        </h1>
+        <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+          Licensed professionals deliver mobile notarization, apostille processing, and certified translations across <a href="/locations/new-york-city/" class="text-primary hover:text-primary/80 font-medium">NYC</a> and <a href="/locations/miami/" class="text-primary hover:text-primary/80 font-medium">Miami</a>. 
+          Extended hours, transparent pricing, and concierge-level support for individuals and businesses.
+        </p>
+        
+        <!-- Trust indicators -->
+        <div class="flex flex-wrap justify-center gap-6 mb-8">
+          <div class="flex items-center text-neutral-600">
+            <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Licensed & Insured</span>
+          </div>
+          <div class="flex items-center text-neutral-600">
+            <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Extended Hours</span>
+          </div>
+          <div class="flex items-center text-neutral-600">
+            <svg class="w-5 h-5 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Same-Day Service</span>
+          </div>
+        </div>
+        
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-colors"
+          >
+            Book Service Now
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          <a 
+            href="/quote"
+            class="inline-flex items-center px-8 py-4 border border-primary text-primary hover:bg-primary hover:text-white font-semibold rounded-lg transition-colors"
+          >
+            Get Service Quote
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Service Features -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Why Choose Our Professional Services?
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Licensed & Insured</h3>
+            <p class="text-neutral-600">
+              All our notaries are licensed, bonded, and insured professionals with extensive experience handling sensitive legal documents.
+            </p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Extended Hours</h3>
+            <p class="text-neutral-600">
+              Available evenings, weekends, and holidays to accommodate your schedule. Same-day service available for urgent needs.
+            </p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Convenient Locations</h3>
+            <p class="text-neutral-600">
+              We come to you anywhere in NYC and Miami, or meet at our office, courthouse, or other convenient locations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Cards -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-4">
+          Services Tailored to Your Documents
+        </h2>
+        <p class="text-neutral-600 text-center max-w-3xl mx-auto mb-12">
+          Choose the service that matches your document requirements. Each option includes guidance from specialists experienced with legal, corporate, and personal paperwork.
+        </p>
+
+        <div class="flex flex-row gap-6 justify-center overflow-x-auto pb-4">
+          {services.map((service, index) => (
+            <div class="flex-shrink-0 w-80">
+              <ServiceCard 
+                service={service}
+                featured={index === 0}
+                ctaText="Explore service"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Areas -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-neutral-900 mb-12">
+          Service Areas
+        </h2>
+        <p class="text-lg text-neutral-600 text-center max-w-3xl mx-auto mb-12">
+          Professional notary and document services available across New York City and Miami with convenient scheduling and flexible meeting locations.
+        </p>
+        
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {business.serviceAreas?.slice(0, 6).map((area) => (
+            <div class="bg-white rounded-lg p-6 shadow-sm border hover:shadow-md transition-shadow">
+              <h3 class="font-semibold text-neutral-900 mb-2">{area}</h3>
+              <p class="text-sm text-neutral-600 mb-3">
+                {area === 'Miami' ? 'Miami' : `All ${area} neighborhoods`}
+              </p>
+              <a 
+                href={`/locations/${area.toLowerCase().replace(' ', '-')}/`}
+                class="text-primary hover:text-primary/80 font-medium text-sm"
+              >
+                {area} services →
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section class="py-16 bg-neutral-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div>
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">
+            A unified partner for every document milestone
+          </h2>
+          <p class="text-neutral-700 leading-relaxed mb-6">
+            From the first signature to international legalization, our coordinators manage the moving pieces so you can stay focused on your plans. We combine concierge scheduling, document tracking, and vetted specialists in one streamlined experience.
+          </p>
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-semibold">1</div>
+              <div>
+                <h3 class="text-lg font-semibold text-neutral-900">Personalized intake</h3>
+                <p class="text-neutral-600">Share your timeline and document requirements—our team recommends the ideal service mix and confirms next steps.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-semibold">2</div>
+              <div>
+                <h3 class="text-lg font-semibold text-neutral-900">On-site or digital convenience</h3>
+                <p class="text-neutral-600">Meet at your home, office, courthouse, or online (when allowed). We coordinate courier support and translation teams when needed.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-semibold">3</div>
+              <div>
+                <h3 class="text-lg font-semibold text-neutral-900">End-to-end follow through</h3>
+                <p class="text-neutral-600">Receive status updates, document tracking, and certified copies so every requirement is satisfied on schedule.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border rounded-2xl shadow-sm p-8">
+          <h3 class="text-2xl font-semibold text-neutral-900 mb-4">Popular reasons clients choose Notary911</h3>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3 text-neutral-700">
+              <svg class="w-6 h-6 text-success flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+              Extended evening and weekend availability with rapid response in NYC and Miami.
+            </li>
+            <li class="flex items-start gap-3 text-neutral-700">
+              <svg class="w-6 h-6 text-success flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+              Concierge support that coordinates notarization, apostille submission, and translations in one workflow.
+            </li>
+            <li class="flex items-start gap-3 text-neutral-700">
+              <svg class="w-6 h-6 text-success flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+              Licensed, insured specialists who handle sensitive personal, legal, and corporate documents daily.
+            </li>
+            <li class="flex items-start gap-3 text-neutral-700">
+              <svg class="w-6 h-6 text-success flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+              Detailed document checklists, courier options, and status updates for peace of mind.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <FAQ faqs={serviceFAQs} title="Service FAQs" description="Answers to the most common questions about choosing and booking Notary911 services." showAll />
+
+  <!-- Final CTA -->
+  <section class="py-16 bg-gradient-to-r from-primary to-primary/90">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center text-white">
+        <h2 class="text-3xl font-bold mb-4">Ready to Get Started?</h2>
+        <p class="text-lg text-white/90 mb-8">
+          Tell us what you need and our coordinators will outline the exact steps, pricing, and timeline—often within minutes.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+          >
+            Book Service Now
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          <a 
+            href="/quote"
+            class="inline-flex items-center px-8 py-4 border border-white text-white hover:bg-white/10 font-semibold rounded-lg transition-colors"
+          >
+            Get Service Quote
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal Disclaimer -->
+  <section class="py-8 bg-neutral-100">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-sm text-neutral-600">
+          <strong>New York | Miami</strong><br/>
+          Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+        </p>
+        <p class="text-xs text-neutral-500 mt-4">
+          The information on this website is for general informational purposes only and is not legal advice.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

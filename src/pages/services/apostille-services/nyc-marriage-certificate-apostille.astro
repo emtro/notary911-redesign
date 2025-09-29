@@ -1,0 +1,447 @@
+---
+// nyc-marriage-certificate-apostille.astro - NYC Marriage Certificate Apostille Service Page
+export const prerender = true;
+
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../../components/seo/BreadcrumbSchema.astro';
+import LocalBusinessSchema from '../../../components/seo/LocalBusinessSchema.astro';
+import ServiceCard from '../../../components/content/ServiceCard.astro';
+import FAQ from '../../../components/interactive/FAQ.astro';
+import siteData from '../../../data/siteData.json';
+
+const title = "NYC Marriage Certificate Apostille - Fast Service | Notary911";
+const description = "Get your NYC marriage certificate apostilled quickly and professionally. We offer same-day expedited service for marriage certificate authentication in New York City. Extended certified copies available.";
+
+const breadcrumbItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Apostille Services', href: '/services/apostille-services/' },
+  { label: 'NYC Marriage Certificate Apostille', href: '/services/apostille-services/nyc-marriage-certificate-apostille/' }
+];
+
+// Structured data for NYC marriage certificate apostille service
+const marriageCertificateApostilleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "NYC Marriage Certificate Apostille Service",
+  "description": "Professional apostille service for New York City marriage certificates for international use",
+  "serviceType": "Document Authentication",
+  "url": "https://notary911.com/services/apostille-services/nyc-marriage-certificate-apostille/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Notary911",
+    "url": "https://notary911.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New York City",
+      "addressRegion": "NY",
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "New York City",
+    "containedInPlace": {
+      "@type": "State",
+      "name": "New York"
+    }
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "310.50",
+    "priceCurrency": "USD",
+    "description": "First document apostille service",
+    "url": "https://notary911.com/services/apostille-services/nyc-marriage-certificate-apostille/"
+  },
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://notary911.com/services/apostille-services/nyc-marriage-certificate-apostille/",
+    "serviceSmsNumber": "+1-646-350-2807"
+  }
+};
+
+const faqData = [
+  {
+    question: "How long does the NYC marriage certificate apostille process take?",
+    answer: "Our standard turnaround is 1 business day for expedited service. The regular process through the state can take several weeks by mail. We handle the entire process including County Clerk authentication and NYS Department of State submission."
+  },
+  {
+    question: "What's the difference between a regular and extended marriage certificate?",
+    answer: "An extended certified copy of the marriage certificate contains additional information such as parents' names, witnesses, and previous marriages. This extended form is required for apostille or foreign embassy legalization purposes."
+  },
+  {
+    question: "Why would I need a marriage certificate apostille?",
+    answer: "Common reasons include applying for visas or permanent residency, changing your name on official documents, obtaining spousal benefits, and settling inheritance or other legal matters in foreign countries."
+  },
+  {
+    question: "Where can I get my NYC marriage certificate?",
+    answer: "You can visit any of the 5 Marriage Bureaus in each New York City borough (Manhattan, Bronx, Brooklyn, Queens, and Staten Island) to order and pick up your Marriage Certificate."
+  },
+  {
+    question: "What countries accept marriage certificate apostilles?",
+    answer: "Apostilles are accepted in all countries that are part of the Hague Convention of 1961. This includes most European countries, Canada, Australia, and many others. We can verify if your destination country accepts apostilles."
+  }
+];
+---
+
+<Layout title={title} description={description} canonical="https://notary911.com/services/apostille-services/nyc-marriage-certificate-apostille/">
+  <Breadcrumbs items={breadcrumbItems} />
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <LocalBusinessSchema businessType="Notary" />
+  
+  <!-- Structured Data -->
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(marriageCertificateApostilleSchema)}></script>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-primary/5 to-secondary/5 py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            NYC Marriage Certificate Apostille Service
+          </span>
+        </h1>
+        <p class="text-xl text-neutral-600 mb-8">
+          Professional apostille service for New York City marriage certificates. 
+          Get your documents authenticated for international use with same-day expedited service.
+        </p>
+        
+        <!-- Key Stats -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">$310.50</div>
+            <div class="text-sm text-neutral-600">First document</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">1 business day</div>
+            <div class="text-sm text-neutral-600">Expedited turnaround</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">100%</div>
+            <div class="text-sm text-neutral-600">Hague Convention compliant</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            Reserve Your Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href="/quote"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+            </svg>
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        
+        <!-- Introduction -->
+        <div class="prose prose-lg max-w-none mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">
+            We offer one business day apostille for NYC-issued marriage certificates
+          </h2>
+          <p class="text-lg text-neutral-600 mb-6">
+            Marriage certificates are official public documents that will require an apostille for their use in foreign countries. 
+            If you need to use your marriage certificate in a foreign country, you will require an apostille to validate it.
+          </p>
+        </div>
+
+        <!-- Why Apostille is Required -->
+        <div class="bg-white rounded-xl p-8 shadow-sm border mb-12">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6">Why Do I Need An Apostille For A Marriage Certificate?</h3>
+          <p class="text-neutral-600 mb-6">
+            An apostille is a special form of authentication that certifies the authenticity of a public document, such as a marriage certificate, 
+            for use in another country. Let's explore why you might need an apostille for a marriage certificate and how it works.
+          </p>
+          
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
+            <h4 class="font-semibold text-blue-900 mb-3">Common Scenarios Requiring Marriage Certificate Apostille:</h4>
+            <div class="grid md:grid-cols-2 gap-4">
+              <ul class="space-y-2 text-sm text-blue-800">
+                <li class="flex items-start">
+                  <span class="text-blue-600 mr-2">•</span>
+                  <span>Applying for a visa or permanent residency</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-blue-600 mr-2">•</span>
+                  <span>Changing your name on official documents</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-blue-600 mr-2">•</span>
+                  <span>Obtaining spousal benefits</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-blue-600 mr-2">•</span>
+                  <span>Settling inheritance or other legal matters</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="text-neutral-600 mb-4">
+            In these cases, simply presenting your original marriage certificate may not be enough. Each country has rules about which foreign 
+            documents it will recognize as valid. This is where an apostille comes in.
+          </p>
+
+          <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+            <h4 class="font-semibold text-green-900 mb-3">What an Apostille Validates:</h4>
+            <ul class="space-y-2 text-sm text-green-800">
+              <li class="flex items-start">
+                <span class="text-green-600 mr-2">1.</span>
+                <span>The marriage certificate is an authentic document issued by a proper authority</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-green-600 mr-2">2.</span>
+                <span>The signature and seal on the certificate are genuine</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-green-600 mr-2">3.</span>
+                <span>The person who signed the certificate holds the position they claim</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Process Steps -->
+        <div class="bg-white rounded-xl p-8 shadow-sm border mb-12">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6">How Can I Get A Marriage Certificate Apostille?</h3>
+          
+          <div class="space-y-6">
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                1
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Obtaining the Record</h4>
+                <p class="text-neutral-600 mb-3">
+                  You can visit any of the 5 Marriage Bureaus in each New York City borough (Manhattan, Bronx, Brooklyn, Queens, and Staten Island) 
+                  to order and pick up your Marriage Certificate.
+                </p>
+                <div class="bg-warning/10 border border-warning/20 rounded-lg p-4">
+                  <p class="text-sm text-warning-800">
+                    <strong>Important:</strong> If you need an apostille or foreign embassy legalization, you must obtain an 
+                    <strong>extended certified copy of the marriage certificate</strong>. This extended form contains additional information 
+                    such as parents' names, witnesses, and previous marriages.
+                  </p>
+                </div>
+                <p class="text-sm text-primary font-semibold mt-2">
+                  We offer one business day apostille for marriage certificates issued in New York City.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                2
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Authentication by the County Clerk</h4>
+                <p class="text-neutral-600 mb-3">
+                  The County Clerk must authenticate the New York City-issued Marriage Certificate before you submit it for an apostille or 
+                  certificate of authentication. The marriage certificate should have the City Clerk's wet signature, an embossed seal, 
+                  and a certification stamp on the back.
+                </p>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <p class="text-sm text-blue-800">
+                    <strong>Processing Times:</strong> If you apply for authentication by mail, please note that it usually takes three to four weeks 
+                    to process. Presenting the documents in person with the correct form results in immediate processing.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                3
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Issuance of Apostille or Certificate of Authentication</h4>
+                <p class="text-neutral-600">
+                  The final step is the issuance of the marriage certificate apostille or certificate of authentication by the New York State 
+                  Department of State. If you need assistance obtaining an extended copy of the marriage certificate or need marriage certificate 
+                  apostille services issued in New York State, contact us for fast and affordable services in NYC.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extended vs Regular Certificate -->
+        <div class="grid lg:grid-cols-2 gap-8 mb-12">
+          <!-- Extended Certificate -->
+          <div class="bg-white rounded-xl p-8 shadow-sm border">
+            <h3 class="text-2xl font-bold text-neutral-900 mb-4">Extended Certified Copy</h3>
+            <p class="text-neutral-600 mb-4">
+              The extended certified copy is required for apostille or foreign embassy legalization purposes. This comprehensive version 
+              contains all the detailed information needed for international recognition.
+            </p>
+            
+            <div class="space-y-3 mb-6">
+              <h4 class="font-semibold text-neutral-900">Includes:</h4>
+              <ul class="space-y-2 text-sm text-neutral-600">
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Full names of both spouses
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Date and location of marriage
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Parents' names of both spouses
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Witness information
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Previous marriage information
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Officiant details
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+              <h5 class="font-semibold text-green-900 mb-2">Required for:</h5>
+              <ul class="text-sm text-green-800 space-y-1">
+                <li>• Apostille services</li>
+                <li>• Foreign embassy legalization</li>
+                <li>• International legal proceedings</li>
+                <li>• Immigration applications</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Regular Certificate -->
+          <div class="bg-white rounded-xl p-8 shadow-sm border">
+            <h3 class="text-2xl font-bold text-neutral-900 mb-4">Regular Marriage Certificate</h3>
+            <p class="text-neutral-600 mb-4">
+              The regular marriage certificate contains basic information about the marriage and is suitable for most domestic purposes 
+              but may not be sufficient for international use.
+            </p>
+            
+            <div class="space-y-3 mb-6">
+              <h4 class="font-semibold text-neutral-900">Includes:</h4>
+              <ul class="space-y-2 text-sm text-neutral-600">
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Names of both spouses
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Date of marriage
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Location of marriage
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Basic officiant information
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <h5 class="font-semibold text-blue-900 mb-2">Suitable for:</h5>
+              <ul class="text-sm text-blue-800 space-y-1">
+                <li>• Domestic name changes</li>
+                <li>• Basic legal purposes</li>
+                <li>• Insurance updates</li>
+                <li>• General identification</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <FAQ faqs={faqData} />
+
+  <!-- Related Services -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 text-center mb-12">
+          Related Apostille Services
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <ServiceCard
+            service={{
+              id: "birth-certificate-apostille",
+              name: "Birth Certificate Apostille",
+              description: "Get your NYC birth certificate apostilled for international use with fast turnaround service.",
+              icon: "👶",
+              price: "$310.50",
+              url: "/services/apostille-services/nyc-birth-certificate-apostille/",
+              features: [
+                "Long-form and short-form certificates",
+                "Same-day expedited service",
+                "Hague Convention compliant",
+                "Professional authentication"
+              ]
+            }}
+          />
+          <ServiceCard
+            service={{
+              id: "death-certificate-apostille",
+              name: "Death Certificate Apostille",
+              description: "Professional apostille service for NYC death certificates with same-day expedited processing.",
+              icon: "📋",
+              price: "$310.50",
+              url: "/services/apostille-services/nyc-death-certificate-apostille/",
+              features: [
+                "Fast processing",
+                "Certified authentication",
+                "International use",
+                "Expert handling"
+              ]
+            }}
+          />
+          <ServiceCard
+            service={{
+              id: "power-of-attorney-apostille",
+              name: "Power of Attorney Apostille",
+              description: "Authenticate your power of attorney documents for international legal proceedings.",
+              icon: "⚖️",
+              price: "$310.50",
+              url: "/services/apostille-services/power-of-attorney-apostille/",
+              features: [
+                "Legal document authentication",
+                "International compliance",
+                "Professional service",
+                "Quick turnaround"
+              ]
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

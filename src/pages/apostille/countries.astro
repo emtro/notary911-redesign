@@ -1,0 +1,371 @@
+---
+import Layout from '../../components/layout/Layout.astro';
+import { getAllCountries, getCountriesByHagueStatus, COUNTRIES_BY_REGION } from '../../utils/countries';
+
+// Get all countries data
+const allCountries = await getAllCountries();
+const hagueCountries = await getCountriesByHagueStatus(true);
+const nonHagueCountries = await getCountriesByHagueStatus(false);
+
+// Generate flag emoji based on country name
+const getFlagEmoji = (countryName: string) => {
+  const flagMap: Record<string, string> = {
+    'Spain': '🇪🇸',
+    'Argentina': '🇦🇷',
+    'China': '🇨🇳',
+    'France': '🇫🇷',
+    'Germany': '🇩🇪',
+    'Italy': '🇮🇹',
+    'Portugal': '🇵🇹',
+    'United Kingdom': '🇬🇧',
+    'Ireland': '🇮🇪',
+    'Sweden': '🇸🇪',
+    'Norway': '🇳🇴',
+    'Denmark': '🇩🇰',
+    'Finland': '🇫🇮',
+    'Poland': '🇵🇱',
+    'Czech Republic': '🇨🇿',
+    'Hungary': '🇭🇺',
+    'Netherlands': '🇳🇱',
+    'Belgium': '🇧🇪',
+    'Switzerland': '🇨🇭',
+    'Austria': '🇦🇹',
+    'Greece': '🇬🇷',
+    'Romania': '🇷🇴',
+    'Bulgaria': '🇧🇬',
+    'Croatia': '🇭🇷',
+    'Slovenia': '🇸🇮',
+    'Slovakia': '🇸🇰',
+    'Lithuania': '🇱🇹',
+    'Latvia': '🇱🇻',
+    'Estonia': '🇪🇪'
+  };
+  return flagMap[countryName] || '🏳️';
+};
+
+// Group countries by region
+const countriesByRegion = Object.entries(COUNTRIES_BY_REGION).map(([region, slugs]) => ({
+  region: region.charAt(0).toUpperCase() + region.slice(1),
+  countries: allCountries.filter(country => slugs.includes(country.slug))
+}));
+
+// Get unique languages
+const allLanguages = [...new Set(allCountries.flatMap(country => country.languages || []))].sort();
+---
+
+<Layout 
+  title="Apostille Services by Country - Complete Country Guide | Notary911"
+  description="Complete guide to apostille and document legalization services for all countries. Find specific requirements, turnaround times, and expert assistance for any country worldwide."
+  canonical="https://notary911.com/apostille/countries/"
+  pageType="service"
+>
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-br from-primary/5 via-white to-secondary/5 pt-20 pb-16">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6 font-display">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            Apostille Services by Country
+          </span>
+        </h1>
+        <p class="text-xl text-neutral-700 mb-8 leading-relaxed">
+          Complete guide to apostille and document legalization services for all countries. Find specific requirements, turnaround times, and expert assistance for any country worldwide.
+        </p>
+        
+        <!-- Key Stats -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">{allCountries.length}</div>
+            <div class="text-sm text-neutral-600">Countries Covered</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">{hagueCountries.length}</div>
+            <div class="text-sm text-neutral-600">Hague Convention Members</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">{allLanguages.length}</div>
+            <div class="text-sm text-neutral-600">Languages Supported</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#countries-list" class="btn btn-primary text-white">
+            Browse All Countries
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </a>
+          <a href="#contact-form" class="btn btn-outline">
+            Get Help Now
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Search and Filter -->
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-xl shadow-lg p-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">
+          Find Your Country
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+          <div>
+            <label for="search" class="block text-sm font-medium text-gray-700 mb-2">
+              Search Countries
+            </label>
+            <input
+              type="text"
+              id="search"
+              placeholder="Type country name..."
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-500 focus:border-transparent"
+            />
+          </div>
+          <div>
+            <label for="region" class="block text-sm font-medium text-gray-700 mb-2">
+              Filter by Region
+            </label>
+            <select
+              id="region"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-500 focus:border-transparent"
+            >
+              <option value="">All Regions</option>
+              {countriesByRegion.map(({ region }) => (
+                <option value={region.toLowerCase()}>{region}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="hague-status" class="block text-sm font-medium text-gray-700 mb-2">
+              Hague Convention Status
+            </label>
+            <select
+              id="hague-status"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-500 focus:border-transparent"
+            >
+              <option value="">All Countries</option>
+              <option value="hague">Hague Members Only</option>
+              <option value="non-hague">Non-Hague Countries</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Countries by Region -->
+  <section id="countries-list" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {countriesByRegion.map(({ region, countries }) => (
+        <div class="mb-12">
+          <h3 class="text-2xl font-semibold text-gray-900 mb-6">
+            {region}
+          </h3>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {countries.map(country => (
+              <a 
+                href={`/apostille/${country.slug}/`}
+                class="group bg-white rounded-xl p-6 hover:shadow-lg transition-all duration-200 border border-neutral-200 hover:border-primary-300 transform hover:-translate-y-1"
+              >
+                <div class="flex items-center mb-4">
+                  <div class="w-12 h-12 bg-neutral-100 rounded-xl flex items-center justify-center mr-4 group-hover:bg-primary-100 transition-colors duration-200">
+                    <span class="text-2xl">{getFlagEmoji(country.name)}</span>
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="text-lg font-semibold text-neutral-900 group-hover:text-primary-600 transition-colors duration-200">
+                      {country.name}
+                    </h4>
+                    {country.localName && (
+                      <p class="text-sm text-neutral-500">{country.localName}</p>
+                    )}
+                  </div>
+                  <span class={`px-3 py-1 rounded-full text-xs font-semibold ${
+                    country.hagueMember 
+                      ? 'bg-green-100 text-green-800' 
+                      : 'bg-red-100 text-red-800'
+                  }`}>
+                    {country.hagueMember ? 'Hague' : 'Non-Hague'}
+                  </span>
+                </div>
+                
+                <div class="flex items-center justify-between text-sm text-neutral-600">
+                  <div>
+                    {country.hagueJoinYear && (
+                      <span class="text-xs">Since {country.hagueJoinYear}</span>
+                    )}
+                  </div>
+                  <svg class="w-4 h-4 text-neutral-400 group-hover:text-primary-600 transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Popular Countries Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          Most Popular Countries
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          These are the most frequently requested countries for apostille services
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-4">
+        {allCountries.slice(0, 10).map(country => (
+          <a 
+            href={`/apostille/${country.slug}/`}
+            class="group bg-white rounded-lg p-4 hover:shadow-md transition-all duration-200 border border-gray-200 hover:border-blue-300 text-center"
+          >
+            <div class="text-2xl mb-2">{getFlagEmoji(country.name)}</div>
+            <h3 class="text-sm font-semibold text-gray-900 group-hover:text-blue-600">
+              {country.name}
+            </h3>
+            <div class="mt-1">
+              <span class={`px-2 py-1 rounded-full text-xs font-medium ${
+                country.hagueMember 
+                  ? 'bg-green-100 text-green-800' 
+                  : 'bg-red-100 text-red-800'
+              }`}>
+                {country.hagueMember ? 'Hague' : 'Non-Hague'}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Information -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          How It Works
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          Our streamlined process makes document authentication simple and fast
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">1. Submit Documents</h3>
+          <p class="text-gray-600">Upload your documents or bring them to our office. We'll review them for completeness.</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">2. Authentication Process</h3>
+          <p class="text-gray-600">We handle notarization, state authentication, and apostille or consulate legalization.</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">3. Receive Documents</h3>
+          <p class="text-gray-600">Get your fully authenticated documents delivered to you or your destination.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section id="contact-form" class="py-16 bg-blue-600">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+      <h2 class="text-3xl font-bold mb-4">
+        Need Help with Document Authentication?
+      </h2>
+      <p class="text-xl text-blue-100 mb-8">
+        Our experts can help you with documents for any country. Get a free quote today.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a 
+          href="tel:+16463502807" 
+          class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors duration-200"
+        >
+          Call +1 (646) 350-2807
+        </a>
+        <a 
+          href="/contact/" 
+          class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors duration-200"
+        >
+          Contact Us Online
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Simple search and filter functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search');
+    const regionFilter = document.getElementById('region');
+    const hagueFilter = document.getElementById('hague-status');
+    
+    function filterCountries() {
+      const searchTerm = searchInput.value.toLowerCase();
+      const selectedRegion = regionFilter.value;
+      const selectedHague = hagueFilter.value;
+      
+      const countryCards = document.querySelectorAll('[href*="/apostille/"]');
+      
+      countryCards.forEach(card => {
+        const countryName = card.querySelector('h4').textContent.toLowerCase();
+        const region = card.closest('.mb-12').querySelector('h3').textContent.toLowerCase();
+        const isHague = card.querySelector('.bg-green-100') !== null;
+        
+        let show = true;
+        
+        if (searchTerm && !countryName.includes(searchTerm)) {
+          show = false;
+        }
+        
+        if (selectedRegion && region !== selectedRegion) {
+          show = false;
+        }
+        
+        if (selectedHague === 'hague' && !isHague) {
+          show = false;
+        }
+        
+        if (selectedHague === 'non-hague' && isHague) {
+          show = false;
+        }
+        
+        card.style.display = show ? 'block' : 'none';
+      });
+    }
+    
+    searchInput.addEventListener('input', filterCountries);
+    regionFilter.addEventListener('change', filterCountries);
+    hagueFilter.addEventListener('change', filterCountries);
+  });
+</script>

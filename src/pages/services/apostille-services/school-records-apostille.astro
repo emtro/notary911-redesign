@@ -1,0 +1,439 @@
+---
+// school-records-apostille.astro - School Records Apostille Service Page
+export const prerender = true;
+
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../../components/seo/BreadcrumbSchema.astro';
+import LocalBusinessSchema from '../../../components/seo/LocalBusinessSchema.astro';
+import ServiceCard from '../../../components/content/ServiceCard.astro';
+import FAQ from '../../../components/interactive/FAQ.astro';
+import siteData from '../../../data/siteData.json';
+
+const title = "School Records Apostille - Fast Service | Notary911";
+const description = "Get your school records and diplomas apostilled quickly and professionally. We offer same-day expedited service for academic document authentication in New York City. High school and university diplomas.";
+
+const breadcrumbItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Apostille Services', href: '/services/apostille-services/' },
+  { label: 'School Records Apostille', href: '/services/apostille-services/school-records-apostille/' }
+];
+
+// Structured data for School Records apostille service
+const schoolRecordsApostilleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "School Records Apostille Service",
+  "description": "Professional apostille service for school records and diplomas for international use",
+  "url": "https://notary911.com/services/apostille-services/school-records-apostille/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Notary911",
+    "url": "https://notary911.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New York City",
+      "addressRegion": "NY",
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "New York City",
+    "containedInPlace": {
+      "@type": "State",
+      "name": "New York"
+    }
+  },
+  "serviceType": "Document Authentication",
+  "offers": {
+    "@type": "Offer",
+    "price": "310.50",
+    "priceCurrency": "USD",
+    "description": "First document apostille service"
+  },
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://notary911.com/services/apostille-services/school-records-apostille/",
+    "serviceSmsNumber": "+1-646-350-2807"
+  }
+};
+
+const faqData = [
+  {
+    question: "How long does the school records apostille process take?",
+    answer: "Our standard turnaround is 1 business day for expedited service. The regular process through the state can take several weeks by mail. We handle the entire process including school authentication, County Clerk verification, and NYS Department of State submission."
+  },
+  {
+    question: "What types of school records can be apostilled?",
+    answer: "We can apostille high school diplomas, university degrees, transcripts, and other academic documents. The process is the same for all educational records, but requirements may vary by institution."
+  },
+  {
+    question: "Do I need a certified copy of my diploma?",
+    answer: "Yes, you need a certified copy of your diploma from your school's registrar's office. Some institutions may permit you to submit a color copy for certification, while others may require you to purchase a new diploma."
+  },
+  {
+    question: "What if my school doesn't have an in-house notary?",
+    answer: "If your school doesn't have an in-house notary, you can find one independently or use our mobile notary service. We can come to the school to notarize the registrar's signature on your diploma."
+  },
+  {
+    question: "Do I need federal authentication for non-Hague Convention countries?",
+    answer: "Yes, if the country where you intend to use your diploma is not a member of the Hague Apostille Convention, you'll need a U.S. federal-level apostille from the U.S. Department of State. We can help with this process as well."
+  }
+];
+---
+
+<Layout title={title} description={description} canonical="https://notary911.com/services/apostille-services/school-records-apostille/">
+  <Breadcrumbs items={breadcrumbItems} />
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <LocalBusinessSchema businessType="Notary" />
+  
+  <!-- Structured Data -->
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schoolRecordsApostilleSchema)}></script>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-primary/5 to-secondary/5 py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            School Records Apostille Service
+          </span>
+        </h1>
+        <p class="text-xl text-neutral-600 mb-8">
+          Professional apostille service for school records and diplomas. 
+          Get your academic documents authenticated for international use with same-day expedited service.
+        </p>
+        
+        <!-- Key Stats -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">$310.50</div>
+            <div class="text-sm text-neutral-600">First document</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">1 business day</div>
+            <div class="text-sm text-neutral-600">Expedited turnaround</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">100+</div>
+            <div class="text-sm text-neutral-600">Countries recognized</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            Reserve Your Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href="/quote"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+            </svg>
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        
+        <!-- Introduction -->
+        <div class="prose prose-lg max-w-none mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">
+            Need to use your high school or university diploma internationally? We can help!
+          </h2>
+          <p class="text-lg text-neutral-600 mb-6">
+            If you need to use your school or university diploma in another country, you may be required to obtain an apostille. 
+            An apostille is a form of authentication issued to documents intended for use in countries participating in the 
+            Hague Convention of 1961.
+          </p>
+          <p class="text-lg text-neutral-600">
+            This guide will help you navigate the process of obtaining an apostille for school records.
+          </p>
+        </div>
+
+        <!-- Process Steps -->
+        <div class="bg-white rounded-xl p-8 shadow-sm border mb-12">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6">How to Get an Apostille for School Records</h3>
+          
+          <div class="space-y-6">
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                1
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Obtain a Certified Copy</h4>
+                <p class="text-neutral-600 mb-3">
+                  Contact your school's registrar's office to obtain a certified copy of your diploma. Some institutions may permit 
+                  you to submit a color copy for certification, while others may require you to purchase a new diploma.
+                </p>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <p class="text-sm text-blue-800">
+                    <strong>Important:</strong> Be sure to provide valid identification when making your request. If you need to mail 
+                    in your original diploma, include a self-addressed, stamped envelope for its return.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                2
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">School Authentication (Notarization)</h4>
+                <p class="text-neutral-600 mb-3">
+                  Once you have the certified copy, it needs to be authenticated by the school. This usually involves having the 
+                  registrar (or another designated school official) sign the document in the presence of a notary public.
+                </p>
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                  <h5 class="font-semibold text-green-900 mb-2">Required Elements:</h5>
+                  <ul class="text-sm text-green-800 space-y-1">
+                    <li>• Registrar's original signature (wet ink) and printed name</li>
+                    <li>• Notary's signature, seal, and date of notarization</li>
+                    <li>• Proper notarial wording</li>
+                    <li>• Exact date of notarization</li>
+                  </ul>
+                </div>
+                <p class="text-sm text-neutral-500 mt-2">
+                  Some schools might have an in-house notary, while others may require you to find one independently. 
+                  If necessary, a mobile notary can come to the school.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                3
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">State Authentication (Apostille)</h4>
+                <p class="text-neutral-600 mb-3">
+                  In the United States, diplomas are considered state-level documents. After the school's authentication, you must 
+                  authenticate the Notary signature at the local County clerk's office before submitting your document to the 
+                  Secretary of State's authentication office.
+                </p>
+                <p class="text-neutral-600">
+                  This office will verify the County Clerk's signature and add their official seal, authenticating the document 
+                  at the state level. You can also use professional services to help with this sometimes confusing process.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                4
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">U.S. Federal Authentication (If Required)</h4>
+                <p class="text-neutral-600 mb-3">
+                  If the country where you intend to use your diploma is not a member of the Hague Apostille Convention, you'll 
+                  need a U.S. federal-level apostille. This is obtained from the U.S. Department of State.
+                </p>
+                <div class="bg-warning/10 border border-warning/20 rounded-lg p-4">
+                  <p class="text-sm text-warning-800">
+                    <strong>Note:</strong> They will verify the state seal and issue the apostille, confirming the document's 
+                    validity for international use in Hague Convention countries. The Department of State website provides detailed 
+                    information on the application process, fees, and processing times.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document Types -->
+        <div class="grid lg:grid-cols-2 gap-8 mb-12">
+          <!-- High School Records -->
+          <div class="bg-white rounded-xl p-8 shadow-sm border">
+            <h3 class="text-2xl font-bold text-neutral-900 mb-4">High School Records</h3>
+            <p class="text-neutral-600 mb-4">
+              High school diplomas and transcripts are commonly apostilled for international use, particularly for college 
+              applications, employment, or immigration purposes.
+            </p>
+            
+            <div class="space-y-3 mb-6">
+              <h4 class="font-semibold text-neutral-900">Common Uses:</h4>
+              <ul class="space-y-2 text-sm text-neutral-600">
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  International college applications
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Employment verification abroad
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Immigration documentation
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Professional licensing
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <h5 class="font-semibold text-blue-900 mb-2">Requirements:</h5>
+              <ul class="text-sm text-blue-800 space-y-1">
+                <li>• Certified copy from school registrar</li>
+                <li>• Notarized signature of school official</li>
+                <li>• County Clerk authentication</li>
+                <li>• State-level apostille</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- University Records -->
+          <div class="bg-white rounded-xl p-8 shadow-sm border">
+            <h3 class="text-2xl font-bold text-neutral-900 mb-4">University Records</h3>
+            <p class="text-neutral-600 mb-4">
+              University degrees, transcripts, and other academic documents require the same authentication process but may 
+              have additional requirements depending on the institution.
+            </p>
+            
+            <div class="space-y-3 mb-6">
+              <h4 class="font-semibold text-neutral-900">Common Uses:</h4>
+              <ul class="space-y-2 text-sm text-neutral-600">
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Graduate school applications
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Professional certification
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Employment verification
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Research opportunities abroad
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+              <h5 class="font-semibold text-green-900 mb-2">Additional Considerations:</h5>
+              <ul class="text-sm text-green-800 space-y-1">
+                <li>• Some universities have specific procedures</li>
+                <li>• May require official transcripts</li>
+                <li>• Could need additional verification</li>
+                <li>• Processing times may vary</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Important Tips -->
+        <div class="bg-warning/10 border border-warning/20 rounded-lg p-6 mb-8">
+          <h4 class="text-lg font-bold text-neutral-900 mb-3">Tips to Remember:</h4>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="space-y-2">
+              <div class="flex items-start">
+                <span class="text-warning mr-2">•</span>
+                <span><strong>Start early:</strong> The process can take several weeks, especially by mail.</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-warning mr-2">•</span>
+                <span><strong>Keep copies:</strong> Make copies of all documents before sending them.</span>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-start">
+                <span class="text-warning mr-2">•</span>
+                <span><strong>Consider using an apostille service:</strong> If you're short on time or find the process confusing, consider using a professional apostille service - like ours.</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-warning mr-2">•</span>
+                <span><strong>Verify requirements:</strong> Always check with the receiving institution or country for specific requirements.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <FAQ faqs={faqData} />
+
+  <!-- Related Services -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 text-center mb-12">
+          Related Apostille Services
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <ServiceCard
+            service={{
+              id: "birth-certificate-apostille",
+              name: "Birth Certificate Apostille",
+              description: "Get your NYC birth certificate apostilled for international use with fast turnaround service.",
+              icon: "👶",
+              price: "$310.50",
+              url: "/services/apostille-services/nyc-birth-certificate-apostille/",
+              features: [
+                "Long-form and short-form certificates",
+                "Same-day expedited service",
+                "Hague Convention compliant",
+                "Professional authentication"
+              ]
+            }}
+          />
+          <ServiceCard
+            service={{
+              id: "marriage-certificate-apostille",
+              name: "Marriage Certificate Apostille",
+              description: "Professional apostille service for NYC marriage certificates with same-day expedited processing.",
+              icon: "💍",
+              price: "$310.50",
+              url: "/services/apostille-services/nyc-marriage-certificate-apostille/",
+              features: [
+                "Extended certified copies",
+                "Fast processing",
+                "Certified authentication",
+                "International use"
+              ]
+            }}
+          />
+          <ServiceCard
+            service={{
+              id: "power-of-attorney-apostille",
+              name: "Power of Attorney Apostille",
+              description: "Authenticate your power of attorney documents for international legal proceedings.",
+              icon: "⚖️",
+              price: "$310.50",
+              url: "/services/apostille-services/power-of-attorney-apostille/",
+              features: [
+                "Legal document authentication",
+                "International compliance",
+                "Professional service",
+                "Quick turnaround"
+              ]
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

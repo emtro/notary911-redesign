@@ -1,0 +1,102 @@
+---
+import { getCollection } from 'astro:content';
+import CountryLayout from '../../layouts/CountryLayout.astro';
+import CountryHero from '../../components/Country/CountryHero.astro';
+import CountryFacts from '../../components/Country/CountryFacts.astro';
+import CountryUseCases from '../../components/Country/CountryUseCases.astro';
+import CountryDocsList from '../../components/Country/CountryDocsList.astro';
+import CountryFAQ from '../../components/Country/CountryFAQ.astro';
+import CountryCTA from '../../components/Country/CountryCTA.astro';
+import CountryRelatedLinks from '../../components/Country/CountryRelatedLinks.astro';
+import { generateBreadcrumbs } from '../../utils/countries';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('countries');
+  return entries.map((entry) => ({ 
+    params: { slug: entry.slug }, 
+    props: { entry } 
+  }));
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+
+// Generate breadcrumbs
+const breadcrumbs = generateBreadcrumbs(data.name, Astro.url.pathname);
+
+// Generate page title and description
+const title = data.seo?.title || 
+  (data.hagueMember 
+    ? `Apostille for ${data.name} - Fast & Reliable Service | Notary911`
+    : `Document Legalization for ${data.name} - Complete Process | Notary911`
+  );
+
+const description = data.seo?.description ||
+  (data.hagueMember
+    ? `Get your documents apostilled for ${data.name}. Fast turnaround, certified translations, and expert guidance. We handle NY and federal documents.`
+    : `Complete document legalization for ${data.name}. Full authentication process including notarization, state authentication, and consulate legalization.`
+  );
+---
+
+<CountryLayout 
+  title={title}
+  description={description}
+  canonical={data.seo?.canonical}
+  countryData={data}
+  breadcrumbs={breadcrumbs}
+  faqs={data.faqs}
+>
+  <CountryHero 
+    name={data.name}
+    localName={data.localName}
+    flagAlt={data.flagAlt}
+    hagueMember={data.hagueMember}
+    hagueJoinYear={data.hagueJoinYear}
+  />
+  
+  <CountryFacts 
+    hagueMember={data.hagueMember}
+    hagueJoinYear={data.hagueJoinYear}
+    consulateNYC={data.consulateNYC}
+    consulateMiami={data.consulateMiami}
+    officialLinks={data.officialLinks}
+    languages={data.languages}
+  />
+  
+  <CountryUseCases 
+    items={data.commonUseCases}
+    testimonial={data.testimonial}
+  />
+  
+  <CountryDocsList 
+    required={data.requiredDocsNotes}
+    translations={data.translationNotes}
+    quirks={data.quirks}
+  />
+  
+  <!-- Optional rich content from markdown body -->
+  {entry.body && (
+    <section class="py-16 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="prose prose-lg max-w-none">
+          <slot />
+        </div>
+      </div>
+    </section>
+  )}
+  
+  <CountryFAQ 
+    items={data.faqs}
+    countryName={data.name}
+  />
+  
+  <CountryRelatedLinks 
+    slugs={data.related}
+    currentSlug={entry.slug}
+  />
+  
+  <CountryCTA 
+    countryName={data.name}
+    hagueMember={data.hagueMember}
+  />
+</CountryLayout>

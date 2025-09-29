@@ -1,0 +1,176 @@
+---
+// CriticalCSS.astro - Inline critical CSS for LCP optimization
+interface Props {
+  page?: 'home' | 'service' | 'location' | 'blog';
+}
+
+const { page = 'home' } = Astro.props;
+
+// Critical CSS for different page types
+const criticalCSS = {
+  home: `
+    /* Critical styles for homepage LCP */
+    .hero-section {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+    }
+    
+    .hero-section h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.1;
+      margin: 0 0 1.5rem 0;
+      font-weight: 700;
+      color: #1e3a5f;
+    }
+    
+    .hero-section .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: white;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    
+    /* Prevent layout shifts */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+    @media (min-width: 1024px) {
+      .container {
+        padding: 0 2rem;
+      }
+    }
+  `,
+  
+  service: `
+    /* Critical styles for service pages */
+    .service-hero {
+      padding: 4rem 0;
+      background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    }
+    
+    .service-hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin: 0 0 1rem 0;
+      color: #1e3a5f;
+    }
+    
+    .breadcrumb {
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+    }
+  `,
+  
+  location: `
+    /* Critical styles for location pages */
+    .location-hero {
+      padding: 3rem 0;
+      background: linear-gradient(to right, #1e3a5f, #2563eb);
+      color: white;
+    }
+
+    .location-hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin: 0 0 1rem 0;
+    }
+  `,
+  
+  blog: `
+    /* Critical styles for blog posts */
+    .blog-hero {
+      padding: 4rem 0;
+      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    }
+
+    .blog-hero h1 {
+      font-size: clamp(1.875rem, 4vw, 2.5rem);
+      line-height: 1.3;
+      margin: 0 0 1rem 0;
+      color: #1e3a5f;
+    }
+
+    .blog-meta {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin-bottom: 2rem;
+    }
+
+    .blog-content {
+      max-width: 65ch;
+      line-height: 1.7;
+    }
+  `
+};
+
+const baseCSS = `
+  /* Base critical styles */
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeSpeed;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #1f2937;
+  }
+
+  /* Override body color for accent buttons */
+  .bg-accent {
+    color: #ffffff !important;
+  }
+
+  .bg-accent * {
+    color: #ffffff !important;
+  }
+
+  /* Prevent layout shifts */
+  img, video, iframe {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  /* Loading states */
+  .loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+  }
+  
+  @keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  
+  /* Optimize animations */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+`;
+---
+
+<style set:html={baseCSS + criticalCSS[page]} />

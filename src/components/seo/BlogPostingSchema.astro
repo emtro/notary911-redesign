@@ -1,0 +1,95 @@
+---
+// BlogPostingSchema.astro - BlogPosting structured data component
+import JsonLd from './JsonLd.astro';
+import siteData from '../../data/siteData.json';
+
+interface Props {
+  title: string;
+  description: string;
+  author?: string;
+  datePublished: string;
+  dateModified?: string;
+  image?: string;
+  url: string;
+  keywords?: string[];
+  wordCount?: number;
+  readingTime?: number;
+}
+
+const { 
+  title,
+  description,
+  author = "Notary911 Team",
+  datePublished,
+  dateModified = datePublished,
+  image = "https://notary911.com/images/logo.png",
+  url,
+  keywords = [],
+  wordCount = 1500,
+  readingTime = 7
+} = Astro.props;
+
+const blogPostingSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": description,
+  "image": {
+    "@type": "ImageObject",
+    "url": image,
+    "width": 1200,
+    "height": 630
+  },
+  "author": {
+    "@type": "Organization",
+    "name": author === "Notary911 Team" ? siteData.business.name : author,
+    "url": siteData.business.website,
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://notary911.com/images/logo.png"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": siteData.business.name,
+    "url": siteData.business.website,
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://notary911.com/images/logo.png",
+      "width": 300,
+      "height": 100
+    }
+  },
+  "datePublished": datePublished,
+  "dateModified": dateModified,
+  "url": url,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": url
+  },
+  "wordCount": wordCount,
+  "timeRequired": `PT${readingTime}M`,
+  "keywords": keywords,
+  "inLanguage": "en-US",
+  "about": {
+    "@type": "Thing",
+    "name": "Notary Services",
+    "description": "Professional mobile notary and apostille services"
+  },
+  "mentions": [
+    {
+      "@type": "Organization",
+      "name": siteData.business.name,
+      "url": siteData.business.website
+    }
+  ],
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Notary911 Blog",
+    "url": "https://notary911.com/resources/blog/",
+    "description": "Expert insights and guides on notary services, apostilles, and document authentication"
+  }
+};
+---
+
+<JsonLd schema={blogPostingSchema} />

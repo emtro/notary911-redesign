@@ -1,0 +1,418 @@
+---
+// nyc-birth-certificate-apostille.astro - NYC Birth Certificate Apostille Service Page
+export const prerender = true;
+
+import Layout from '../../../components/layout/Layout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import BreadcrumbSchema from '../../../components/seo/BreadcrumbSchema.astro';
+import LocalBusinessSchema from '../../../components/seo/LocalBusinessSchema.astro';
+import ServiceCard from '../../../components/content/ServiceCard.astro';
+import FAQ from '../../../components/interactive/FAQ.astro';
+import siteData from '../../../data/siteData.json';
+
+const title = "NYC Birth Certificate Apostille - Fast Service | Notary911";
+const description = "Get your NYC birth certificate apostilled quickly and professionally. We offer same-day expedited service for birth certificate authentication in New York City. Long-form and short-form certificates available.";
+
+const breadcrumbItems = [
+  { name: 'Home', url: '/' },
+  { name: 'Services', url: '/services/' },
+  { name: 'Apostille Services', url: '/services/apostille-services/' },
+  { name: 'NYC Birth Certificate Apostille', url: '/services/apostille-services/nyc-birth-certificate-apostille/' }
+];
+
+// Structured data for NYC birth certificate apostille service
+const birthCertificateApostilleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "NYC Birth Certificate Apostille Service",
+  "description": "Professional apostille service for New York City birth certificates for international use",
+  "serviceType": "Document Authentication",
+  "url": "https://notary911.com/services/apostille-services/nyc-birth-certificate-apostille/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Notary911",
+    "url": "https://notary911.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New York City",
+      "addressRegion": "NY",
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "New York City",
+    "containedInPlace": {
+      "@type": "State",
+      "name": "New York"
+    }
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "310.50",
+    "priceCurrency": "USD",
+    "description": "First document apostille service",
+    "url": "https://notary911.com/services/apostille-services/nyc-birth-certificate-apostille/"
+  },
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://notary911.com/services/apostille-services/nyc-birth-certificate-apostille/",
+    "serviceSmsNumber": "+1-646-350-2807"
+  }
+};
+
+const faqData = [
+  {
+    question: "What's the difference between long-form and short-form NYC birth certificates?",
+    answer: "The long-form birth certificate (vault copy) contains comprehensive information including parents' details, attending physician, and precise birth location. The short-form certificate includes essential details like name, date, and place of birth but lacks the detailed parental and medical information."
+  },
+  {
+    question: "How long does the NYC birth certificate apostille process take?",
+    answer: "Our standard turnaround is 1 business day for expedited service. The regular process through the state can take 2-3 weeks by mail. We handle the entire process including County Clerk authentication and NYS Department of State submission."
+  },
+  {
+    question: "Do I need a certified copy for apostille?",
+    answer: "Yes, you need a certified copy of your birth certificate with a letter of exemplification. Photocopies are not acceptable for apostille purposes. We can help you obtain the proper certified copy if needed."
+  },
+  {
+    question: "Which countries accept NYC birth certificate apostilles?",
+    answer: "Apostilles are accepted in all countries that are part of the Hague Convention of 1961. This includes most European countries, Canada, Australia, and many others. We can verify if your destination country accepts apostilles."
+  },
+  {
+    question: "What information is included in a long-form NYC birth certificate?",
+    answer: "The long-form certificate includes the child's full name, precise date and time of birth, gender, exact birth location, both parents' full names (including mother's maiden name), parents' dates and places of birth, and the name of the attending physician or midwife."
+  }
+];
+---
+
+<Layout title={title} description={description} canonical="https://notary911.com/services/apostille-services/nyc-birth-certificate-apostille/">
+  <Breadcrumbs items={breadcrumbItems} />
+  <BreadcrumbSchema items={breadcrumbItems} />
+  <LocalBusinessSchema businessType="Notary" />
+  
+  <!-- Structured Data -->
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(birthCertificateApostilleSchema)}></script>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-primary/5 to-secondary/5 py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            NYC Birth Certificate Apostille Service
+          </span>
+        </h1>
+        <p class="text-xl text-neutral-600 mb-8">
+          Fast, professional apostille service for New York City birth certificates. 
+          Get your documents authenticated for international use with same-day expedited service.
+        </p>
+        
+        <!-- Key Stats -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">$310.50</div>
+            <div class="text-sm text-neutral-600">First document</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">1 business day</div>
+            <div class="text-sm text-neutral-600">Expedited turnaround</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <div class="text-3xl font-bold text-primary mb-2">100%</div>
+            <div class="text-sm text-neutral-600">Hague Convention compliant</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/book-appointment"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            Reserve Your Notary
+            <svg class="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+            </svg>
+          </a>
+          
+          <a 
+            href="/quote"
+            class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-accent hover:bg-accent/90 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200"
+          >
+            <svg class="mr-2 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+            </svg>
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        
+        <!-- Introduction -->
+        <div class="prose prose-lg max-w-none mb-12">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">
+            We offer fast NYC birth certificate apostille service
+          </h2>
+          <p class="text-lg text-neutral-600 mb-6">
+            Are you aware that there are two kinds of NYC birth certificates? Both fulfill the same legal function: 
+            they provide proof of birth within the United States. The first type is the <strong>short-form birth certificate</strong>, 
+            which offers essential details like the individual's name, date, and place of birth. The second type is the 
+            <strong>long-form birth certificate</strong>, which presents more comprehensive information about the birth, 
+            including the names of the parents and the attending physician.
+          </p>
+          <p class="text-lg text-neutral-600">
+            You may need to obtain an apostille to use the NYC birth certificate in another country. An apostille is a form 
+            of authentication issued to a document for use in a country participating in the Hague Convention of 1961. 
+            This guide will help you obtain an apostille for a birth certificate issued by the NYC Department of Health.
+          </p>
+        </div>
+
+        <!-- Long Form vs Short Form -->
+        <div class="grid lg:grid-cols-2 gap-8 mb-12">
+          <!-- Long Form -->
+          <div class="bg-white rounded-xl p-8 shadow-sm border">
+            <h3 class="text-2xl font-bold text-neutral-900 mb-4">Long Form NYC Birth Certificate</h3>
+            <p class="text-neutral-600 mb-4">
+              The long-form birth certificate, officially known as a "vault copy" in New York City, represents this vital 
+              record's most detailed and authoritative version. This document is the definitive proof of birth, containing 
+              exhaustive information that makes it particularly valuable for legal and genealogical purposes.
+            </p>
+            
+            <div class="space-y-3 mb-6">
+              <h4 class="font-semibold text-neutral-900">Includes:</h4>
+              <ul class="space-y-2 text-sm text-neutral-600">
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Child's full legal name, precise date and time of birth
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Exact birth location and hospital address
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Both parents' full names (mother's maiden name)
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Parents' dates and places of birth
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Attending physician or midwife information
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <h5 class="font-semibold text-blue-900 mb-2">Best for:</h5>
+              <ul class="text-sm text-blue-800 space-y-1">
+                <li>• Passport applications</li>
+                <li>• Dual citizenship applications</li>
+                <li>• Immigration proceedings</li>
+                <li>• International adoptions</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Short Form -->
+          <div class="bg-white rounded-xl p-8 shadow-sm border">
+            <h3 class="text-2xl font-bold text-neutral-900 mb-4">Short Form NYC Birth Certificate</h3>
+            <p class="text-neutral-600 mb-4">
+              A New York City short-form birth certificate, also known as an abstract certification of birth, is an official 
+              document verifying key birth details. While not as comprehensive as the long-form version, it is widely accepted 
+              for many purposes.
+            </p>
+            
+            <div class="space-y-3 mb-6">
+              <h4 class="font-semibold text-neutral-900">Includes:</h4>
+              <ul class="space-y-2 text-sm text-neutral-600">
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Full name of the person
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Date of birth
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Borough of birth
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Certificate number
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Parents' names
+                </li>
+                <li class="flex items-start">
+                  <span class="text-primary mr-2">•</span>
+                  Date filed and registered
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+              <h5 class="font-semibold text-green-900 mb-2">Best for:</h5>
+              <ul class="text-sm text-green-800 space-y-1">
+                <li>• School registration</li>
+                <li>• Basic passport applications</li>
+                <li>• Routine legal matters</li>
+                <li>• General identification purposes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Process Steps -->
+        <div class="bg-white rounded-xl p-8 shadow-sm border mb-12">
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6">How to Get an Apostille for Your NYC Birth Certificate</h3>
+          
+          <div class="space-y-6">
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                1
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Obtain a Certified Copy</h4>
+                <p class="text-neutral-600">
+                  Before you can begin the apostille process, you need a <strong>certified copy of your birth certificate</strong>—a 
+                  long-form birth certificate with a letter of exemplification. You can order one from the NYC Department of Health 
+                  and Mental Hygiene or online through VitalChek. Remember, photocopies are not acceptable for apostille purposes.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                2
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Authenticate the Birth Certificate</h4>
+                <p class="text-neutral-600">
+                  Once you have your certified NYC birth certificate, the next step is to authenticate it by the County Clerk's Office. 
+                  This step verifies the signature and seal on your document. You can do this in person or by mail. 
+                  <strong>Notary911 offers a New York City birth certificate apostille service</strong> to handle this process for you.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                3
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Request the Apostille from NYS Department of State</h4>
+                <p class="text-neutral-600">
+                  After the County Clerk authenticates your document, you must submit it to the New York State Department of State 
+                  for the actual apostille. When submitting your request, make sure to include the authenticated birth certificate, 
+                  a cover letter stating the country where you'll be using the apostille, and the required fee of $10 per document.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                4
+              </div>
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Receive Your Apostille</h4>
+                <p class="text-neutral-600">
+                  If you send your request via mail, the Department of State will attach the apostille to your document and return it 
+                  within 2-3 weeks. <strong>We provide expedited apostille service, guaranteeing a turnaround of 1 business day.</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+       
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <FAQ faqs={faqData} />
+
+  <!-- Related Services -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-neutral-900 text-center mb-12">
+          Related Apostille Services
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <ServiceCard
+            service={{
+              id: "marriage-certificate-apostille",
+              name: "Marriage Certificate Apostille",
+              description: "Get your NYC marriage certificate apostilled for international use with fast turnaround service.",
+              icon: "💍",
+              price: "$310.50",
+              url: "/services/apostille-services/marriage-certificate-apostille/",
+              features: [
+                "Same-day expedited service",
+                "Hague Convention compliant",
+                "Professional authentication",
+                "International recognition"
+              ]
+            }}
+          />
+          <ServiceCard
+            service={{
+              id: "death-certificate-apostille",
+              name: "Death Certificate Apostille",
+              description: "Professional apostille service for NYC death certificates with same-day expedited processing.",
+              icon: "📋",
+              price: "$310.50",
+              url: "/services/apostille-services/death-certificate-apostille/",
+              features: [
+                "Fast processing",
+                "Certified authentication",
+                "International use",
+                "Expert handling"
+              ]
+            }}
+          />
+          <ServiceCard
+            service={{
+              id: "power-of-attorney-apostille",
+              name: "Power of Attorney Apostille",
+              description: "Authenticate your power of attorney documents for international legal proceedings.",
+              icon: "⚖️",
+              price: "$310.50",
+              url: "/services/apostille-services/power-of-attorney-apostille/",
+              features: [
+                "Legal document authentication",
+                "International compliance",
+                "Professional service",
+                "Quick turnaround"
+              ]
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal Disclaimer -->
+  <section class="py-8 bg-neutral-100">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-sm text-neutral-600">
+          <strong>New York | Miami</strong><br/>
+          Notary911 LLC is not a law firm; we do not offer legal services, draft legal documents, or give legal advice. Please seek advice from an attorney for legal guidance or expert help.
+        </p>
+        <p class="text-xs text-neutral-500 mt-4">
+          The information on this website is for general informational purposes only and is not legal advice.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
