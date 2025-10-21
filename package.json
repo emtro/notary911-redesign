@@ -14,7 +14,12 @@
     "test:seo": "playwright test tests/seo.spec.ts",
     "gen:locations": "tsx scripts/generate-locations.ts",
     "optimize:seo": "node scripts/optimize-seo.js",
-    "build:optimized": "npm run optimize:seo && npm run build"
+    "build:optimized": "npm run optimize:seo && npm run build",
+    "migrate:preflight": "node scripts/preflight-check.js",
+    "migrate:dry-run": "node scripts/migrate-to-tailwind-v4.js --dry-run",
+    "migrate:run": "node scripts/migrate-to-tailwind-v4.js",
+    "migrate:rollback": "node scripts/migrate-to-tailwind-v4.js --rollback",
+    "migrate:validate": "node scripts/validate-tailwind-v4.js"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

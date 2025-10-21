@@ -1,0 +1,131 @@
+================================================================================
+  TAILWIND CSS v3 → v4.1 MIGRATION - QUICK REFERENCE
+================================================================================
+
+AUTOMATED MIGRATION (Recommended)
+----------------------------------
+
+Step 1: Pre-flight Check
+  $ npm run migrate:preflight
+
+  ✓ Checks environment readiness
+  ✓ Validates current build
+  ✓ Identifies potential issues
+
+Step 2: Preview Changes (Dry Run)
+  $ npm run migrate:dry-run
+
+  ✓ Shows what will change
+  ✓ No files modified
+  ✓ Safe to run multiple times
+
+Step 3: Run Migration
+  $ npm run migrate:run
+
+  ✓ Creates backups automatically
+  ✓ Updates all necessary files
+  ✓ Archives old config
+
+Step 4: Install Dependencies
+  $ npm install
+
+  ✓ Installs Tailwind v4.1.0
+  ✓ Installs @tailwindcss/postcss
+
+Step 5: Validate Migration
+  $ npm run migrate:validate
+
+  ✓ Checks all changes
+  ✓ Runs test build
+  ✓ Verifies CSS output
+
+Step 6: Test
+  $ npm run build
+  $ npm run dev
+
+  ✓ Build succeeds
+  ✓ Site runs correctly
+
+ROLLBACK (If Needed)
+--------------------
+
+  $ npm run migrate:rollback
+  $ npm install
+
+  ✓ Restores all files from backup
+  ✓ Safe to run anytime
+
+WHAT CHANGES?
+-------------
+
+✓ package.json
+  - tailwindcss: ^3.3.0 → ^4.1.0
+  - Added: @tailwindcss/postcss@^4.1.0
+
+✓ postcss.config.js (NEW FILE)
+
+✓ src/styles/main.css
+  - @tailwind → @import "tailwindcss"
+  - :root → @theme
+
+✓ src/styles/critical.css
+  - Added @import and @theme
+
+✓ tailwind.config.js
+  - Archived → tailwind.config.js.archived
+
+WHAT STAYS THE SAME?
+--------------------
+
+✓ All .astro components (70+ files) - NO CHANGES
+✓ All page files - NO CHANGES
+✓ All Tailwind classes - NO CHANGES
+✓ Custom CSS - NO CHANGES
+✓ astro.config.mjs - NO CHANGES
+
+TROUBLESHOOTING
+---------------
+
+Build Fails?
+  → Check: npm run migrate:validate
+  → Fix: npm run migrate:rollback
+
+Styles Not Loading?
+  → Check: @import "tailwindcss" is at top of CSS files
+  → Check: @theme block has all colors
+
+Need Help?
+  → Read: cat TAILWIND_V4_MIGRATION.md
+  → Docs: https://tailwindcss.com/docs/upgrade-guide
+
+TIMELINE
+--------
+
+⏱️  Pre-flight check:  2 minutes
+⏱️  Dry run:          1 minute
+⏱️  Migration:        2 minutes
+⏱️  npm install:      3-5 minutes
+⏱️  Validation:       3 minutes
+⏱️  Testing:          5-10 minutes
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊  TOTAL:           15-25 minutes
+
+BENEFITS OF v4.1
+----------------
+
+⚡ 10x faster compilation
+📦 15-20% smaller bundles
+🚀 Instant hot reload
+🎨 Better developer experience
+🔧 Easier configuration
+💪 Modern CSS features
+
+================================================================================
+
+Quick Start:
+  $ npm run migrate:preflight && npm run migrate:dry-run && npm run migrate:run
+
+Full Documentation:
+  $ cat TAILWIND_V4_MIGRATION.md
+
+================================================================================
